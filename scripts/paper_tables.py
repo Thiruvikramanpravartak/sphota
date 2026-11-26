@@ -349,6 +349,22 @@ def t_sweep_k() -> str:
     return "\n".join(rows)
 
 
+def t_capacity() -> str:
+    """Shared-address capacity in bits (D-057; scripts/capacity.py)."""
+    d = load("capacity.json")
+    rows = [
+        "| Build | Coverage | Translation, confident | Cross-model | Capacity (bits) |",
+        "|---|---|---|---|---|",
+    ]
+    for name, b in d["builds"].items():
+        s = b["summary"]
+        rows.append(
+            f"| {name} | {s['coverage']} | {s['translation_confident']} | {s['cross_model']} | "
+            f"**{s['overall']}** |"
+        )
+    return "\n".join(rows)
+
+
 def t_v12() -> str:
     """v1.1 -> v1.2 (D-052): held-out MASSIVE commands and the FLORES certificate."""
     d = load("adapters-v1.2-small.json")
@@ -378,6 +394,7 @@ TABLES = {
     "scaling": t_scaling,
     "v11": t_v11,
     "v12": t_v12,
+    "capacity": t_capacity,
     "sweep": t_sweep,
     "sweepk": t_sweep_k,
     "indic": t_indic,

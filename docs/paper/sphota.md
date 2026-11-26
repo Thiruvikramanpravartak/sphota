@@ -22,7 +22,10 @@ pairs, while ridge is flat. A third, pre-registered GPU run (bge-m3 anchor, nonl
 120k pairs, 130 evaluations planned as one sweep with two independent replicates) **passes the gate
 at 256 cells on both replicates** (cross-model 61.8% and 61.5%, both 95% intervals touching 60%).
 The pass is narrow: it fails at 512 and 1024 cells and with a multilingual-e5-large anchor, and it
-still needs confirmation on held-out data no run has used. An exploratory configuration without
+still needs confirmation on held-out data no run has used. We summarize every build by one number,
+its *shared-address capacity*: the bits of a top-level code that survive a change of language or
+of model. It is under 5 bits for the frozen release and 8.8–9.0 bits for the best research build,
+with languages no longer the limit (≥ 10 bits); models are. An exploratory configuration without
 command scatter reaches 64–65% cross-model and 71–72% on short commands. Models never used in the
 design agree with the anchor 67–68% of the time. An evaluation on six public domains (multilingual commands, banking
 support, technical Q&A, science, Indian-language reviews and code) shows what a frozen code can
@@ -78,12 +81,15 @@ resolution, for now.
 2. A pre-registered decision gate, an amendment closing a granularity loophole, and full results
    across granularity, sample design, anchor and data scale (§4–5).
 3. A controlled adapter study identifying the linear adapter as a major part of the cross-model
-   bottleneck, and nonlinear adapters that double agreement (§6).
-4. A six-domain evaluation on license-clean public data, including code and Indian languages (§7, §9).
-5. A six-round pre-registered study of per-file refinement on fresh data each round, reported
+   bottleneck, and nonlinear adapters that double agreement (§6), leading to a narrow,
+   pre-registered pass of the gate at 256 cells (§5.3).
+4. *Shared-address capacity*: a single number in bits for how fine a code can be before it stops
+   agreeing across languages or models, proposed as a reporting standard (§5.5).
+5. A six-domain evaluation on license-clean public data, including code and Indian languages (§7, §9).
+6. A six-round pre-registered study of per-file refinement on fresh data each round, reported
    in full although it does not meet its bar (§8), and an experiment showing what training the
    space on short text buys and costs (§5.4).
-6. Practical lessons on labels and on releasing open ML artifacts safely (§11), and a fully
+7. Practical lessons on labels and on releasing open ML artifacts safely (§11), and a fully
    reproducible release with the research protocol (Appendices A and C).
 
 ## 2. Related work
@@ -105,6 +111,24 @@ between linear and nonlinear maps matters at fine resolution.
 **Language-agnostic spaces.** LASER, LaBSE (Feng et al., 2022) and SONAR (Duquenne et al., 2023)
 embed many languages jointly; Large Concept Models (2024) operate in SONAR space. We quantify how
 much of their cross-lingual alignment survives discretization.
+
+**Quantization and hashing.** Product quantization (Jégou et al., 2011) and locality-sensitive
+hashing (Charikar, 2002) compress vectors for search within one model; they make no claim that
+codes agree across models or languages. Random-hyperplane and PCA-sign codes are the natural
+baselines for our capacity measure at equal bits; we plan to report them (§12).
+
+**Compatible representations.** Backward-compatible training (Shen et al., 2020) makes a new model's
+embeddings comparable with an old one by training the new model; model stitching (Bansal et al.,
+2021) connects layers of different networks with simple maps. Our adapters are post-hoc stitches
+into a frozen hub space: no model is retrained, and N models need N maps, not N².
+
+**Embedding inversion.** Text embeddings can be inverted to their text with high fidelity (Morris
+et al., 2023). A public canonical space with public adapters therefore offers no privacy for
+stored vectors; we state this in the threat model and never claim otherwise.
+
+**Adaptive evaluation.** Reusing a test set across decisions inflates apparent performance (Dwork
+et al., 2015). We counter it with pre-registration, a single declared primary per run, and a
+confirmation on unused data before any change to the standard (§5.3, D-055).
 
 **Topic models and clustering benchmarks.** BERTopic (Grootendorst, 2022) clusters embeddings and
 labels clusters with c-TF-IDF, refitting per corpus. MTEB (Muennighoff et al., 2023) evaluates
@@ -328,6 +352,38 @@ FLORES coverage falls. At 32 cells, 800 extra meanings is a clean gain (all four
 pass, short-command agreement 52% → 69%), which is evidence for a better coarse layer but not a
 valid gate result. The scatter is a lever, not a free lunch: it moves agreement toward the text
 types it contains.
+
+**5.5 Shared-address capacity.** The gate asks a yes/no question at one granularity. Every
+criterion except collapse falls monotonically as cells are added, so each build has a granularity
+at which each criterion crosses its bar. We define the *capacity* of a criterion as log₂ of the cell
+count at that crossing (linear interpolation in log₂ K between the two measured sizes that bracket
+the bar; no extrapolation, so values outside the measured range are reported as bounds), and the
+capacity of a build as the minimum over coverage, translation and cross-model agreement. It is a
+post-hoc, descriptive summary of results already reported above (D-057), not a new test:
+
+<!-- table:capacity -->
+| Build | Coverage | Translation, confident | Cross-model | Capacity (bits) |
+|---|---|---|---|---|
+| e5-small anchor, linear adapters (frozen s1 re-clustered, CPU) | 6.5 | < 5.0 | 5.6 | **< 5.0** |
+| bge-m3 anchor, linear adapters (GPU run 1) | 10.7 | 11.3 | < 8.0 | **< 8.0** |
+| bge-m3 anchor, MLP adapters 40k, MASSIVE scatter (GPU run 2) | 8.3 | ≥ 12.0 | < 8.0 | **< 8.0** |
+| bge-m3 anchor, MLP adapters 120k + commands, MASSIVE scatter (GPU run 3, primary) | 8.7 | ≥ 10.0 | 8.2 | **8.2** |
+| bge-m3 anchor, MLP adapters 120k + commands, no scatter (GPU run 3) | ≥ 10.0 | ≥ 10.0 | 8.8 | **8.8** |
+| bge-m3 anchor, MLP adapters 120k h2048 + commands, no scatter (GPU run 3) | ≥ 10.0 | ≥ 10.0 | 9.0 | **9.0** |
+| bge-m3 anchor, linear adapters, no scatter (GPU run 3) | ≥ 10.0 | ≥ 10.0 | < 8.0 | **< 8.0** |
+<!-- /table -->
+
+Three things follow. The frozen release shares fewer than 5 bits (32 cells), consistent with its
+32-region layer. A strong anchor lifts cross-*language* capacity past the largest size measured
+(≥ 10–12 bits), so languages stop being the constraint. Cross-*model* capacity is then the
+minimum, and it moved from under 8 bits (linear adapters) to 8.8–9.0 bits (nonlinear adapters on
+120k pairs), about 450–500 cells. We propose capacity as a reporting standard for semantic-ID and
+shared-space work: it is comparable across systems, monotone in quality, and makes the cost of
+granularity explicit.
+
+**Where the bars come from.** The thresholds (60%, 80%, 60%, 5%) were set before any GPU run as
+round numbers that a product could rely on, not derived from theory. Readers with other needs can
+read their own capacity from the full curves in `bench/results/`.
 
 ## 6. The adapter bottleneck
 
@@ -675,7 +731,11 @@ publish with provenance attestations and no stored tokens.
 ## 12. Limitations
 
 Most experiments are CPU-scale (≤ 80k fitting sentences, 12 languages); three GPU runs reached
-~450k sentences. The only gate pass (§5.3) is at exactly 256 cells with one heavy anchor (bge-m3,
+~450k sentences. We report no baselines at equal bits (random hyperplanes, PCA signs, plain k-means on raw
+vectors), so absolute agreement levels lack a trivial reference; this is the next experiment. Model
+migration is measured on sentence matching, not on retrieval benchmarks. Capacity (§5.5) is
+interpolated between measured sizes and is a summary, not a test. The only gate pass (§5.3) is at
+exactly 256 cells with one heavy anchor (bge-m3,
 568M parameters). Its 95% intervals touch the bar, and the held-out FLORES devtest set has judged
 all three GPU runs, so the pass needs confirmation on unused data. Run 3's result file was
 reconstructed from the run log after a notebook error; every reported number was printed there. Region
@@ -716,6 +776,7 @@ are built by `scripts/build_paper.py`. Commands (all accept `--scale {tiny,small
 | §5.1 sweep | `python -m sphota.build.gate sweep --scale small` | `l1-sweep.json`, `anchor-check.json` |
 | §5.3 GPU gate (runs 1–2) | `bash scripts/gpu_build_v2.sh --scale medium` | `v2-gate-medium-*.json` |
 | §5.3 GPU run 3 | `notebooks/kaggle_gpu_gate.ipynb` (`python -m sphota.build.gate v3sweep --scale medium`) | `v3-sweep-medium-*.json` |
+| §5.5 capacity | `python scripts/capacity.py` | `capacity.json` |
 | §6 adapters | `python -m sphota.build.adapter_study --scale small` | `adapter-study-small.json` |
 | §6 v1.1 | `python -m sphota.build.adapters_v11 --scale small` | `adapters-v1.1-small.json` |
 | §6 v1.2 | `python -m sphota.build.adapters_v11 --scale small --set v1.2` | `adapters-v1.2-small.json` |
@@ -724,7 +785,7 @@ are built by `scripts/build_paper.py`. Commands (all accept `--scale {tiny,small
 | §5.4 short text | `python -m sphota.build.gate v2mini --scale small --sizes 32 256 1024 [--extra-parallel massive --extra-n N]` | `shorttext-*.json` |
 | §8 refinement | `python -m sphota.build.refine_study --scale small [--round 2..6]` | `refine-study-small.json`, `refine-round*-small.json` |
 
-Code and artifacts: Apache-2.0. Decisions and their rationale: `DECISIONS.md` (D-015 – D-032).
+Code and artifacts: Apache-2.0. Decisions and their rationale: `DECISIONS.md` (D-015 – D-057).
 
 ## Appendix C. Research protocol and timeline
 
@@ -765,4 +826,8 @@ Harnessing the Universal Geometry of Embeddings, arXiv:2505.12540, 2025 · LCM t
 Models, 2024 · Lee et al. RQ-VAE, CVPR 2022 · Muennighoff et al. MTEB, EACL 2023 · NLLB Team.
 FLORES-200, 2022 · Rajput et al. TIGER, NeurIPS 2023 · Singh et al. Semantic IDs for ranking, 2024 ·
 Tay et al. DSI, NeurIPS 2022 · Wang et al. Multilingual E5, 2024 · Zeghidour et al. SoundStream, 2021 ·
-Bhartrhari, Vakyapadiya.
+Bhartrhari, Vakyapadiya · Bansal et al. Revisiting Model Stitching, NeurIPS 2021 · Charikar.
+Similarity Estimation Techniques from Rounding Algorithms, STOC 2002 · Dwork et al. The Reusable
+Holdout, Science 2015 · Jégou et al. Product Quantization for Nearest Neighbor Search, TPAMI 2011 ·
+Morris et al. Text Embeddings Reveal (Almost) As Much As Text, EMNLP 2023 · Shen et al. Towards
+Backward-Compatible Representation Learning, CVPR 2020.

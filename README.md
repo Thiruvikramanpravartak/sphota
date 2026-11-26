@@ -46,9 +46,9 @@ adapters that bring other models into it.
 pip install "sphota[encode,cli] @ git+https://github.com/Thiruvikramanpravartak/sphota.git"
 ```
 
-(Until the first PyPI release; afterwards `pip install "sphota[encode,cli]"`.) The first encode
-downloads the model once (~470 MB; `SPHOTA_ENCODER=int8` for ~120 MB), then everything runs
-offline on CPU.
+(Until the first PyPI release; afterwards `pip install "sphota[encode,cli]"`. For anything beyond
+a trial, pin the commit: `…/sphota.git@<commit>`.) The first encode downloads the model once
+(~470 MB; `SPHOTA_ENCODER=int8` for ~120 MB), then everything runs offline on CPU.
 
 **Best first thing to try:** group a file of messages (support tickets, reviews, survey answers)
 by meaning, in any mix of languages:
@@ -94,15 +94,15 @@ sphota certify --model sentence-transformers/all-MiniLM-L6-v2
 
 | Use case | One line | Notes |
 |---|---|---|
-| **Never re-index again** | `CodeIndex().add_texts(docs, model="A")` … `.search(q, model="B")` | items store code + canonical vector; switching models changes only queries ([benchmark](docs/benchmark.md#6-never-re-index-cross-model-retrieval)) |
+| **Never re-index again** | `CodeIndex().add_texts(docs, model="A")` … `.search(q, model="B")` | items store code + canonical vector; switching models changes only queries. Measured on sentence matching; a retrieval benchmark is planned ([benchmark](docs/benchmark.md#6-never-re-index-cross-model-retrieval)) |
 | Topic analytics | `sphota analyze data.csv` or drop the file in the [Atlas](atlas/) | groups fitted to your file + stable theme codes, across languages; named by your own messages; HTML report + per-message CSV |
 | Use your existing embeddings | `encode(text, model="intfloat/multilingual-e5-base")` | 7 certified adapters (MiniLM, bge-small/base, gte, LaBSE, multilingual MiniLM, e5-base); nonlinear v1.2 set by default (sentences and short commands) ([adapters](docs/adapters.md)) |
 | Cross-lingual search & dedupe | `cross_lingual_search(q, docs)`, `dedupe(texts)` | Tamil query → Hindi, Spanish, English docs |
-| Semantic cache | `SemanticCache(depth=2).get_or_compute(q, llm)` | hits across paraphrases and languages |
-| Routing | `PrefixRouter().fit(examples, routes).route(text)` | rules written once apply to every language |
+| Semantic cache *(experimental)* | `SemanticCache(depth=2).get_or_compute(q, llm)` | hits across paraphrases and languages; wrong-hit rate not yet measured |
+| Routing *(experimental)* | `PrefixRouter().fit(examples, routes).route(text)` | rules written once apply to every language; accuracy not yet measured |
 | Document fingerprints | `compare(a, b)`, `diff(a, b).added` | "which topics were added in v2?" |
 | SQL / vector DBs | `WHERE code LIKE 'JYZA-7M%'` | Postgres helpers, LangChain, LlamaIndex, Qdrant ([integrations](integrations/)) |
-| Share codes, not text | `encode(t, max_level=1)` | privacy by depth; codes still reveal topics ([privacy](docs/privacy.md)) |
+| Share short codes, not text | `encode(t, max_level=1)` | privacy by depth; codes still reveal topics, and stored vectors are as sensitive as the text ([privacy](docs/privacy.md), [threat model](docs/threat-model.md)) |
 
 ## What makes it different
 
@@ -127,8 +127,25 @@ sphota certify --model sentence-transformers/all-MiniLM-L6-v2
 | **Stored canonical vector** (`c.vector`, 256-d) | switching embedding models without re-indexing | **96.5–99.1% recall@10** across 5 models vs 100% re-embedding |
 | **Fine code** (`JYZA-7M-X0-A8`) | precision *within* one model / language family | translation agreement 46% (L1) → 5% (L4); see below |
 
-The fine code is not (yet) a universal "GPS for meaning": no configuration we built passes the
-v2 decision gate at ≥ 256 regions (DECISIONS D-017/D-018; see Roadmap).
+The fine code of this release is not a universal "GPS for meaning". Research builds are closer:
+see the next section and the Roadmap.
+
+## How many bits of meaning are shared?
+
+The research question behind the project, as one number: how fine can a top-level code be before
+it stops agreeing across languages or across embedding models? We call it *shared-address
+capacity*, in bits (log₂ of the cell count at which a pre-registered bar is crossed).
+
+| Build | Across languages | Across models | Overall |
+|---|---|---|---|
+| This release (e5-small anchor, linear adapters) | < 5 bits | 5.6 bits | < 5 bits |
+| Research: bge-m3 anchor, linear adapters | 11.3 bits | < 8 bits | < 8 bits |
+| Research: bge-m3 anchor, nonlinear adapters | ≥ 10 bits | 8.8–9.0 bits | 8.8–9.0 bits |
+
+Languages are no longer the limit; models are. A stronger anchor and nonlinear adapters together
+moved that limit from 5.6 to about 9 bits. Measured on FLORES-200 devtest; a confirmation on unused data is running (D-055).
+Definition and numbers: `scripts/capacity.py`, `bench/results/capacity.json`,
+[paper §5.5](docs/paper/sphota.md).
 
 ## Measured (honest) results
 
@@ -153,25 +170,26 @@ Speed: 160 sentences/s (fp32 ONNX, 4 vCPU), 310/s int8; 10k vectors/s quantizati
 
 **Limitations.** Discretization cuts some equivalent texts apart: agreement is probabilistic and
 falls with depth; very short sentences in some languages get low confidence. Exact code identity
-*across models* is modest (6–23% at L1); certification guarantees neighbourhood-level
-interoperability (spec Part 8). This repository ships a `small`-scale build (≈78k sentences,
-12 languages). A GPU run with stronger anchors (LaBSE, bge-m3) did not make fine codes hold across
-models (best 50% vs a 60% bar, D-022), so fine codes are within-model precision. Labels are
-machine-generated.
+*across models* is modest: 35–54% at L1 for English with the default adapters (6–23% with the
+linear set); certification guarantees neighbourhood-level interoperability (spec Part 8). This
+repository ships a `small`-scale build (≈78k sentences, 12 languages), and in it fine codes are
+within-model precision. Labels are machine-generated. Santali and Manipuri are not supported and
+can be placed confidently in wrong regions. Security and privacy limits: [threat model](docs/threat-model.md).
 
 ## How it works
 
 ```text
 text ─▶ anchor model (multilingual-e5-small, 384-d) ─▶ y = (x − μ)·W   (frozen meaning-LDA, 256-d)
-other model ─▶ certified linear adapter ─────────────┘
+other model ─▶ certified adapter (nonlinear, v1.2) ───┘
 y ─▶ residual k-means 4096 · 256 · 256 · 256 ─▶ (i1,i2,i3,i4) + calibrated confidence
   ─▶ affine permutation + Crockford base32 ─▶ JYZA-7M-X0-A8
 ```
 
 Design decisions and the experiments behind them (including negative results) are in
-[DECISIONS.md](DECISIONS.md); prior art and positioning in
-[docs/research/gap-analysis.md](docs/research/gap-analysis.md); the paper draft in
-[docs/paper/](docs/paper/sphota.md).
+[DECISIONS.md](DECISIONS.md); prior art in
+[docs/research/gap-analysis.md](docs/research/gap-analysis.md); where the project stands and what
+is missing in [docs/research/strategic-review.md](docs/research/strategic-review.md); the paper
+draft in [docs/paper/](docs/paper/sphota.md).
 
 ## Compared with alternatives
 
@@ -215,11 +233,15 @@ regions and its confidence intervals touch the bar. It must be confirmed on unus
 `s2` space is proposed. Notebook: `notebooks/kaggle_gpu_gate.ipynb`; results `bench/results/v3-sweep-*.json`.
 
 
-1. Cross-model agreement: nonlinear / jointly trained adapters (the measured bottleneck, D-022)
-   before any `s2` space.
-2. More certified adapters; real-world (non-FLORES) evaluation sets.
-3. Better label quality (human review drive for Hindi, Tamil and other languages).
-4. Native SQL similarity (pgvector bridge) and more vector-DB integrations.
+Next, in order ([strategic review](docs/research/strategic-review.md)):
+
+1. Confirm the 256-cell pass on unused data (GPU run 4, D-055); better default adapters (D-056).
+2. Prove model migration on real retrieval benchmarks, not only sentence matching.
+3. Baselines at equal bits (random hyperplanes, PCA signs, plain k-means), so every number has a
+   reference point.
+4. Adapters for the embedding models people run in production, fitted and certified in one command.
+5. Space `s2`, proposed by RFC only after a confirmed gate pass. Every code names its space, `s1`
+   stays loadable, and a migration table ships with `s2`.
 
 ## Security
 
@@ -232,7 +254,8 @@ release: [SECURITY.md](SECURITY.md). Report vulnerabilities privately via the Se
 
 ```bibtex
 @misc{sphota2026,
-  title  = {Sphota: An Open, Frozen, Human-Readable Coordinate System for Meaning},
+  title  = {How Many Bits of Meaning Do Languages and Embedding Models Share?
+            A Pre-Registered Study with a Frozen Multilingual Code},
   author = {{The Sphota Authors}},
   year   = {2026},
   note   = {https://github.com/thiruvikramanpravartak/sphota}

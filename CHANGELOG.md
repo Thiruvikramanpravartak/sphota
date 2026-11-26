@@ -18,6 +18,11 @@ The *space version* (`s1`) is independent of the library version and is frozen.
 - `Sphota.confident_label()`; `label_confident` in `to_dict()`.
 - Benchmarks: 19 Indian languages (FLORES); GPU decision gate at medium scale (failed, D-022).
 - GitHub workflows for PyPI trusted publishing and GitHub Pages (manual).
+- `docs/threat-model.md`: adversaries, defences, and what remains (stored vectors can be inverted;
+  adapters from untrusted authors; codes are not a security boundary).
+- Adapter files are validated before use: expected arrays only, shapes, finite values, and a
+  declared-size limit (`SPHOTA_MAX_ADAPTER_MB`).
+- `scripts/capacity.py`: shared-address capacity in bits for every measured build (D-057).
 - Adapter set **v1.2**, the default (D-052, D-053): the v1.1 recipe plus short-command training
   pairs. Held-out commands: +23 points same-cell agreement; sentences and migration recall unchanged.
   `adapters="v1.1"` selects the previous set.

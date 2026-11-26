@@ -103,4 +103,18 @@ Status legend: `[x]` done, `[~]` partial (see PROGRESS.md), `[ ]` todo.
 - [ ] GPU gate re-run with strong anchors + nonlinear adapters (Kaggle notebook, owner runs it)
   - run 3 = one planned sweep (D-050), premortem-amended before running (D-051)
 - [x] v1.2 adapters: retrain the shipped adapters with short-command pairs (D-052 → D-053: default)
+- [~] GPU run 4 prepared (D-055 confirmation on NTREX, D-056 v1.3 adapters); owner runs it
+
+## M16: From research to a standard people use (D-057, strategic review)
+- [x] Strategic review and premortem → `docs/research/strategic-review.md`
+- [x] Shared-address capacity (bits) → `scripts/capacity.py`, paper §5.5
+- [x] Threat model; adapter file validation; privacy claims corrected
+- [x] Operating notes for agents rewritten (`CLAUDE.md`)
+- [ ] Retrieval benchmark for the migration hub (pre-register; CPU)
+- [ ] Baselines at equal bits: random hyperplanes, PCA signs, plain k-means (pre-register; CPU)
+- [ ] Comparison with LLM topic labelling: cost, stability, agreement (needs an API budget)
+- [ ] One-command adapter for any embedding model, verified end to end on one API model
+- [ ] Adapters for widely used open models (bge-m3, Qwen3-Embedding, nomic, mxbai)
+- [ ] Telemetry example (topic codes on LLM traces); read-only MCP server
+- [ ] Owner: authorship, repository settings, PyPI, hosted Atlas, release date
 - [ ] Paper: methodology section, all new results

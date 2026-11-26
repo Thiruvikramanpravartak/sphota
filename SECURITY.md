@@ -9,6 +9,9 @@ possible after that.
 
 ## Supported versions
 
+No version has been released yet. Until the first tagged release, `main` is the only supported
+line; install it pinned to a commit (`…/sphota.git@<commit>`). After release:
+
 | Version | Supported |
 |---|---|
 | 1.0.x (space s1) | yes |
@@ -20,7 +23,8 @@ possible after that.
   downloaded files, and loads sentence-transformers models with `trust_remote_code=False`.
 * **Checksummed release.** Every file of the frozen space is listed with its SHA-256 in
   `manifest.json` and verified on load. Registry adapters carry SHA-256 checksums, verified
-  before use; offline bundles are checksummed and cannot reference files outside the bundle.
+  before use; every adapter file is also checked for its expected arrays, shapes, finite values
+  and declared size before any of it is used; offline bundles are checksummed and cannot reference files outside the bundle.
 * **Pinned, verified models.** Every model the library downloads is pinned to a Hugging Face
   commit and each file's SHA-256 is checked before it is loaded (`sphota/data/models.json`); a
   mismatch is refused with an error. The Meaning Atlas pins its browser model to a commit too.
@@ -59,12 +63,16 @@ pypi-attestations verify pypi --repository https://github.com/Thiruvikramanprava
 
 PyPI also shows the provenance ("Verified details") on each release page.
 
-## Privacy
+## Privacy and limits
 
-Sphota codes reveal topics; they are not anonymization. See
-[docs/spec/09-security-privacy.md](docs/spec/09-security-privacy.md).
+Sphota codes reveal topics; they are not anonymization. Stored canonical vectors are embeddings
+and can be inverted to text; protect them like the text. Codes can be steered by crafted text and
+are not a security boundary. The full list of adversaries, defences and what remains is in the
+[threat model](docs/threat-model.md).
 
 ## Out of scope
 
-Models you choose yourself (custom adapters, `--model` for unpinned models) are not pinned or
-verified by Sphota. Malicious input text cannot execute code, but very long inputs cost CPU time.
+Models you choose yourself (`--model` for unpinned models) are not pinned or verified by Sphota.
+Adapter files you supply are checked for structure and size, but an adapter from an untrusted
+author can still misdirect codes; use registry adapters or train your own. Malicious input text
+cannot execute code, but very long inputs cost CPU time.

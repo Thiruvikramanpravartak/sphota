@@ -1,0 +1,509 @@
+{
+ "definition": "For one build measured at several cell counts K, each gate criterion (coverage >= 60%, confident translation agreement >= 80%, cross-model agreement >= 60%; D-017) falls as K grows. The capacity of a criterion is log2 of the K at which it crosses its bar, by linear interpolation in log2 K between the two measured sizes that bracket the bar. If every measured size passes, the capacity is reported as a lower bound (\">= log2 Kmax\"); if none passes, as an upper bound (\"< log2 Kmin\"). No extrapolation is made. The capacity of a build is the minimum over the three criteria. ",
+ "bars": {
+  "coverage": 0.6,
+  "translation_confident": 0.8,
+  "cross_model": 0.6
+ },
+ "note": "Descriptive, post hoc (D-057). Evaluation set: FLORES-200 devtest. Collapse (criterion 4) is not monotone in K and is reported with the gate tables, not here.",
+ "builds": {
+  "e5-small anchor, linear adapters (frozen s1 re-clustered, CPU)": {
+   "coverage": {
+    "bound": "exact",
+    "bits": 6.46,
+    "points": [
+     [
+      32,
+      0.69
+     ],
+     [
+      64,
+      0.6495
+     ],
+     [
+      128,
+      0.541
+     ],
+     [
+      256,
+      0.4918
+     ],
+     [
+      1024,
+      0.4255
+     ],
+     [
+      4096,
+      0.2939
+     ]
+    ]
+   },
+   "translation_confident": {
+    "bound": "upper",
+    "bits": 5.0,
+    "points": [
+     [
+      32,
+      0.7927
+     ],
+     [
+      64,
+      0.7834
+     ],
+     [
+      128,
+      0.7356
+     ],
+     [
+      256,
+      0.744
+     ],
+     [
+      1024,
+      0.6966
+     ],
+     [
+      4096,
+      0.6511
+     ]
+    ]
+   },
+   "cross_model": {
+    "bound": "exact",
+    "bits": 5.61,
+    "points": [
+     [
+      32,
+      0.6451
+     ],
+     [
+      64,
+      0.5711
+     ],
+     [
+      128,
+      0.4457
+     ],
+     [
+      256,
+      0.3283
+     ],
+     [
+      1024,
+      0.2306
+     ],
+     [
+      4096,
+      0.1573
+     ]
+    ]
+   },
+   "overall": {
+    "bits": 5.0,
+    "bound": "upper"
+   },
+   "summary": {
+    "coverage": "6.5",
+    "translation_confident": "< 5.0",
+    "cross_model": "5.6",
+    "overall": "< 5.0"
+   }
+  },
+  "bge-m3 anchor, linear adapters (GPU run 1)": {
+   "coverage": {
+    "bound": "exact",
+    "bits": 10.67,
+    "points": [
+     [
+      256,
+      0.6719
+     ],
+     [
+      1024,
+      0.6276
+     ],
+     [
+      4096,
+      0.5453
+     ]
+    ]
+   },
+   "translation_confident": {
+    "bound": "exact",
+    "bits": 11.3,
+    "points": [
+     [
+      256,
+      0.8798
+     ],
+     [
+      1024,
+      0.8262
+     ],
+     [
+      4096,
+      0.7859
+     ]
+    ]
+   },
+   "cross_model": {
+    "bound": "upper",
+    "bits": 8.0,
+    "points": [
+     [
+      256,
+      0.5022
+     ],
+     [
+      1024,
+      0.3796
+     ],
+     [
+      4096,
+      0.2532
+     ]
+    ]
+   },
+   "overall": {
+    "bits": 8.0,
+    "bound": "upper"
+   },
+   "summary": {
+    "coverage": "10.7",
+    "translation_confident": "11.3",
+    "cross_model": "< 8.0",
+    "overall": "< 8.0"
+   }
+  },
+  "bge-m3 anchor, MLP adapters 40k, MASSIVE scatter (GPU run 2)": {
+   "coverage": {
+    "bound": "exact",
+    "bits": 8.33,
+    "points": [
+     [
+      256,
+      0.6139
+     ],
+     [
+      1024,
+      0.529
+     ],
+     [
+      4096,
+      0.3796
+     ]
+    ]
+   },
+   "translation_confident": {
+    "bound": "lower",
+    "bits": 12.0,
+    "points": [
+     [
+      256,
+      0.8676
+     ],
+     [
+      1024,
+      0.8223
+     ],
+     [
+      4096,
+      0.806
+     ]
+    ]
+   },
+   "cross_model": {
+    "bound": "upper",
+    "bits": 8.0,
+    "points": [
+     [
+      256,
+      0.5917
+     ],
+     [
+      1024,
+      0.4617
+     ],
+     [
+      4096,
+      0.3579
+     ]
+    ]
+   },
+   "overall": {
+    "bits": 8.0,
+    "bound": "upper"
+   },
+   "summary": {
+    "coverage": "8.3",
+    "translation_confident": "≥ 12.0",
+    "cross_model": "< 8.0",
+    "overall": "< 8.0"
+   }
+  },
+  "bge-m3 anchor, MLP adapters 120k + commands, MASSIVE scatter (GPU run 3, primary)": {
+   "coverage": {
+    "bound": "exact",
+    "bits": 8.74,
+    "points": [
+     [
+      256,
+      0.6335
+     ],
+     [
+      512,
+      0.5885
+     ],
+     [
+      1024,
+      0.5445
+     ]
+    ]
+   },
+   "translation_confident": {
+    "bound": "lower",
+    "bits": 10.0,
+    "points": [
+     [
+      256,
+      0.863
+     ],
+     [
+      512,
+      0.8445
+     ],
+     [
+      1024,
+      0.825
+     ]
+    ]
+   },
+   "cross_model": {
+    "bound": "exact",
+    "bits": 8.24,
+    "points": [
+     [
+      256,
+      0.6165
+     ],
+     [
+      512,
+      0.5489999999999999
+     ],
+     [
+      1024,
+      0.507
+     ]
+    ]
+   },
+   "overall": {
+    "bits": 8.24,
+    "bound": "exact"
+   },
+   "summary": {
+    "coverage": "8.7",
+    "translation_confident": "≥ 10.0",
+    "cross_model": "8.2",
+    "overall": "8.2"
+   }
+  },
+  "bge-m3 anchor, MLP adapters 120k + commands, no scatter (GPU run 3)": {
+   "coverage": {
+    "bound": "lower",
+    "bits": 10.0,
+    "points": [
+     [
+      256,
+      0.6615
+     ],
+     [
+      512,
+      0.6575
+     ],
+     [
+      1024,
+      0.616
+     ]
+    ]
+   },
+   "translation_confident": {
+    "bound": "lower",
+    "bits": 10.0,
+    "points": [
+     [
+      256,
+      0.8785000000000001
+     ],
+     [
+      512,
+      0.852
+     ],
+     [
+      1024,
+      0.8314999999999999
+     ]
+    ]
+   },
+   "cross_model": {
+    "bound": "exact",
+    "bits": 8.84,
+    "points": [
+     [
+      256,
+      0.6455
+     ],
+     [
+      512,
+      0.5914999999999999
+     ],
+     [
+      1024,
+      0.5515000000000001
+     ]
+    ]
+   },
+   "overall": {
+    "bits": 8.84,
+    "bound": "exact"
+   },
+   "summary": {
+    "coverage": "≥ 10.0",
+    "translation_confident": "≥ 10.0",
+    "cross_model": "8.8",
+    "overall": "8.8"
+   }
+  },
+  "bge-m3 anchor, MLP adapters 120k h2048 + commands, no scatter (GPU run 3)": {
+   "coverage": {
+    "bound": "lower",
+    "bits": 10.0,
+    "points": [
+     [
+      256,
+      0.6615
+     ],
+     [
+      512,
+      0.6575
+     ],
+     [
+      1024,
+      0.616
+     ]
+    ]
+   },
+   "translation_confident": {
+    "bound": "lower",
+    "bits": 10.0,
+    "points": [
+     [
+      256,
+      0.8785000000000001
+     ],
+     [
+      512,
+      0.852
+     ],
+     [
+      1024,
+      0.8314999999999999
+     ]
+    ]
+   },
+   "cross_model": {
+    "bound": "exact",
+    "bits": 8.98,
+    "points": [
+     [
+      256,
+      0.6525000000000001
+     ],
+     [
+      512,
+      0.599
+     ],
+     [
+      1024,
+      0.5635
+     ]
+    ]
+   },
+   "overall": {
+    "bits": 8.98,
+    "bound": "exact"
+   },
+   "summary": {
+    "coverage": "≥ 10.0",
+    "translation_confident": "≥ 10.0",
+    "cross_model": "9.0",
+    "overall": "9.0"
+   }
+  },
+  "bge-m3 anchor, linear adapters, no scatter (GPU run 3)": {
+   "coverage": {
+    "bound": "lower",
+    "bits": 10.0,
+    "points": [
+     [
+      256,
+      0.6615
+     ],
+     [
+      512,
+      0.6575
+     ],
+     [
+      1024,
+      0.616
+     ]
+    ]
+   },
+   "translation_confident": {
+    "bound": "lower",
+    "bits": 10.0,
+    "points": [
+     [
+      256,
+      0.8785000000000001
+     ],
+     [
+      512,
+      0.852
+     ],
+     [
+      1024,
+      0.8314999999999999
+     ]
+    ]
+   },
+   "cross_model": {
+    "bound": "upper",
+    "bits": 8.0,
+    "points": [
+     [
+      256,
+      0.5015000000000001
+     ],
+     [
+      512,
+      0.4085
+     ],
+     [
+      1024,
+      0.3645
+     ]
+    ]
+   },
+   "overall": {
+    "bits": 8.0,
+    "bound": "upper"
+   },
+   "summary": {
+    "coverage": "≥ 10.0",
+    "translation_confident": "≥ 10.0",
+    "cross_model": "< 8.0",
+    "overall": "< 8.0"
+   }
+  }
+ }
+}

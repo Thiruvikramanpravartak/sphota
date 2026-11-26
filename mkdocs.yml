@@ -33,6 +33,7 @@ nav:
   - Adapters: adapters.md
   - Benchmarks: benchmark.md
   - Privacy: privacy.md
+  - Threat model: threat-model.md
   - FAQ: faq.md
   - Specification:
       - Overview: spec/README.md

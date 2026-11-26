@@ -805,3 +805,49 @@ it. GPU fp16 training embeddings differ slightly.
 Otherwise v1.2 stays the default (v1.3 opt-in if (a) holds; not shipped if (a) fails).
 **Prediction:** FLORES same-cell (English) +3 to +8 points; English commands +0 to +4 (the same
 English command pairs); 12-language commands up for multilingual models.
+
+## D-057 Strategic review: framing, wedge, threat model, operating notes
+A full review of the project (`docs/research/strategic-review.md`). Decisions:
+1. **Framing.** The research question becomes a quantity: *shared-address capacity*, the bits of
+   a top-level code that survive a change of language or of model (`scripts/capacity.py`,
+   `bench/results/capacity.json`, paper §5.5). It is a post-hoc, descriptive summary of results
+   already reported, interpolated between measured sizes, never extrapolated. It is not a test and
+   changes no verdict. From existing results: < 5 bits for the frozen release; 8.8–9.0 bits for
+   the best research build; languages ≥ 10 bits with a strong anchor, so models are the limit.
+2. **Wedge.** The migration hub (stored canonical vectors + adapters) is the lead use case. Its
+   evidence is sentence matching only; a retrieval benchmark (nDCG@10 on public retrieval sets,
+   index with model A, query with B, against re-embedding and a direct A→B map) is the next
+   experiment after run 4, to be pre-registered. Semantic cache and routing are labelled
+   experimental until measured.
+3. **Missing controls.** Baselines at equal bits (random hyperplanes, PCA signs, plain k-means on
+   raw vectors) are planned and will be pre-registered. The paper now says so in its limitations.
+4. **Threat model** (`docs/threat-model.md`). Stored canonical vectors are embeddings and can be
+   inverted to text (Morris et al., 2023); the docs now say so, and "share codes, not text" is
+   limited to short codes. An adapter from an untrusted author can be a semantic backdoor that a
+   checksum and certification cannot detect; registry adapters remain the default. Codes are
+   not a security boundary.
+5. **Adapter loading hardened.** Before any array is used, `load_adapter` checks the archive's
+   member names, its declared size (zip-bomb safe; `SPHOTA_MAX_ADAPTER_MB`, default 256), the
+   meta object, finite floating-point values and every shape. Tests cover eight hostile files.
+6. **Stale claims fixed.** The README said both that no configuration passes and that one did,
+   and it showed linear adapters after the nonlinear set became default. Corrected. SECURITY.md
+   listed a supported release that does not exist; corrected.
+7. **Operating notes** (`CLAUDE.md`) rewritten: owner rules, the research discipline used since
+   D-033 (rule first, one primary, premortem, one planned run, independent replicates, test-set
+   ledger, predictions against outcomes, evidence ladder), the engineering lessons (test the last
+   step, assert edits, docs move with code) and security rules.
+
+**Test-set ledger** (which evaluation data has judged which decisions):
+* FLORES-200 devtest: frozen release, GPU runs 1–3, adapter sets v1.1–v1.2. It has guided
+  decisions and cannot confirm them.
+* MASSIVE test: domains study, short-text study, run 3 command metric, adapter set v1.2.
+* MASSIVE validation: refinement round 6 (clustering only). Run 4 command claim.
+* NTREX-128: unused until run 4 part A. Part C will spend it too, so leads from part C need
+  another unused set.
+* Reserve (unused, for the next confirmation): none identified yet. Candidates to vet for license
+  and overlap: Tatoeba held-out pairs beyond our split, WMT test sets from other years, SIB-200
+  (excluded so far because it derives from FLORES).
+
+**Owner decisions this raises** (not taken here): named authors for the paper; repository
+settings in `RELEASING.md`; the release date; an API budget for the comparison with LLM topic
+labelling (strategic review §2.4).

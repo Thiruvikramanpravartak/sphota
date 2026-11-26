@@ -26,6 +26,7 @@ from __future__ import annotations
 
 import json
 import os
+import zipfile
 from dataclasses import dataclass, field
 from functools import lru_cache
 from pathlib import Path
@@ -99,14 +100,85 @@ class Adapter:
         return path
 
 
+ADAPTER_KEYS = {"A", "b", "meta", "A2", "b2", "W1", "c1", "W2", "c2"}
+MAX_ADAPTER_MB = 256  # largest registry adapter is under 3 MB; override with SPHOTA_MAX_ADAPTER_MB
+
+
+def _check_container(path: Path) -> None:
+    """Refuse oversized or unexpected archives before any array is read (an adapter file may come
+    from a third party; the declared sizes are checked, so a zip bomb is not expanded)."""
+    limit = float(os.environ.get("SPHOTA_MAX_ADAPTER_MB", MAX_ADAPTER_MB)) * 1024 * 1024
+    try:
+        with zipfile.ZipFile(path) as zf:
+            infos = zf.infolist()
+    except (zipfile.BadZipFile, OSError) as e:
+        raise AdapterError(f"{path.name} is not a readable .npz archive ({e})") from e
+    names = {i.filename.removesuffix(".npy") for i in infos}
+    extra = sorted(names - ADAPTER_KEYS)
+    if extra or not {"A", "b", "meta"} <= names:
+        raise AdapterError(
+            f"{path.name} is not an adapter file: expected arrays A, b, meta "
+            f"(optional A2, b2, W1, c1, W2, c2), found {sorted(names)}"
+        )
+    total = sum(i.file_size for i in infos)
+    if total > limit:
+        raise AdapterError(
+            f"{path.name} declares {total / 1e6:.0f} MB of arrays, over the "
+            f"{limit / 1e6:.0f} MB limit. If this is intended, set SPHOTA_MAX_ADAPTER_MB."
+        )
+
+
+def _check_arrays(path: Path, z: dict[str, np.ndarray], meta: Any) -> None:
+    def bad(msg: str) -> AdapterError:
+        return AdapterError(f"{path.name} is not a valid adapter: {msg}")
+
+    if not isinstance(meta, dict) or not isinstance(meta.get("model"), str):
+        raise bad("meta must be a JSON object with a string 'model'")
+    for k, v in z.items():
+        if k == "meta":
+            continue
+        if v.dtype.kind != "f" or not np.isfinite(v).all():
+            raise bad(f"array {k} must hold finite floating-point numbers")
+    A, b = z["A"], z["b"]
+    if A.ndim != 2 or b.shape != (A.shape[1],):
+        raise bad(f"A must be (d_model, D) and b (D,), got {A.shape} and {b.shape}")
+    if ("A2" in z) != ("b2" in z) or ("A2" in z and z["A2"].shape != (A.shape[1], A.shape[1])):
+        raise bad("A2 and b2 must come together, with A2 of shape (D, D)")
+    hidden = [k for k in ("W1", "c1", "W2") if k in z]
+    if hidden and len(hidden) != 3:
+        raise bad("W1, c1 and W2 must come together")
+    if hidden:
+        W1, c1, W2 = z["W1"], z["c1"], z["W2"]
+        ok = (
+            W1.ndim == 2
+            and W1.shape[0] == A.shape[0]
+            and c1.shape == (W1.shape[1],)
+            and W2.shape == (W1.shape[1], A.shape[1])
+            and ("c2" not in z or z["c2"].shape == (A.shape[1],))
+        )
+        if not ok:
+            raise bad("hidden-layer shapes are inconsistent with A")
+
+
 def load_adapter(path: str | Path, sha256: str | None = None) -> Adapter:
+    """Load an adapter ``.npz`` (never a pickle). The file is checked for structure, size and
+    finite values. A checksum protects integrity, not intent: an adapter from an untrusted
+    source can still map chosen inputs to chosen codes (docs/threat-model.md)."""
     path = Path(path)
     if path.suffix != ".npz":
         raise AdapterError(f"adapters must be .npz files (got {path.name}); pickles are refused")
     if sha256 is not None and sha256_file(path) != sha256:
         raise AdapterError(f"checksum mismatch for adapter {path}; refusing to load it")
-    z = load_npz(path)
-    meta = json.loads(str(z["meta"]))
+    _check_container(path)
+    try:
+        z = load_npz(path)
+        meta = json.loads(str(z["meta"]))
+    except (ValueError, KeyError, OSError, zipfile.BadZipFile) as e:
+        raise AdapterError(
+            f"{path.name} is not a valid adapter file ({type(e).__name__}: {e}). "
+            "Re-create it with `sphota train-adapter` or use a registry adapter."
+        ) from e
+    _check_arrays(path, z, meta)
     f32 = {k: z[k].astype(np.float32) for k in ("W1", "c1", "W2", "c2") if k in z}
     return Adapter(
         model=meta.pop("model"),

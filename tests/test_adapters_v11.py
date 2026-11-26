@@ -65,3 +65,48 @@ def test_v12_registry_verifies_and_runs():
         assert ad.meta["set"] == "v1.2" and entry["kind"] == "mlp2"
         y = ad(rng.normal(size=(2, ad.in_dim)).astype(np.float32))
         assert y.shape == (2, 256) and np.isfinite(y).all()
+
+
+def _toy_arrays(d=8, D=4):
+    rng = np.random.default_rng(1)
+    return {
+        "A": rng.normal(size=(d, D)).astype(np.float32),
+        "b": np.zeros(D, np.float32),
+        "meta": np.array('{"model": "toy/model"}'),
+    }
+
+
+@pytest.mark.parametrize(
+    "mutate, match",
+    [
+        (lambda a: a.update(evil=np.zeros(3, np.float32)), "not an adapter file"),
+        (lambda a: a.pop("b"), "not an adapter file"),
+        (lambda a: a.update(b=np.zeros(5, np.float32)), "A must be"),
+        (lambda a: a.update(A=np.full((8, 4), np.nan, np.float32)), "finite"),
+        (lambda a: a.update(A=np.zeros((8, 4), np.int64)), "finite floating-point"),
+        (lambda a: a.update(W1=np.zeros((8, 16), np.float32)), "must come together"),
+        (lambda a: a.update(meta=np.array('["not", "an", "object"]')), "meta must be"),
+        (lambda a: a.update(meta=np.array("{not json")), "not a valid adapter file"),
+    ],
+)
+def test_hostile_adapter_files_are_refused(tmp_path, mutate, match):
+    arrays = _toy_arrays()
+    mutate(arrays)
+    p = tmp_path / "x.npz"
+    np.savez(p, **arrays)
+    with pytest.raises(AdapterError, match=match):
+        load_adapter(p)
+
+
+def test_adapter_size_limit_and_garbage(tmp_path, monkeypatch):
+    p = tmp_path / "big.npz"
+    np.savez(p, **_toy_arrays(), A2=np.zeros((4, 4), np.float32), b2=np.zeros(4, np.float32))
+    assert load_adapter(p).A2 is not None  # a valid optional layer loads
+    monkeypatch.setenv("SPHOTA_MAX_ADAPTER_MB", "0.0001")
+    with pytest.raises(AdapterError, match="over the"):
+        load_adapter(p)
+    monkeypatch.delenv("SPHOTA_MAX_ADAPTER_MB")
+    g = tmp_path / "garbage.npz"
+    g.write_bytes(b"this is not a zip archive")
+    with pytest.raises(AdapterError, match="not a readable"):
+        load_adapter(g)

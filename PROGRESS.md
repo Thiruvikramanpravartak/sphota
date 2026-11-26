@@ -1,5 +1,15 @@
 # Progress — final summary (v1.0.0rc1, space s1)
 
+## Latest (2026-11-26)
+- **Strategic review (D-057):** `docs/research/strategic-review.md`. Premortem of adoption, the
+  migration hub as the wedge, gaps for the paper and for security, and the order of work (PLAN M16).
+- **Shared-address capacity:** the research result as one number. Frozen release < 5 bits; best
+  research build 8.8–9.0 bits; with a strong anchor, languages ≥ 10 bits, so models are the limit.
+- **Security:** threat model; adapter files validated before use; privacy docs now say stored
+  vectors can be inverted to text and that codes are not a security boundary.
+- **Next:** owner runs GPU run 4 (D-055/D-056); then the retrieval benchmark and baselines at
+  equal bits, both pre-registered, on CPU.
+
 ## Where we are (2026-11-06, all sessions merged into `main`)
 - **Core build session** (this file's author): v1 s1 space, SDK/CLI, adapters, benchmark, D-017 gate
   experiments, v1.1 regions layer, repositioning. **Paper session** (PR #2, merged): paper rewritten

@@ -18,8 +18,13 @@ Codes are **not anonymization** and **not encryption**. In particular:
   code (or full code) appears in a shared dataset.
 * **Attribute inference.** The L1/L2 labels state topics directly (health, religion,
   politics, sexuality, …), which may be sensitive personal data under GDPR Art. 9.
-* **Inversion.** Codes cannot be inverted to the original text, but the reconstruction
-  vector supports retrieving *similar* texts from a corpus.
+* **Inversion of codes.** A code cannot be inverted to the original text, but its
+  reconstruction vector supports retrieving *similar* texts from a corpus.
+* **Inversion of vectors.** A stored canonical vector is an embedding. Text embeddings can be
+  inverted to their text with high fidelity (Morris et al., 2023, "Text Embeddings Reveal
+  (Almost) As Much As Text"). Implementations and users MUST treat stored canonical vectors with
+  the same care as the source text. The adapters make the canonical space public, which lowers
+  the cost of such an attack; no privacy property is claimed for vectors.
 
 ## 2. Privacy by depth
 
@@ -47,6 +52,13 @@ publishing counts. `sphota analyze --min-count` implements suppression.
 
 Like any embedding, codes can be steered by adversarial text (keyword stuffing, prompt-like
 content). Do not use codes alone for security decisions (moderation, access control).
+
+Adapters are a second adversarial surface. An adapter is a function chosen by its author: it can
+be built to send particular inputs to particular codes while behaving normally on ordinary text,
+and certification (Part 8) will not notice. A checksum proves that a file is the one its
+publisher made, not that the publisher is honest. Implementations SHOULD load only registry
+adapters by default and MUST validate the structure, shapes and size of any adapter file before
+use.
 Confidence is not robustness to adversaries; it is calibrated on natural paraphrase and
 translation noise only.
 
