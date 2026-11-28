@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use Sphota, please cite it as below."
+title: "How Many Bits of Meaning Do Languages and Embedding Models Share? A Pre-Registered Study with a Frozen Multilingual Code"
+type: software
+authors:
+  - name: "Thiruvikraman G S"
+license: Apache-2.0
+repository-code: "https://github.com/thiruvikramanpravartak/sphota"
+keywords: [embeddings, semantic-id, multilingual, quantization, pre-registration]

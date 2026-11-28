@@ -10,7 +10,7 @@ readme = "README.md"
 license = "Apache-2.0"
 license-files = ["LICENSE"]
 requires-python = ">=3.10"
-authors = [{ name = "The Sphota Authors" }]
+authors = [{ name = "Thiruvikraman G S" }]
 keywords = ["embeddings", "semantic-id", "multilingual", "quantization", "nlp", "search", "vector-database"]
 classifiers = [
   "Development Status :: 4 - Beta",

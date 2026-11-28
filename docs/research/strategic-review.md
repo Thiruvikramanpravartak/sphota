@@ -50,8 +50,8 @@ Ranked by how likely each is to be the cause.
    confirmed gate pass.
 7. **First contact embarrasses.** Wikipedia-derived labels on everyday text were wrong often
    enough to be hidden by default. Any surface that still shows them loses trust.
-8. **One anonymous maintainer.** "The Sphota Authors", no issues, no discussions, no roadmap
-   issues, no contributors. A standard needs visible people. (Owner decision.)
+8. **One maintainer.** The project now has a named author (Thiruvikraman G S), but one person, no
+   issues, no discussions, no roadmap issues and no contributors still read as a side project. A standard needs visible people. (Owner decision.)
 9. **The README contradicted itself.** It said no configuration passes the gate, and that one
    did. It described linear adapters after nonlinear became the default. Fixed with this review.
 10. **Research credibility.** One test set judged three runs; one result file was rebuilt from a

@@ -1,0 +1,1200 @@
+{"id": "41-en", "group": "41", "lang": "en", "text": "i want the status on my screen brightness"}
+{"id": "41-hi", "group": "41", "lang": "hi", "text": "मुझे अपनी स्क्रीन की चमक की स्थिति चाहिए"}
+{"id": "41-ta", "group": "41", "lang": "ta", "text": "நான் என்னுடைய திரையில் பிரகாசம் நிலையை வேண்டும்"}
+{"id": "41-es", "group": "41", "lang": "es", "text": "quiero el estado del brillo de mi pantalla"}
+{"id": "41-zh", "group": "41", "lang": "zh", "text": "我想要屏幕亮度的状态"}
+{"id": "41-ar", "group": "41", "lang": "ar", "text": "أبغى الحالة على سطوع الشاشة حقي"}
+{"id": "80-en", "group": "80", "lang": "en", "text": "set lights brightness higher"}
+{"id": "80-hi", "group": "80", "lang": "hi", "text": "रोशनी की चमक अधिक सेट करे"}
+{"id": "80-ta", "group": "80", "lang": "ta", "text": "விளக்கு ஒளியின் பிரகாசத்தை அதிகமாக மாற்று"}
+{"id": "80-es", "group": "80", "lang": "es", "text": "pon las luces con un brillo más alto"}
+{"id": "80-zh", "group": "80", "lang": "zh", "text": "设置灯光亮度更高"}
+{"id": "80-ar", "group": "80", "lang": "ar", "text": "خل سطوع الإضاءة اعلى"}
+{"id": "124-en", "group": "124", "lang": "en", "text": "olly tell me a joke"}
+{"id": "124-hi", "group": "124", "lang": "hi", "text": "ओली मुझे एक चुटकुला सुनाओ"}
+{"id": "124-ta", "group": "124", "lang": "ta", "text": "ஓலி ஒரு ஜோக் சொல்லு"}
+{"id": "124-es", "group": "124", "lang": "es", "text": "cuentame un chiste"}
+{"id": "124-zh", "group": "124", "lang": "zh", "text": "olly 给我讲个笑话"}
+{"id": "124-ar", "group": "124", "lang": "ar", "text": "أوللي خبرني نكتة"}
+{"id": "220-en", "group": "220", "lang": "en", "text": "play music from my rock list"}
+{"id": "220-hi", "group": "220", "lang": "hi", "text": "मेरी रॉक लिस्ट से गाना चलाओ"}
+{"id": "220-ta", "group": "220", "lang": "ta", "text": "எனது ராக் பட்டியலிலிருந்து இசையை இயக்கு"}
+{"id": "220-es", "group": "220", "lang": "es", "text": "pon música de mi lista de rock"}
+{"id": "220-zh", "group": "220", "lang": "zh", "text": "从我的摇滚列表播放音乐"}
+{"id": "220-ar", "group": "220", "lang": "ar", "text": "شغل اغاني من قائمة أغاني رومانسية"}
+{"id": "254-en", "group": "254", "lang": "en", "text": "olly play a good track from my favorite jazz player"}
+{"id": "254-hi", "group": "254", "lang": "hi", "text": "olly मेरे पसंदीदा भक्ति प्लेयर से एक अच्छा गाना बजाओ"}
+{"id": "254-ta", "group": "254", "lang": "ta", "text": "எனக்குப் பிடித்த பேரிலைச்சலுள்ள நிகழ்ச்சி பிளேயரில் இருந்து ஒல்லி ஒரு நல்ல ட்ராக்கை வாசிக்கிறேன்"}
+{"id": "254-es", "group": "254", "lang": "es", "text": "olly toca un buen tema de mi cantante jazz favorito"}
+{"id": "254-zh", "group": "254", "lang": "zh", "text": "olly 播放一首我的最喜爱的爵士乐手的曲子"}
+{"id": "254-ar", "group": "254", "lang": "ar", "text": "olly شغل أغنية حلوة من المفضلة حقي على مشغل موسيقى الجاز"}
+{"id": "261-en", "group": "261", "lang": "en", "text": "i can barely hear you"}
+{"id": "261-hi", "group": "261", "lang": "hi", "text": "मैं तुम्हें बड़ी मुश्किल से सुन पा रहा हूँ"}
+{"id": "261-ta", "group": "261", "lang": "ta", "text": "நான் உன்னைக் கேட்கவில்லை"}
+{"id": "261-es", "group": "261", "lang": "es", "text": "apenas puedo oírte"}
+{"id": "261-zh", "group": "261", "lang": "zh", "text": "我几乎听不到你的声音"}
+{"id": "261-ar", "group": "261", "lang": "ar", "text": "ما أسمعك مره"}
+{"id": "322-en", "group": "322", "lang": "en", "text": "enable my plug"}
+{"id": "322-hi", "group": "322", "lang": "hi", "text": "मेरा प्लग सक्षम करें"}
+{"id": "322-ta", "group": "322", "lang": "ta", "text": "என் பிளக்கை இயக்கு"}
+{"id": "322-es", "group": "322", "lang": "es", "text": "activa mi enchufe"}
+{"id": "322-zh", "group": "322", "lang": "zh", "text": "启用我的插头"}
+{"id": "322-ar", "group": "322", "lang": "ar", "text": "مكن القابس الخاص بي"}
+{"id": "399-en", "group": "399", "lang": "en", "text": "remove the first alarm"}
+{"id": "399-hi", "group": "399", "lang": "hi", "text": "पहला अलार्म हटाएं"}
+{"id": "399-ta", "group": "399", "lang": "ta", "text": "முதல் அலாரத்தை அகற்று"}
+{"id": "399-es", "group": "399", "lang": "es", "text": "elimina la primera alarma"}
+{"id": "399-zh", "group": "399", "lang": "zh", "text": "移除第一个闹钟"}
+{"id": "399-ar", "group": "399", "lang": "ar", "text": "ازيلي أول منبه"}
+{"id": "451-en", "group": "451", "lang": "en", "text": "get me the latest stock price for costco"}
+{"id": "451-hi", "group": "451", "lang": "hi", "text": "मेरे लिए रिलायंस का नवीनतम स्टॉक मूल्य प्राप्त करें"}
+{"id": "451-ta", "group": "451", "lang": "ta", "text": "சமீபத்திய காஸ்ட்கோவின் பங்கு விலை யை எனக்குக் கொடுங்கள்"}
+{"id": "451-es", "group": "451", "lang": "es", "text": "ponme lo último sobre el precio de las acciones de mercadona"}
+{"id": "451-zh", "group": "451", "lang": "zh", "text": "帮我查一下东方财富的股价"}
+{"id": "451-ar", "group": "451", "lang": "ar", "text": "هات لي آخر سعر حق أسهم الراجحي"}
+{"id": "576-en", "group": "576", "lang": "en", "text": "play all by playlist"}
+{"id": "576-hi", "group": "576", "lang": "hi", "text": "प्लेलिस्ट द्वारा सभी चालू करें"}
+{"id": "576-ta", "group": "576", "lang": "ta", "text": "பிளேலிஸ்ட் மூலம் அனைத்தையும் போடு"}
+{"id": "576-es", "group": "576", "lang": "es", "text": "pon todo por playlist"}
+{"id": "576-zh", "group": "576", "lang": "zh", "text": "播放所有的歌单"}
+{"id": "576-ar", "group": "576", "lang": "ar", "text": "شغل الكل من قايمة التشغيل"}
+{"id": "768-en", "group": "768", "lang": "en", "text": "tell me about the latest political news"}
+{"id": "768-hi", "group": "768", "lang": "hi", "text": "ताजा राजनीतिक खबरों के बारे में बताएं"}
+{"id": "768-ta", "group": "768", "lang": "ta", "text": "தற்போதைய அரசியல் செய்திகளை சொல்லுங்கள்"}
+{"id": "768-es", "group": "768", "lang": "es", "text": "dime las últimas noticias sobre política"}
+{"id": "768-zh", "group": "768", "lang": "zh", "text": "告诉我最近的时政新闻"}
+{"id": "768-ar", "group": "768", "lang": "ar", "text": "أخبرني عن آخر الأخبار سياسية"}
+{"id": "781-en", "group": "781", "lang": "en", "text": "play bilando"}
+{"id": "781-hi", "group": "781", "lang": "hi", "text": "bilando खेलें"}
+{"id": "781-ta", "group": "781", "lang": "ta", "text": "தள்ளிப் போகாதே பாடல் போடு"}
+{"id": "781-es", "group": "781", "lang": "es", "text": "pon bilando"}
+{"id": "781-zh", "group": "781", "lang": "zh", "text": "播放可可托海的牧羊人"}
+{"id": "781-ar", "group": "781", "lang": "ar", "text": "شغل المسافر راح"}
+{"id": "796-en", "group": "796", "lang": "en", "text": "confirm my alarm settings"}
+{"id": "796-hi", "group": "796", "lang": "hi", "text": "मेरे अलार्म सेटिंग की पुष्टि करो"}
+{"id": "796-ta", "group": "796", "lang": "ta", "text": "எனது அலாரத்தின் அமைப்புகளை உறுதிப்படுத்தவும்"}
+{"id": "796-es", "group": "796", "lang": "es", "text": "confirmar ajustes de mi alarma"}
+{"id": "796-zh", "group": "796", "lang": "zh", "text": "确认我的闹钟设置"}
+{"id": "796-ar", "group": "796", "lang": "ar", "text": "أكد لي اعدادات المنبه حقي"}
+{"id": "837-en", "group": "837", "lang": "en", "text": "what are the b. b. c. poll predictions for the upcoming us elections"}
+{"id": "837-hi", "group": "837", "lang": "hi", "text": "आगामी भारतीय चुनावों के लिए ज़ी न्यूज़ पोल की क्या चुनावी भविष्यवाणियां हैं"}
+{"id": "837-ta", "group": "837", "lang": "ta", "text": "இந்தியா டுடே வரவிருக்கும் தேர்தல்கள் பற்றிய செய்திகள்"}
+{"id": "837-es", "group": "837", "lang": "es", "text": "cuáles son las predicciones de las votaciones de r. t. v. e. para las próximas elecciones españolas"}
+{"id": "837-zh", "group": "837", "lang": "zh", "text": "英国广播公司对即将到来的美国大选的民意调查预测是什么"}
+{"id": "837-ar", "group": "837", "lang": "ar", "text": "ما هي توقعات مركز الجزيرة الاستطلاع في الانتخابات اللبنانية المقبلة"}
+{"id": "964-en", "group": "964", "lang": "en", "text": "i want dimmer lights"}
+{"id": "964-hi", "group": "964", "lang": "hi", "text": "मुझे मंद बत्तियाँ चाहिए"}
+{"id": "964-ta", "group": "964", "lang": "ta", "text": "எனக்கு மங்கலான விளக்குகள் வேண்டும்"}
+{"id": "964-es", "group": "964", "lang": "es", "text": "quiero luces más bajas"}
+{"id": "964-zh", "group": "964", "lang": "zh", "text": "我想灯光暗点"}
+{"id": "964-ar", "group": "964", "lang": "ar", "text": "أبغي تخفيف الأضواء"}
+{"id": "1191-en", "group": "1191", "lang": "en", "text": "if it's sunrise in stockholm what time is it in okinawa"}
+{"id": "1191-hi", "group": "1191", "lang": "hi", "text": "अगर इलाहबाद में सूर्योदय है तो वाराणसी में कितने बजे हैं"}
+{"id": "1191-ta", "group": "1191", "lang": "ta", "text": "டெல்லி சூரிய உதயம் என்றால் கோவா நேரம் என்ன"}
+{"id": "1191-es", "group": "1191", "lang": "es", "text": "si es el amanecer en estocolmo que hora es en okinawa"}
+{"id": "1191-zh", "group": "1191", "lang": "zh", "text": "如果现在是乌鲁木齐的日出时间冲绳岛是几点"}
+{"id": "1191-ar", "group": "1191", "lang": "ar", "text": "اذا شرقت الشمس في الرياض كم بيكون الوقت في سدير"}
+{"id": "1205-en", "group": "1205", "lang": "en", "text": "disable alarm for three p. m."}
+{"id": "1205-hi", "group": "1205", "lang": "hi", "text": "दोपहर तीन बजे के लिए अलार्म अक्षम करें"}
+{"id": "1205-ta", "group": "1205", "lang": "ta", "text": "மாலை மூன்று மணிக்கு அலாரத்தை முடக்கவும்."}
+{"id": "1205-es", "group": "1205", "lang": "es", "text": "quitar alarma de las tres de la tarde"}
+{"id": "1205-zh", "group": "1205", "lang": "zh", "text": "关掉下午三点的闹钟"}
+{"id": "1205-ar", "group": "1205", "lang": "ar", "text": "الغي منبه ثلاثة بعد الظهر"}
+{"id": "1352-en", "group": "1352", "lang": "en", "text": "please slow down volume of speaker"}
+{"id": "1352-hi", "group": "1352", "lang": "hi", "text": "कृपया स्पीकर का वॉल्यूम कम करो"}
+{"id": "1352-ta", "group": "1352", "lang": "ta", "text": "ஸ்பீக்கரின் ஒலியளவைக் குறைக்கவும்"}
+{"id": "1352-es", "group": "1352", "lang": "es", "text": "por favor baja el volumen del altavoz"}
+{"id": "1352-zh", "group": "1352", "lang": "zh", "text": "请把音箱的音量降低"}
+{"id": "1352-ar", "group": "1352", "lang": "ar", "text": "من فضلك خفض صوت السماعة"}
+{"id": "1371-en", "group": "1371", "lang": "en", "text": "what do we have on new york time's front page"}
+{"id": "1371-hi", "group": "1371", "lang": "hi", "text": "टाइम्स ऑफ इंडिया के पहले पन्ने पर हमारे पास क्या है"}
+{"id": "1371-ta", "group": "1371", "lang": "ta", "text": "நியூயார்க் டைம்ஸ் என்ன"}
+{"id": "1371-es", "group": "1371", "lang": "es", "text": "qué tenemos en la portada del new york times"}
+{"id": "1371-zh", "group": "1371", "lang": "zh", "text": "中国新闻网的头版上有什么"}
+{"id": "1371-ar", "group": "1371", "lang": "ar", "text": "وش عندنا في الصفحة الرئيسية حق مجلة زهرة الخليج"}
+{"id": "1440-en", "group": "1440", "lang": "en", "text": "play the latest rock songs having rating of four or above"}
+{"id": "1440-hi", "group": "1440", "lang": "hi", "text": "चार या उससे ऊपर की रेटिंग वाले नवीनतम भक्ति गाने चलाएं"}
+{"id": "1440-ta", "group": "1440", "lang": "ta", "text": "நான்கு அல்லது அதிக ரேட்டிங் கொண்ட சமீபத்திய ராக் பாடல்களைப் பிளே பண்ணு"}
+{"id": "1440-es", "group": "1440", "lang": "es", "text": "reproducir las últimas canciones de rock con una calificación de cuatro o superior"}
+{"id": "1440-zh", "group": "1440", "lang": "zh", "text": "播放最新评分四分或以上的摇滚歌曲"}
+{"id": "1440-ar", "group": "1440", "lang": "ar", "text": "قم بتشغيل آخر أغاني خليجية رومانسية"}
+{"id": "1454-en", "group": "1454", "lang": "en", "text": "set the alarm off"}
+{"id": "1454-hi", "group": "1454", "lang": "hi", "text": "अलार्म बंद करो"}
+{"id": "1454-ta", "group": "1454", "lang": "ta", "text": "அலாரத்தை அணைக்கவும்"}
+{"id": "1454-es", "group": "1454", "lang": "es", "text": "apaga la alarma"}
+{"id": "1454-zh", "group": "1454", "lang": "zh", "text": "关掉闹钟"}
+{"id": "1454-ar", "group": "1454", "lang": "ar", "text": "طفي المنبه"}
+{"id": "1509-en", "group": "1509", "lang": "en", "text": "do not make any noise until morning alarm"}
+{"id": "1509-hi", "group": "1509", "lang": "hi", "text": "सुबह का अलार्म बजने तक कोई शोर न करें"}
+{"id": "1509-ta", "group": "1509", "lang": "ta", "text": "காலை அலாரம் அடிக்கும் வரை எந்த சத்தமும் வேண்டாம்"}
+{"id": "1509-es", "group": "1509", "lang": "es", "text": "no hagas nada de ruido hasta la alarma de la mañana"}
+{"id": "1509-zh", "group": "1509", "lang": "zh", "text": "起床闹钟之前不要任何声音"}
+{"id": "1509-ar", "group": "1509", "lang": "ar", "text": "لا تسوي أي ضجة حتى منبه الصباح"}
+{"id": "1554-en", "group": "1554", "lang": "en", "text": "turn off the lamps"}
+{"id": "1554-hi", "group": "1554", "lang": "hi", "text": "बत्तियाँ बंद करो"}
+{"id": "1554-ta", "group": "1554", "lang": "ta", "text": "விளக்குகளை அணை"}
+{"id": "1554-es", "group": "1554", "lang": "es", "text": "apaga las lamparas"}
+{"id": "1554-zh", "group": "1554", "lang": "zh", "text": "把台灯关了"}
+{"id": "1554-ar", "group": "1554", "lang": "ar", "text": "طفي اللمبات"}
+{"id": "1796-en", "group": "1796", "lang": "en", "text": "date today"}
+{"id": "1796-hi", "group": "1796", "lang": "hi", "text": "आज की तिथि"}
+{"id": "1796-ta", "group": "1796", "lang": "ta", "text": "இன்று தேதி"}
+{"id": "1796-es", "group": "1796", "lang": "es", "text": "la fecha hoy"}
+{"id": "1796-zh", "group": "1796", "lang": "zh", "text": "今天日期"}
+{"id": "1796-ar", "group": "1796", "lang": "ar", "text": "تاريخ اليوم"}
+{"id": "2035-en", "group": "2035", "lang": "en", "text": "olly where is my food"}
+{"id": "2035-hi", "group": "2035", "lang": "hi", "text": "olly मेरा खाना कहाँ है"}
+{"id": "2035-ta", "group": "2035", "lang": "ta", "text": "ஓலி என் உணவு எங்கே"}
+{"id": "2035-es", "group": "2035", "lang": "es", "text": "alexa donde está mi comida"}
+{"id": "2035-zh", "group": "2035", "lang": "zh", "text": "我的食物在哪里"}
+{"id": "2035-ar", "group": "2035", "lang": "ar", "text": "olly وين أكلي"}
+{"id": "2113-en", "group": "2113", "lang": "en", "text": "tell me all the current events in my hometown"}
+{"id": "2113-hi", "group": "2113", "lang": "hi", "text": "मुझे मेरे गृहनगर की सभी वर्तमान घटनाओं के बारे में बताएं"}
+{"id": "2113-ta", "group": "2113", "lang": "ta", "text": "எனது சொந்த ஊரில் தற்போதைய நிகழ்வுகள் அனைத்தையும் சொல்லுங்கள்"}
+{"id": "2113-es", "group": "2113", "lang": "es", "text": "cuéntame todos los eventos actuales en mi pueblo natal"}
+{"id": "2113-zh", "group": "2113", "lang": "zh", "text": "告诉我目前在我家乡举办的所有活动"}
+{"id": "2113-ar", "group": "2113", "lang": "ar", "text": "قول لي كل الفعاليات الحالية في مدينتي"}
+{"id": "2146-en", "group": "2146", "lang": "en", "text": "what's the date of the winter solstice two years from now"}
+{"id": "2146-hi", "group": "2146", "lang": "hi", "text": "अब से दो साल बाद शीतकालीन संक्रांति की तारीख क्या है"}
+{"id": "2146-ta", "group": "2146", "lang": "ta", "text": "இரண்டு ஆண்டுகளுக்கு பிறகு குளிர்கால சங்கிராந்தி யின் தேதி என்ன"}
+{"id": "2146-es", "group": "2146", "lang": "es", "text": "en que fecha es el solsticio de invierno en dos años desde ahora"}
+{"id": "2146-zh", "group": "2146", "lang": "zh", "text": "两年后的冬至是几月几号"}
+{"id": "2146-ar", "group": "2146", "lang": "ar", "text": "كم بيكون التاريخ في تقويم أم القرى بعد سنتين من الحين"}
+{"id": "2288-en", "group": "2288", "lang": "en", "text": "start coffee at six am"}
+{"id": "2288-hi", "group": "2288", "lang": "hi", "text": "सुबह छह बजे कॉफी शुरू करें"}
+{"id": "2288-ta", "group": "2288", "lang": "ta", "text": "காலை ஆறு மணிக்கு காபி ஆரம்பம்"}
+{"id": "2288-es", "group": "2288", "lang": "es", "text": "comienza el cafe a las seis a. m."}
+{"id": "2288-zh", "group": "2288", "lang": "zh", "text": "早上六点开始喝咖啡"}
+{"id": "2288-ar", "group": "2288", "lang": "ar", "text": "ابدأ القهوة السادسة صباحا"}
+{"id": "2320-en", "group": "2320", "lang": "en", "text": "what is the weather this friday"}
+{"id": "2320-hi", "group": "2320", "lang": "hi", "text": "इस शुक्रवार को मौसम कैसा है"}
+{"id": "2320-ta", "group": "2320", "lang": "ta", "text": "இந்த வெள்ளிக்கிழமை வானிலை என்ன"}
+{"id": "2320-es", "group": "2320", "lang": "es", "text": "cómo está el tiempo este viernes"}
+{"id": "2320-zh", "group": "2320", "lang": "zh", "text": "这周五天气怎么样啊"}
+{"id": "2320-ar", "group": "2320", "lang": "ar", "text": "ما هو الطقس هذا الجمعة"}
+{"id": "2564-en", "group": "2564", "lang": "en", "text": "please set the alarm for next friday at six thirty am"}
+{"id": "2564-hi", "group": "2564", "lang": "hi", "text": "कृपया अगले शुक्रवार के लिए सुबह साढ़े छह बजे अलार्म लगा दें"}
+{"id": "2564-ta", "group": "2564", "lang": "ta", "text": "அடுத்த வெள்ளிக்கிழமை காலை ஆறு முப்பது மணிக்கு அலாரத்தை அமைக்கவும்"}
+{"id": "2564-es", "group": "2564", "lang": "es", "text": "por favor pon la alamar para el próximo viernes a las seis y media de la mañana"}
+{"id": "2564-zh", "group": "2564", "lang": "zh", "text": "设个下星期五六点半的闹钟"}
+{"id": "2564-ar", "group": "2564", "lang": "ar", "text": "تكفى حط المنبه على ستة ونص الصبح الجمعة الجاية"}
+{"id": "2610-en", "group": "2610", "lang": "en", "text": "i've canceled the order placed at mcd did it go through"}
+{"id": "2610-hi", "group": "2610", "lang": "hi", "text": "मैंने देवा भोजनालय पर दिए गए ऑर्डर को रद्द कर दिया है क्या यह पूरा हुआ"}
+{"id": "2610-ta", "group": "2610", "lang": "ta", "text": "ஸ்விக்கி இல் போடப்பட்ட ஆர்டரை நான் ரத்து செய்துவிட்டேன் அது நிறைவேறியதா"}
+{"id": "2610-es", "group": "2610", "lang": "es", "text": "he cancelado el pedido realizado en burger king se realizó"}
+{"id": "2610-zh", "group": "2610", "lang": "zh", "text": "我已经取消了麦当劳的订单"}
+{"id": "2610-ar", "group": "2610", "lang": "ar", "text": "القرية النجدية"}
+{"id": "2908-en", "group": "2908", "lang": "en", "text": "tell me if taco bell delivers"}
+{"id": "2908-hi", "group": "2908", "lang": "hi", "text": "मुझे बताओ कि क्या के एफ सी बचाता है"}
+{"id": "2908-ta", "group": "2908", "lang": "ta", "text": "அனந்த பவன் வழங்கினால் சொல்லுங்கள்"}
+{"id": "2908-es", "group": "2908", "lang": "es", "text": "dime si taco bell hace envíos"}
+{"id": "2908-zh", "group": "2908", "lang": "zh", "text": "告诉我梅江饭店送不送外卖"}
+{"id": "2908-ar", "group": "2908", "lang": "ar", "text": "ريدان"}
+{"id": "2931-en", "group": "2931", "lang": "en", "text": "play atmosphere next"}
+{"id": "2931-hi", "group": "2931", "lang": "hi", "text": "तुम मिले खेलने का प्यार किया तोह"}
+{"id": "2931-ta", "group": "2931", "lang": "ta", "text": "அடுத்தது வளிமண்டலம்"}
+{"id": "2931-es", "group": "2931", "lang": "es", "text": "pon si fuera ella luego"}
+{"id": "2931-zh", "group": "2931", "lang": "zh", "text": "接下来播放背对背拥抱"}
+{"id": "2931-ar", "group": "2931", "lang": "ar", "text": "شغل اول حكايتنا اللي بعده"}
+{"id": "3212-en", "group": "3212", "lang": "en", "text": "remind me to do something then"}
+{"id": "3212-hi", "group": "3212", "lang": "hi", "text": "मुझे फिर कुछ करने के लिए याद दिलाना"}
+{"id": "3212-ta", "group": "3212", "lang": "ta", "text": "பிறகு ஏதாவது செய்ய நினைவூட்டவும்"}
+{"id": "3212-es", "group": "3212", "lang": "es", "text": "recuérdame hacer algo entonces"}
+{"id": "3212-zh", "group": "3212", "lang": "zh", "text": "提醒我以后做点什么"}
+{"id": "3212-ar", "group": "3212", "lang": "ar", "text": "ذكرني أسوي حاجة بعدين"}
+{"id": "3400-en", "group": "3400", "lang": "en", "text": "play a live version of elton john"}
+{"id": "3400-hi", "group": "3400", "lang": "hi", "text": "अरिजीत सिंह का लाइव संस्करण चलाएं"}
+{"id": "3400-ta", "group": "3400", "lang": "ta", "text": "விஜய் அன்டனி நேரலை பதிப்பை போடு"}
+{"id": "3400-es", "group": "3400", "lang": "es", "text": "pon una versión en vivo de elton john"}
+{"id": "3400-zh", "group": "3400", "lang": "zh", "text": "播放一个蔡徐坤的音乐现场版本"}
+{"id": "3400-ar", "group": "3400", "lang": "ar", "text": "شغل لي نسخة حية من إلتون جون"}
+{"id": "3407-en", "group": "3407", "lang": "en", "text": "are there any forecasts of rain or snow this week"}
+{"id": "3407-hi", "group": "3407", "lang": "hi", "text": "क्या इस सप्ताह बारिश या हिमपात का कोई पूर्वानुमान है"}
+{"id": "3407-ta", "group": "3407", "lang": "ta", "text": "இந்த வாரம் மழை அல்லது பனி பற்றிய முன்னறிவிப்புகள் உள்ளதா"}
+{"id": "3407-es", "group": "3407", "lang": "es", "text": "hay alguna previsión de lluvia o nieve esta semana"}
+{"id": "3407-zh", "group": "3407", "lang": "zh", "text": "这周天气预报有雨雪吗"}
+{"id": "3407-ar", "group": "3407", "lang": "ar", "text": "هل هناك توقعات مطر أو ثلج هذا الاسبوع"}
+{"id": "3433-en", "group": "3433", "lang": "en", "text": "new pop music"}
+{"id": "3433-hi", "group": "3433", "lang": "hi", "text": "नया पॉप संगीत"}
+{"id": "3433-ta", "group": "3433", "lang": "ta", "text": "புதிய அனிருத் இசை"}
+{"id": "3433-es", "group": "3433", "lang": "es", "text": "nueva música pop"}
+{"id": "3433-zh", "group": "3433", "lang": "zh", "text": "最新流行音乐"}
+{"id": "3433-ar", "group": "3433", "lang": "ar", "text": "اغنية بوب الجديدة"}
+{"id": "3809-en", "group": "3809", "lang": "en", "text": "slow down the speaker volume"}
+{"id": "3809-hi", "group": "3809", "lang": "hi", "text": "स्पीकर वॉल्यूम धीमा करें"}
+{"id": "3809-ta", "group": "3809", "lang": "ta", "text": "ஸ்பீக்கர் ஒலியைக் குறைக்கவும்"}
+{"id": "3809-es", "group": "3809", "lang": "es", "text": "baja el volumen del altavoz"}
+{"id": "3809-zh", "group": "3809", "lang": "zh", "text": "调低音箱音量"}
+{"id": "3809-ar", "group": "3809", "lang": "ar", "text": "خفض صوت السماعة"}
+{"id": "3886-en", "group": "3886", "lang": "en", "text": "any alarms currently listed"}
+{"id": "3886-hi", "group": "3886", "lang": "hi", "text": "कोई अलार्म्स हैं क्या अभी"}
+{"id": "3886-ta", "group": "3886", "lang": "ta", "text": "தற்போது ஏதேனும் அலாரங்கள் பட்டியலிடப்பட்டுள்ளனவா"}
+{"id": "3886-es", "group": "3886", "lang": "es", "text": "alguna alarma activa actualmente"}
+{"id": "3886-zh", "group": "3886", "lang": "zh", "text": "当前罗列的任何闹钟"}
+{"id": "3886-ar", "group": "3886", "lang": "ar", "text": "عندي أي منبهات في القائمة الحين"}
+{"id": "3982-en", "group": "3982", "lang": "en", "text": "please select the first song in my itunes library"}
+{"id": "3982-hi", "group": "3982", "lang": "hi", "text": "कृपया मेरी आईट्यून्स लाइब्रेरी में पहला गाना चुनें"}
+{"id": "3982-ta", "group": "3982", "lang": "ta", "text": "எனது மெலடி ஹிட்ஸ்ல் முதல் பாடலைத் தேர்ந்தெடு"}
+{"id": "3982-es", "group": "3982", "lang": "es", "text": "por favor selecciona la primera canción en mi biblioteca de itunes"}
+{"id": "3982-zh", "group": "3982", "lang": "zh", "text": "请选择我 itunes 歌库里的第一首歌曲"}
+{"id": "3982-ar", "group": "3982", "lang": "ar", "text": "لو سمحت اختار الأغنية الأولى من مكتبة itunes"}
+{"id": "4040-en", "group": "4040", "lang": "en", "text": "play the song i listen to the most"}
+{"id": "4040-hi", "group": "4040", "lang": "hi", "text": "वह गाना बजाएं जो मैं सबसे ज्यादा सुनता हूँ"}
+{"id": "4040-ta", "group": "4040", "lang": "ta", "text": "நான் அதிகம் கேட்கும் பாடலை போடு"}
+{"id": "4040-es", "group": "4040", "lang": "es", "text": "pon la canción que yo escucho más"}
+{"id": "4040-zh", "group": "4040", "lang": "zh", "text": "播放我听的最多的歌"}
+{"id": "4040-ar", "group": "4040", "lang": "ar", "text": "song i listen the most"}
+{"id": "4212-en", "group": "4212", "lang": "en", "text": "am i going to be able to mow the grass this evening"}
+{"id": "4212-hi", "group": "4212", "lang": "hi", "text": "क्या मई आज शाम घास काटने में समर्थ हूँ"}
+{"id": "4212-ta", "group": "4212", "lang": "ta", "text": "இன்று மாலை நான் புல் வெட்ட முடியுமா"}
+{"id": "4212-es", "group": "4212", "lang": "es", "text": "voy a poder cortar el césped esta noche"}
+{"id": "4212-zh", "group": "4212", "lang": "zh", "text": "今晚我要割草吗"}
+{"id": "4212-ar", "group": "4212", "lang": "ar", "text": "تتوقع يمديني اقص العشب في المسا"}
+{"id": "4216-en", "group": "4216", "lang": "en", "text": "tell me the funniest joke that was ever told"}
+{"id": "4216-hi", "group": "4216", "lang": "hi", "text": "मुझे अब तक का सबसे मजेदार चुटकुला बताओ"}
+{"id": "4216-ta", "group": "4216", "lang": "ta", "text": "எப்போதும் சொல்லப்பட்ட வேடிக்கையான நகைச்சுவையை என்னிடம் சொல்லுங்கள்"}
+{"id": "4216-es", "group": "4216", "lang": "es", "text": "dime la broma más divertida que jamás se haya contado"}
+{"id": "4216-zh", "group": "4216", "lang": "zh", "text": "告诉我有史以来最好笑的笑话"}
+{"id": "4216-ar", "group": "4216", "lang": "ar", "text": "خبرني بأظرف نكتة سمعتها عن الاطلاق"}
+{"id": "4299-en", "group": "4299", "lang": "en", "text": "make the light in here redder"}
+{"id": "4299-hi", "group": "4299", "lang": "hi", "text": "यहाँ लाल रंग में रोशनी करो"}
+{"id": "4299-ta", "group": "4299", "lang": "ta", "text": "இங்குள்ள ஒளியை சிவப்பு நிறமாக மாற்றவும்"}
+{"id": "4299-es", "group": "4299", "lang": "es", "text": "haz que la luz de aquí sea más roja"}
+{"id": "4299-zh", "group": "4299", "lang": "zh", "text": "调整这里的灯光变更红"}
+{"id": "4299-ar", "group": "4299", "lang": "ar", "text": "خلي الإضاءة هنا محمره أكثر"}
+{"id": "4336-en", "group": "4336", "lang": "en", "text": "what is the time in china"}
+{"id": "4336-hi", "group": "4336", "lang": "hi", "text": "चीन में समय क्या है"}
+{"id": "4336-ta", "group": "4336", "lang": "ta", "text": "சைனாவில் நேரம் என்ன"}
+{"id": "4336-es", "group": "4336", "lang": "es", "text": "que hora es en china"}
+{"id": "4336-zh", "group": "4336", "lang": "zh", "text": "中国现在几点"}
+{"id": "4336-ar", "group": "4336", "lang": "ar", "text": "كم الساعة في السعودية"}
+{"id": "4449-en", "group": "4449", "lang": "en", "text": "is it going to rain at one p. m. today"}
+{"id": "4449-hi", "group": "4449", "lang": "hi", "text": "क्या आज एक बजे बारिश होने वाली है"}
+{"id": "4449-ta", "group": "4449", "lang": "ta", "text": "இன்று பிற்பகல் ஒரு மணி மணிக்கு மழை பெய்யுமா"}
+{"id": "4449-es", "group": "4449", "lang": "es", "text": "va a llover a las una de la tarde hoy"}
+{"id": "4449-zh", "group": "4449", "lang": "zh", "text": "今天下午一点会下雨吗"}
+{"id": "4449-ar", "group": "4449", "lang": "ar", "text": "هل ستمطر الساعة وحدة اليوم"}
+{"id": "4831-en", "group": "4831", "lang": "en", "text": "speaker volume increase"}
+{"id": "4831-hi", "group": "4831", "lang": "hi", "text": "स्पीकर वॉल्यूम बढ़ाना"}
+{"id": "4831-ta", "group": "4831", "lang": "ta", "text": "ஒலி பெருக்கியின் ஒலி அளவை கொஞ்சம் உயர்த்தவும்"}
+{"id": "4831-es", "group": "4831", "lang": "es", "text": "aumenta el volumen del altavoz"}
+{"id": "4831-zh", "group": "4831", "lang": "zh", "text": "调高音箱音量"}
+{"id": "4831-ar", "group": "4831", "lang": "ar", "text": "ارفع صوت السماعة"}
+{"id": "4887-en", "group": "4887", "lang": "en", "text": "save my opinion on adele's song"}
+{"id": "4887-hi", "group": "4887", "lang": "hi", "text": "जुबिन नौटियाल के संगीत पर मेरी राय बचाओ"}
+{"id": "4887-ta", "group": "4887", "lang": "ta", "text": "விஜய் ஆண்டனி பாடலில் எனது கருத்தைச் சேமிக்கவும்"}
+{"id": "4887-es", "group": "4887", "lang": "es", "text": "guarda mi opinión sobre la canción de adele"}
+{"id": "4887-zh", "group": "4887", "lang": "zh", "text": "保存我对毛阿敏歌曲的看法"}
+{"id": "4887-ar", "group": "4887", "lang": "ar", "text": "سجل رأي على اغنية راشد الماجد"}
+{"id": "4955-en", "group": "4955", "lang": "en", "text": "would you love to see"}
+{"id": "4955-hi", "group": "4955", "lang": "hi", "text": "क्या आप देखना पसंद करेंगे"}
+{"id": "4955-ta", "group": "4955", "lang": "ta", "text": "நீ இதைப் பாக்க விரும்புறியா"}
+{"id": "4955-es", "group": "4955", "lang": "es", "text": "te gustaria verlo"}
+{"id": "4955-zh", "group": "4955", "lang": "zh", "text": "你愿意看看吗"}
+{"id": "4955-ar", "group": "4955", "lang": "ar", "text": "هل تحب أن ترى"}
+{"id": "5006-en", "group": "5006", "lang": "en", "text": "what times are my alarms set for"}
+{"id": "5006-hi", "group": "5006", "lang": "hi", "text": "मेरे अलार्म कितने बजे सेट हैं"}
+{"id": "5006-ta", "group": "5006", "lang": "ta", "text": "எனது அலாரங்கள் எந்த நேரங்களுக்கு அமைக்கப்பட்டுள்ளன"}
+{"id": "5006-es", "group": "5006", "lang": "es", "text": "a qué horas están ajustadas mis alarmas"}
+{"id": "5006-zh", "group": "5006", "lang": "zh", "text": "我的闹钟定了多少次啊"}
+{"id": "5006-ar", "group": "5006", "lang": "ar", "text": "ما هي الأوقات التي تم فيها ضبط المنبهات حقي"}
+{"id": "5062-en", "group": "5062", "lang": "en", "text": "please play me songs from the eighties"}
+{"id": "5062-hi", "group": "5062", "lang": "hi", "text": "कृपया मेरे लिए अस्सी दशक के गाने बजाएं"}
+{"id": "5062-ta", "group": "5062", "lang": "ta", "text": "எண்பதுகளின் பாடல்களை எனக்கு இசையுங்கள்"}
+{"id": "5062-es", "group": "5062", "lang": "es", "text": "por favor ponme canciones de los ochenta"}
+{"id": "5062-zh", "group": "5062", "lang": "zh", "text": "请给我播放八十年代的歌"}
+{"id": "5062-ar", "group": "5062", "lang": "ar", "text": "لو سمحت شغلي اغاني الثمانينات"}
+{"id": "5225-en", "group": "5225", "lang": "en", "text": "what is the date next wednesday"}
+{"id": "5225-hi", "group": "5225", "lang": "hi", "text": "अगले बुधवार की तारीख क्या है"}
+{"id": "5225-ta", "group": "5225", "lang": "ta", "text": "அடுத்த புதன் தேதி என்ன"}
+{"id": "5225-es", "group": "5225", "lang": "es", "text": "que fecha es el próximo miercoles"}
+{"id": "5225-zh", "group": "5225", "lang": "zh", "text": "下周三是几号"}
+{"id": "5225-ar", "group": "5225", "lang": "ar", "text": "ما هو تاريخ الأربعاء القادم"}
+{"id": "5279-en", "group": "5279", "lang": "en", "text": "please play only sad song in music player"}
+{"id": "5279-hi", "group": "5279", "lang": "hi", "text": "कृपया म्यूजिक प्लेयर में केवल दुखद गाना बजाएं"}
+{"id": "5279-ta", "group": "5279", "lang": "ta", "text": "சோகம் இசை வாசிப்பாளர்"}
+{"id": "5279-es", "group": "5279", "lang": "es", "text": "por favor pon solo una canción triste en el reproductor de música"}
+{"id": "5279-zh", "group": "5279", "lang": "zh", "text": "请在音乐播放器中只播放悲伤的歌曲"}
+{"id": "5279-ar", "group": "5279", "lang": "ar", "text": "sad music player"}
+{"id": "5378-en", "group": "5378", "lang": "en", "text": "s."}
+{"id": "5378-hi", "group": "5378", "lang": "hi", "text": "एस"}
+{"id": "5378-ta", "group": "5378", "lang": "ta", "text": "கள்"}
+{"id": "5378-es", "group": "5378", "lang": "es", "text": "s"}
+{"id": "5378-zh", "group": "5378", "lang": "zh", "text": "s."}
+{"id": "5378-ar", "group": "5378", "lang": "ar", "text": "س"}
+{"id": "5557-en", "group": "5557", "lang": "en", "text": "i want reggae"}
+{"id": "5557-hi", "group": "5557", "lang": "hi", "text": "मुझे राग संगीत चाहिए"}
+{"id": "5557-ta", "group": "5557", "lang": "ta", "text": "எனக்கு ரெக்கை முலைத்து பாடல் வேண்டும்"}
+{"id": "5557-es", "group": "5557", "lang": "es", "text": "quiero reggae"}
+{"id": "5557-zh", "group": "5557", "lang": "zh", "text": "我想听雷鬼"}
+{"id": "5557-ar", "group": "5557", "lang": "ar", "text": "reggae"}
+{"id": "5570-en", "group": "5570", "lang": "en", "text": "find food and order"}
+{"id": "5570-hi", "group": "5570", "lang": "hi", "text": "भोजन और आदेश खोजें"}
+{"id": "5570-ta", "group": "5570", "lang": "ta", "text": "உணவு மற்றும் ஆர்டரை கண்டுபிடிக்கவும்"}
+{"id": "5570-es", "group": "5570", "lang": "es", "text": "encuentra comida y pide"}
+{"id": "5570-zh", "group": "5570", "lang": "zh", "text": "找食物并且订购"}
+{"id": "5570-ar", "group": "5570", "lang": "ar", "text": "اطلب اكل"}
+{"id": "5919-en", "group": "5919", "lang": "en", "text": "what is the latest update on the new york bridge proposal"}
+{"id": "5919-hi", "group": "5919", "lang": "hi", "text": "बुलेट ट्रेन प्रस्ताव पर नवीनतम अपडेट क्या है"}
+{"id": "5919-ta", "group": "5919", "lang": "ta", "text": "நியூயார்க் பிரிட்ஜ் திட்டம் பற்றிய சமீபத்திய புதுப்பிப்பு என்ன"}
+{"id": "5919-es", "group": "5919", "lang": "es", "text": "cuál es la última actualización de la mallorca noticias"}
+{"id": "5919-zh", "group": "5919", "lang": "zh", "text": "成都天府国际机场有什么最新进展"}
+{"id": "5919-ar", "group": "5919", "lang": "ar", "text": "ما هو آخر تحديث الصراع في اليمن"}
+{"id": "5952-en", "group": "5952", "lang": "en", "text": "say a good joke for me right now"}
+{"id": "5952-hi", "group": "5952", "lang": "hi", "text": "मुझे एक अच्छा चुटकुला सुनाओ"}
+{"id": "5952-ta", "group": "5952", "lang": "ta", "text": "இப்போது எனக்கு ஒரு நல்ல நகைச்சுவை சொல்லுங்கள்"}
+{"id": "5952-es", "group": "5952", "lang": "es", "text": "cuéntame un buen chiste ahora mismo"}
+{"id": "5952-zh", "group": "5952", "lang": "zh", "text": "现在给我讲一个有趣的笑话"}
+{"id": "5952-ar", "group": "5952", "lang": "ar", "text": "قول لي نكتة كويسة الحين"}
+{"id": "6116-en", "group": "6116", "lang": "en", "text": "info on this week weather"}
+{"id": "6116-hi", "group": "6116", "lang": "hi", "text": "इस सप्ताह के मौसम की जानकारी"}
+{"id": "6116-ta", "group": "6116", "lang": "ta", "text": "இந்த வார வானிலை பற்றிய தகவல்"}
+{"id": "6116-es", "group": "6116", "lang": "es", "text": "información del tiempo de esta semana"}
+{"id": "6116-zh", "group": "6116", "lang": "zh", "text": "这周天气信息"}
+{"id": "6116-ar", "group": "6116", "lang": "ar", "text": "معلومات عن الطقس هذا الأسبوع"}
+{"id": "6147-en", "group": "6147", "lang": "en", "text": "find funny jokes"}
+{"id": "6147-hi", "group": "6147", "lang": "hi", "text": "मज़ेदार चुटकुले खोजें"}
+{"id": "6147-ta", "group": "6147", "lang": "ta", "text": "வேடிக்கையான நகைச்சுவைகளைக் கண்டறியவும்"}
+{"id": "6147-es", "group": "6147", "lang": "es", "text": "encuentra chistes graciosos"}
+{"id": "6147-zh", "group": "6147", "lang": "zh", "text": "找好笑的笑话"}
+{"id": "6147-ar", "group": "6147", "lang": "ar", "text": "شوف نكت تضحك"}
+{"id": "6151-en", "group": "6151", "lang": "en", "text": "i want to know today's weather"}
+{"id": "6151-hi", "group": "6151", "lang": "hi", "text": "मुझे आज का मौसम जानना है"}
+{"id": "6151-ta", "group": "6151", "lang": "ta", "text": "இன்றைய வானிலையை அறிய விரும்புகிறேன்"}
+{"id": "6151-es", "group": "6151", "lang": "es", "text": "quiero saber el tiempo para hoy"}
+{"id": "6151-zh", "group": "6151", "lang": "zh", "text": "我想知道今天的天气情况"}
+{"id": "6151-ar", "group": "6151", "lang": "ar", "text": "اريد ان اعرف الطقس حق اليوم"}
+{"id": "6174-en", "group": "6174", "lang": "en", "text": "make it brighter in here"}
+{"id": "6174-hi", "group": "6174", "lang": "hi", "text": "इसे यहाँ उज्जवल बनाएं"}
+{"id": "6174-ta", "group": "6174", "lang": "ta", "text": "அதை இங்கே பிரகாசமாக்கச் செய்யுங்கள்"}
+{"id": "6174-es", "group": "6174", "lang": "es", "text": "haz lo más brillante aquí"}
+{"id": "6174-zh", "group": "6174", "lang": "zh", "text": "让这里更亮"}
+{"id": "6174-ar", "group": "6174", "lang": "ar", "text": "خليه منور اكثر هنا"}
+{"id": "6220-en", "group": "6220", "lang": "en", "text": "please see what you wrote for this question"}
+{"id": "6220-hi", "group": "6220", "lang": "hi", "text": "कृपया देखें कि इस प्रश्न के लिए आपने क्या लिखा है"}
+{"id": "6220-ta", "group": "6220", "lang": "ta", "text": "இந்தக் கேள்விக்கு நீங்கள் எழுதியதைப் பார்க்கவும்"}
+{"id": "6220-es", "group": "6220", "lang": "es", "text": "por favor mira lo que escribiste para esta pregunta"}
+{"id": "6220-zh", "group": "6220", "lang": "zh", "text": "请看你写的答案"}
+{"id": "6220-ar", "group": "6220", "lang": "ar", "text": "من فضلك شوف وش كتبت حق هذا السؤال"}
+{"id": "6221-en", "group": "6221", "lang": "en", "text": "i do not know how to answer this question you left a word or two out"}
+{"id": "6221-hi", "group": "6221", "lang": "hi", "text": "मुझे नहीं पता कि इस प्रश्न का उत्तर कैसे दूं आपने एक-दो शब्द छोड़े हैं"}
+{"id": "6221-ta", "group": "6221", "lang": "ta", "text": "இந்த கேள்விக்கு எப்படி பதில் சொல்வது என்று தெரியவில்லை நீங்கள் ஓரிரு வார்த்தைகளை விட்டுவிட்டீர்கள்"}
+{"id": "6221-es", "group": "6221", "lang": "es", "text": "no se como responder a esta pregunta dejaste una palabra o dos"}
+{"id": "6221-zh", "group": "6221", "lang": "zh", "text": "我不知道该怎么回答这个问题你可能遗漏了一两个单词"}
+{"id": "6221-ar", "group": "6221", "lang": "ar", "text": "ما اعرف كيف اجاوب هذا السؤال انت تركت كلمة أو كلمتين"}
+{"id": "6268-en", "group": "6268", "lang": "en", "text": "if you had to kill someone to save three people would you do it and if so why"}
+{"id": "6268-hi", "group": "6268", "lang": "hi", "text": "अगर आपको तीन लोगों को बचाने के लिए किसी को मारना पड़े तो क्या आप ऐसा करेंगे और अगर हाँ तो क्यों"}
+{"id": "6268-ta", "group": "6268", "lang": "ta", "text": "மூன்று பேரைக் காப்பாற்ற நீங்கள் ஒருவரைக் கொல்ல வேண்டும் என்றால் அதைச் செய்வீர்களா"}
+{"id": "6268-es", "group": "6268", "lang": "es", "text": "si tuvieras que matar a alguien para salvar a tres personas lo harias y si es asi por que"}
+{"id": "6268-zh", "group": "6268", "lang": "zh", "text": "如果为了救三个人你必须杀一个人你会这样做吗如果会告诉我为什么"}
+{"id": "6268-ar", "group": "6268", "lang": "ar", "text": "إذا كان عليك قتل شخص ما لإنقاذ ثلاثة أشخاص فهل ستفعل ذلك وإذا كان الأمر كذلك فلماذا"}
+{"id": "6319-en", "group": "6319", "lang": "en", "text": "do you think i should go to the theater today"}
+{"id": "6319-hi", "group": "6319", "lang": "hi", "text": "क्या आपको लगता है कि मुझे आज नाटकशाला जाना चाहिए"}
+{"id": "6319-ta", "group": "6319", "lang": "ta", "text": "நான் இன்று தியேட்டருக்கு செல்ல வேண்டும் என்று நினைக்கிறீர்களா"}
+{"id": "6319-es", "group": "6319", "lang": "es", "text": "crees que debería ir al teatro hoy"}
+{"id": "6319-zh", "group": "6319", "lang": "zh", "text": "你认为我今天应该去剧院吗"}
+{"id": "6319-ar", "group": "6319", "lang": "ar", "text": "تعتقد يلزمني أروح المسرح اليوم"}
+{"id": "6405-en", "group": "6405", "lang": "en", "text": "what sound does a dog make"}
+{"id": "6405-hi", "group": "6405", "lang": "hi", "text": "कुत्ता क्या आवाज करता है"}
+{"id": "6405-ta", "group": "6405", "lang": "ta", "text": "ஒரு நாய் என்ன ஒலி எழுப்புகிறது"}
+{"id": "6405-es", "group": "6405", "lang": "es", "text": "que sonido hace un perro"}
+{"id": "6405-zh", "group": "6405", "lang": "zh", "text": "狗会发出什么声音"}
+{"id": "6405-ar", "group": "6405", "lang": "ar", "text": "وش الصوت اللي يسويه الكلب"}
+{"id": "6457-en", "group": "6457", "lang": "en", "text": "are you smart"}
+{"id": "6457-hi", "group": "6457", "lang": "hi", "text": "क्या आप चतुर हैं"}
+{"id": "6457-ta", "group": "6457", "lang": "ta", "text": "நீ புத்திசாலியா"}
+{"id": "6457-es", "group": "6457", "lang": "es", "text": "eres inteligente"}
+{"id": "6457-zh", "group": "6457", "lang": "zh", "text": "你聪明吗"}
+{"id": "6457-ar", "group": "6457", "lang": "ar", "text": "هل انت ذكي"}
+{"id": "6495-en", "group": "6495", "lang": "en", "text": "can you please advise"}
+{"id": "6495-hi", "group": "6495", "lang": "hi", "text": "क्या आप सलाह दे सकते हैं"}
+{"id": "6495-ta", "group": "6495", "lang": "ta", "text": "தயவுசெய்து ஆலோசனை கூற முடியுமா"}
+{"id": "6495-es", "group": "6495", "lang": "es", "text": "puedes aconsejarme por favor"}
+{"id": "6495-zh", "group": "6495", "lang": "zh", "text": "你能给我些建议么"}
+{"id": "6495-ar", "group": "6495", "lang": "ar", "text": "ممكن تنصحني لو سمحت"}
+{"id": "6550-en", "group": "6550", "lang": "en", "text": "i got promoted today it feels so good"}
+{"id": "6550-hi", "group": "6550", "lang": "hi", "text": "आज मेरा प्रमोशन हो गया बहुत अच्छा लग रहा है"}
+{"id": "6550-ta", "group": "6550", "lang": "ta", "text": "எனக்கு இன்று பதவி உயர்வு கிடைத்தது அது மிகவும் நன்றாக இருக்கிறது"}
+{"id": "6550-es", "group": "6550", "lang": "es", "text": "me ascendieron hoy se siente tan bien"}
+{"id": "6550-zh", "group": "6550", "lang": "zh", "text": "我今天升职了感觉真好"}
+{"id": "6550-ar", "group": "6550", "lang": "ar", "text": "ترقيت اليوم شعور جيد جدًا"}
+{"id": "6623-en", "group": "6623", "lang": "en", "text": "who are your developers"}
+{"id": "6623-hi", "group": "6623", "lang": "hi", "text": "आपके डेवलपर कौन हैं"}
+{"id": "6623-ta", "group": "6623", "lang": "ta", "text": "உங்கள் டெவலப்பர்கள் யார்"}
+{"id": "6623-es", "group": "6623", "lang": "es", "text": "quienes son tus promotores"}
+{"id": "6623-zh", "group": "6623", "lang": "zh", "text": "谁是你的开发者"}
+{"id": "6623-ar", "group": "6623", "lang": "ar", "text": "مين طورك"}
+{"id": "6722-en", "group": "6722", "lang": "en", "text": "is there anything i should be reminded about"}
+{"id": "6722-hi", "group": "6722", "lang": "hi", "text": "क्या ऐसा कुछ है जिसके बारे में मुझे याद दिलाया जाना चाहिए"}
+{"id": "6722-ta", "group": "6722", "lang": "ta", "text": "நான் ஏதாவது நினைவூட்டப்பட வேண்டுமா"}
+{"id": "6722-es", "group": "6722", "lang": "es", "text": "hay algo que deba recordarme"}
+{"id": "6722-zh", "group": "6722", "lang": "zh", "text": "有什么事情是我需要做的吗"}
+{"id": "6722-ar", "group": "6722", "lang": "ar", "text": "فيه شي لازم تذكرني فيه"}
+{"id": "6746-en", "group": "6746", "lang": "en", "text": "set first week of june as holiday in my calendar"}
+{"id": "6746-hi", "group": "6746", "lang": "hi", "text": "जून के पहले सप्ताह को मेरे कैलेंडर में छुट्टी के रूप में सेट करें"}
+{"id": "6746-ta", "group": "6746", "lang": "ta", "text": "என்னுடைய நாட்காட்டியில் ஜூன் முதல் வாரத்தை விடுமுறையாக அமைத்தேன்"}
+{"id": "6746-es", "group": "6746", "lang": "es", "text": "poner la primera semana de junio como vacaciones en mi calendario"}
+{"id": "6746-zh", "group": "6746", "lang": "zh", "text": "在我的日历上把六月第一周定为假日"}
+{"id": "6746-ar", "group": "6746", "lang": "ar", "text": "سجل الأسبوع الأول من يونيو اجازة في التقويم حقي"}
+{"id": "6798-en", "group": "6798", "lang": "en", "text": "remove my next event"}
+{"id": "6798-hi", "group": "6798", "lang": "hi", "text": "मेरी अगली घटना हटाओ"}
+{"id": "6798-ta", "group": "6798", "lang": "ta", "text": "எனது அடுத்த நிகழ்வை அகற்று"}
+{"id": "6798-es", "group": "6798", "lang": "es", "text": "borrar mi próximo evento"}
+{"id": "6798-zh", "group": "6798", "lang": "zh", "text": "删除我的下一个事件"}
+{"id": "6798-ar", "group": "6798", "lang": "ar", "text": "احذفلي موعدي الجاي"}
+{"id": "6909-en", "group": "6909", "lang": "en", "text": "what is happening after one and before three p. m."}
+{"id": "6909-hi", "group": "6909", "lang": "hi", "text": "एक के बाद और तीन बजे दोपहर से पहले क्या हो रहा है"}
+{"id": "6909-ta", "group": "6909", "lang": "ta", "text": "ஒரு மணி நேரத்திற்கு பிறகும் மூன்று மணிக்கு முன்பும் என்ன நடக்கிறது"}
+{"id": "6909-es", "group": "6909", "lang": "es", "text": "qué está pasando después de la una y antes de las tres de la tarde"}
+{"id": "6909-zh", "group": "6909", "lang": "zh", "text": "一点后到三点前有什么事"}
+{"id": "6909-ar", "group": "6909", "lang": "ar", "text": "بعد واحد قبل الثالثة بعد الظهر"}
+{"id": "6974-en", "group": "6974", "lang": "en", "text": "i have a function at washington tomorrow remind it"}
+{"id": "6974-hi", "group": "6974", "lang": "hi", "text": "कल दिल्ली में मेरा एक समारोह है इसे याद दिलाना"}
+{"id": "6974-ta", "group": "6974", "lang": "ta", "text": "நாளை மதுரையில் எனக்கு ஒரு விழா உள்ளது அதை நினைவூட்டு"}
+{"id": "6974-es", "group": "6974", "lang": "es", "text": "tengo una función en madrid mañana recuérda lo"}
+{"id": "6974-zh", "group": "6974", "lang": "zh", "text": "我明天在华盛顿有一个活动提醒一下"}
+{"id": "6974-ar", "group": "6974", "lang": "ar", "text": "عمل الرياض غدا ذكرني"}
+{"id": "7025-en", "group": "7025", "lang": "en", "text": "remove new year from calendar"}
+{"id": "7025-hi", "group": "7025", "lang": "hi", "text": "कैलेंडर से नया साल हटाएं"}
+{"id": "7025-ta", "group": "7025", "lang": "ta", "text": "காலண்டரில் இருந்து புத்தாண்டை நீக்கவும்"}
+{"id": "7025-es", "group": "7025", "lang": "es", "text": "elimina año nuevo del calendario"}
+{"id": "7025-zh", "group": "7025", "lang": "zh", "text": "把新年从日历中删除"}
+{"id": "7025-ar", "group": "7025", "lang": "ar", "text": "امسح يوم التأسيس من التقويم"}
+{"id": "7287-en", "group": "7287", "lang": "en", "text": "remind me about my anniversary in one day advance"}
+{"id": "7287-hi", "group": "7287", "lang": "hi", "text": "मुझे एक दिन पहले मेरी सालगिरह के बारे में याद दिलाएं"}
+{"id": "7287-ta", "group": "7287", "lang": "ta", "text": "ஒரு நாள் முன்கூட்டியே என் ஆண்டு விழாவைப் பற்றி எனக்கு நினைவூட்டுங்கள்"}
+{"id": "7287-es", "group": "7287", "lang": "es", "text": "recuérdame mi aniversario con un día de adelanto"}
+{"id": "7287-zh", "group": "7287", "lang": "zh", "text": "提前一天提醒我我的周年纪念日"}
+{"id": "7287-ar", "group": "7287", "lang": "ar", "text": "ذكرني حول الذكرى السنوية قبل يوم"}
+{"id": "7450-en", "group": "7450", "lang": "en", "text": "i need a meeting to be schedule with this person"}
+{"id": "7450-hi", "group": "7450", "lang": "hi", "text": "मुझे इस व्यक्ति के साथ शेड्यूल करने के लिए एक मीटिंग चाहिए"}
+{"id": "7450-ta", "group": "7450", "lang": "ta", "text": "இந்த நபருடன் திட்டமிட எனக்கு ஒரு சந்திப்பு தேவை"}
+{"id": "7450-es", "group": "7450", "lang": "es", "text": "necesito programar una reunión con esta persona"}
+{"id": "7450-zh", "group": "7450", "lang": "zh", "text": "需要与这个人安排一个会议"}
+{"id": "7450-ar", "group": "7450", "lang": "ar", "text": "أحتاج إلى اجتماع عشان أحدد موعد مع هذا الشخص"}
+{"id": "7463-en", "group": "7463", "lang": "en", "text": "inform my group that the new meeting date is tomorrow"}
+{"id": "7463-hi", "group": "7463", "lang": "hi", "text": "मेरे समूह को सूचित करें कि नई बैठक की तारीख कल है"}
+{"id": "7463-ta", "group": "7463", "lang": "ta", "text": "புதிய சந்திப்பு தேதி நாளை என்பதை எனது குழுவிற்கு தெரிவிக்கவும்"}
+{"id": "7463-es", "group": "7463", "lang": "es", "text": "informa mi equipo que la nueva fecha de reunión es mañana"}
+{"id": "7463-zh", "group": "7463", "lang": "zh", "text": "通知我的小组新的会议日期是明天"}
+{"id": "7463-ar", "group": "7463", "lang": "ar", "text": "علم قروبي بموعد الاجتماع الجديد انه صار بكره"}
+{"id": "7741-en", "group": "7741", "lang": "en", "text": "clear my calendar for saturday"}
+{"id": "7741-hi", "group": "7741", "lang": "hi", "text": "शनिवार के लिए मेरा कैलेंडर मिटा दो"}
+{"id": "7741-ta", "group": "7741", "lang": "ta", "text": "சனிக்கிழமை எனது காலண்டரை அழிக்கவும்"}
+{"id": "7741-es", "group": "7741", "lang": "es", "text": "despeja mi calendario para el sábado"}
+{"id": "7741-zh", "group": "7741", "lang": "zh", "text": "把我的星期六的日程取消"}
+{"id": "7741-ar", "group": "7741", "lang": "ar", "text": "فضي التقويم حقي يوم السبت"}
+{"id": "7768-en", "group": "7768", "lang": "en", "text": "please add practice on feb four at king's park at two p. m."}
+{"id": "7768-hi", "group": "7768", "lang": "hi", "text": "कृपया चार फरवरी को शहीद पार्क में दोपहर दो बजे अभ्यास जोड़ें"}
+{"id": "7768-ta", "group": "7768", "lang": "ta", "text": "பிப்ரவரி நான்காம் தேதி ராஜாஜி பூங்காவில் மதியம் இரண்டு மணிக்கு பயிற்சியைச் சேர்க்கவும்"}
+{"id": "7768-es", "group": "7768", "lang": "es", "text": "por favor añade práctica el cuatro de febrero en el parque del retiro a las dos de la tarde"}
+{"id": "7768-zh", "group": "7768", "lang": "zh", "text": "请于二月四号下午两点在青城公园增加练习"}
+{"id": "7768-ar", "group": "7768", "lang": "ar", "text": "ضيف التدريب في حديقة الأندلس في أربعة فبراير اثنين بعد الظهر"}
+{"id": "7946-en", "group": "7946", "lang": "en", "text": "what are the upcoming concerts in dallas"}
+{"id": "7946-hi", "group": "7946", "lang": "hi", "text": "इंदौर में आगामी संगीत कार्यक्रम क्या हैं"}
+{"id": "7946-ta", "group": "7946", "lang": "ta", "text": "சென்னையில் வரவிருக்கும் கச்சேரிகள் என்ன"}
+{"id": "7946-es", "group": "7946", "lang": "es", "text": "cuáles son los próximos conciertos en dallas"}
+{"id": "7946-zh", "group": "7946", "lang": "zh", "text": "青岛即将举行的音乐会有什么"}
+{"id": "7946-ar", "group": "7946", "lang": "ar", "text": "وش الحفلات الجاية في دار الأوبرا"}
+{"id": "7955-en", "group": "7955", "lang": "en", "text": "put this event in a repeating pattern on my calendar"}
+{"id": "7955-hi", "group": "7955", "lang": "hi", "text": "यह आयोजन को मेरे कैलेंडर पर दोहराए जाने वाले प्रतिरूप में रखें"}
+{"id": "7955-ta", "group": "7955", "lang": "ta", "text": "இந்த நிகழ்வை எனது காலெண்டரில் திரும்பத் திரும்பச் சொல்லுங்கள்"}
+{"id": "7955-es", "group": "7955", "lang": "es", "text": "poner este evento en un patrón de repetición en mi calendario"}
+{"id": "7955-zh", "group": "7955", "lang": "zh", "text": "将这项活动在我的日历上设置成重复的"}
+{"id": "7955-ar", "group": "7955", "lang": "ar", "text": "ضع هذه الفعالية بنموذج متكرر إلى التقويم حقي"}
+{"id": "8042-en", "group": "8042", "lang": "en", "text": "how many people are attending my next meeting"}
+{"id": "8042-hi", "group": "8042", "lang": "hi", "text": "मेरी अगली मीटिंग में कितने लोग शामिल हो रहे हैं"}
+{"id": "8042-ta", "group": "8042", "lang": "ta", "text": "எனது அடுத்த சந்திப்பில் எத்தனை பேர் கலந்து கொள்கிறார்கள்"}
+{"id": "8042-es", "group": "8042", "lang": "es", "text": "cuanta gente esta asistiendo a mi próxima reunión"}
+{"id": "8042-zh", "group": "8042", "lang": "zh", "text": "有多少人参加我下一个会议"}
+{"id": "8042-ar", "group": "8042", "lang": "ar", "text": "كم عدد الأشخاص الي بيحضرون اجتماعي الجاي"}
+{"id": "8126-en", "group": "8126", "lang": "en", "text": "schedule a meeting event in my calendar"}
+{"id": "8126-hi", "group": "8126", "lang": "hi", "text": "मेरे कैलेंडर में एक मीटिंग इवेंट शेड्यूल करें"}
+{"id": "8126-ta", "group": "8126", "lang": "ta", "text": "என்னுடைய காலண்டரிலிருந்து ஒரு சந்திப்பு நிகழ்வைத் திட்டமிடு"}
+{"id": "8126-es", "group": "8126", "lang": "es", "text": "programar un evento de reunión en mi calendario"}
+{"id": "8126-zh", "group": "8126", "lang": "zh", "text": "在我的日程里定一个会议活动"}
+{"id": "8126-ar", "group": "8126", "lang": "ar", "text": "سوي جدولة موعد اجتماع في التقويم حقي"}
+{"id": "8300-en", "group": "8300", "lang": "en", "text": "save event for five p. m. to six p. m. on march eighteenth"}
+{"id": "8300-hi", "group": "8300", "lang": "hi", "text": "पांच पी. एम. से छह पी एम. के लिए घटना सहेजें अठारह मार्च को"}
+{"id": "8300-ta", "group": "8300", "lang": "ta", "text": "மார்ச் பதினெட்டாம் தேதி மாலை ஐந்து முதல் ஆறு மணி வரை நிகழ்வைச் சேமிக்கவும்"}
+{"id": "8300-es", "group": "8300", "lang": "es", "text": "guardar evento para cinco p. m. a seis p. m. el dieciocho de marzo"}
+{"id": "8300-zh", "group": "8300", "lang": "zh", "text": "把活动安排在三月十八日的下午五点至下午六点"}
+{"id": "8300-ar", "group": "8300", "lang": "ar", "text": "احفظ حدث من خمسة لستة المسا في ثمنطعشر مارس"}
+{"id": "8410-en", "group": "8410", "lang": "en", "text": "remove my dinner event for monday"}
+{"id": "8410-hi", "group": "8410", "lang": "hi", "text": "सोमवार के लिए मेरा रात्रिभोज कार्यक्रम हटाओ"}
+{"id": "8410-ta", "group": "8410", "lang": "ta", "text": "திங்கட்கிழமைக்கான என்னுடைய இரவு உணவு நிகழ்வை நீக்கவும்"}
+{"id": "8410-es", "group": "8410", "lang": "es", "text": "eliminar mi evento de cena para el lunes"}
+{"id": "8410-zh", "group": "8410", "lang": "zh", "text": "取消我的周一的晚餐活动"}
+{"id": "8410-ar", "group": "8410", "lang": "ar", "text": "امسح موعد العشا حقي يوم الإثنين"}
+{"id": "8525-en", "group": "8525", "lang": "en", "text": "meeting reminders from three to five"}
+{"id": "8525-hi", "group": "8525", "lang": "hi", "text": "तीन से पांच तक मीटिंग रिमाइंडर"}
+{"id": "8525-ta", "group": "8525", "lang": "ta", "text": "மூன்று மணி முதல் ஐந்து மணி வரை சந்திப்பு நினைவூட்டல்கள்"}
+{"id": "8525-es", "group": "8525", "lang": "es", "text": "recordatorios de reuniones desde las tres a las cinco"}
+{"id": "8525-zh", "group": "8525", "lang": "zh", "text": "三点到五点会面的提醒"}
+{"id": "8525-ar", "group": "8525", "lang": "ar", "text": "الاجتماعات الثالثة حتى الخامسة"}
+{"id": "8553-en", "group": "8553", "lang": "en", "text": "add a meeting to my calendar for nine am with tom"}
+{"id": "8553-hi", "group": "8553", "lang": "hi", "text": "नौ ऐ.एम. पर अजय के साथ मेरे कैलेंडर में एक बैठक जोड़ें"}
+{"id": "8553-ta", "group": "8553", "lang": "ta", "text": "தினேஷ் உடன் காலை ஒன்பது மணிக்கு எனது காலெண்டரில் ஒரு சந்திப்பைச் சேர்க்கவும்"}
+{"id": "8553-es", "group": "8553", "lang": "es", "text": "añade una reunión con tom a mi calendario para las nueve de la mañana"}
+{"id": "8553-zh", "group": "8553", "lang": "zh", "text": "在我的日历上加一个早上九点和汤姆的会议"}
+{"id": "8553-ar", "group": "8553", "lang": "ar", "text": "ضيف اجتماع مع خالد الساعة تسعة الصبح للتقويم حقي"}
+{"id": "8618-en", "group": "8618", "lang": "en", "text": "remind me to water my plants every tuesday thursday and saturday"}
+{"id": "8618-hi", "group": "8618", "lang": "hi", "text": "मुझे अपने पौधों को हर मंगलवार गुरुवार और शनिवार को पानी देने की याद दिलाएं"}
+{"id": "8618-ta", "group": "8618", "lang": "ta", "text": "ஒவ்வொரு செவ்வாய்கிழமையும் வியாழக் கிழமை மற்றும் சனிக்கிழமைகளிலும் என் செடிகளுக்கு தண்ணீர் ஊற்ற எனக்கு நினைவூட்டு"}
+{"id": "8618-es", "group": "8618", "lang": "es", "text": "recuérdame que riegue mis plantas todos los martes jueves y sábados"}
+{"id": "8618-zh", "group": "8618", "lang": "zh", "text": "提醒我每周二、周四和周六浇花"}
+{"id": "8618-ar", "group": "8618", "lang": "ar", "text": "ري نباتاتي كل ثلاثاء وخميس وسبت"}
+{"id": "8766-en", "group": "8766", "lang": "en", "text": "do i have a meeting on saturday march twenty fifth"}
+{"id": "8766-hi", "group": "8766", "lang": "hi", "text": "क्या मेरी शनिवार पच्चीस मार्च को कोई बैठक है"}
+{"id": "8766-ta", "group": "8766", "lang": "ta", "text": "சனிக்கிழமை மார்ச் இருபத்தைந்தாம் தேதி எனக்கு ஒரு சந்திப்பு இருக்கிறதா"}
+{"id": "8766-es", "group": "8766", "lang": "es", "text": "tengo yo una reunión el sábado veinticinco de marzo"}
+{"id": "8766-zh", "group": "8766", "lang": "zh", "text": "我在三月二十五日周六有会议吗"}
+{"id": "8766-ar", "group": "8766", "lang": "ar", "text": "عندي اجتماع يوم السبت خمسة وعشرين مارس ولا لا"}
+{"id": "8769-en", "group": "8769", "lang": "en", "text": "delete upcoming event"}
+{"id": "8769-hi", "group": "8769", "lang": "hi", "text": "आगामी योजना हटाएं"}
+{"id": "8769-ta", "group": "8769", "lang": "ta", "text": "வரவிருக்கும் நிகழ்வை நீக்கவும்"}
+{"id": "8769-es", "group": "8769", "lang": "es", "text": "eliminar próximo evento"}
+{"id": "8769-zh", "group": "8769", "lang": "zh", "text": "删除接下来的活动"}
+{"id": "8769-ar", "group": "8769", "lang": "ar", "text": "احذف الحدث الجاي"}
+{"id": "8782-en", "group": "8782", "lang": "en", "text": "do i have a meeting this afternoon"}
+{"id": "8782-hi", "group": "8782", "lang": "hi", "text": "इस दोपहर मैंने एक बैठक रखी है"}
+{"id": "8782-ta", "group": "8782", "lang": "ta", "text": "இன்று மதியம் நான் ஒரு சந்திப்பை நடத்துகிறேன்"}
+{"id": "8782-es", "group": "8782", "lang": "es", "text": "tengo una reunión esta tarde"}
+{"id": "8782-zh", "group": "8782", "lang": "zh", "text": "我今天下午有没有会议"}
+{"id": "8782-ar", "group": "8782", "lang": "ar", "text": "هل عندي اجتماعات بعد الظهر"}
+{"id": "8880-en", "group": "8880", "lang": "en", "text": "set a reminder about tomorrow's meeting at nine am"}
+{"id": "8880-hi", "group": "8880", "lang": "hi", "text": "कल सुबह नौ ऐ.एम. की बैठक के बारे में एक अनुस्मारक सेट करें"}
+{"id": "8880-ta", "group": "8880", "lang": "ta", "text": "நாளை முற்பகல் ஒன்பது மணிக்கு சந்திப்பு பற்றிய நினைவூட்டலை அமைக்கவும்"}
+{"id": "8880-es", "group": "8880", "lang": "es", "text": "establece un recordatorio sobre la reunión de mañana a las nueve de la mañana"}
+{"id": "8880-zh", "group": "8880", "lang": "zh", "text": "设置一个明天的上午九点会议提醒"}
+{"id": "8880-ar", "group": "8880", "lang": "ar", "text": "ذكرني في اجتماع بكرة الساعة تسعة الصبح"}
+{"id": "8975-en", "group": "8975", "lang": "en", "text": "what are meeting scheduled for today"}
+{"id": "8975-hi", "group": "8975", "lang": "hi", "text": "आज के लिए क्या बैठक निर्धारित है"}
+{"id": "8975-ta", "group": "8975", "lang": "ta", "text": "இன்று என்ன கூட்டம் திட்டமிடப்பட்டுள்ளது"}
+{"id": "8975-es", "group": "8975", "lang": "es", "text": "que reunión está programada para hoy"}
+{"id": "8975-zh", "group": "8975", "lang": "zh", "text": "今天的会议安排什么"}
+{"id": "8975-ar", "group": "8975", "lang": "ar", "text": "ما هو موعد اجتماع اليوم"}
+{"id": "8990-en", "group": "8990", "lang": "en", "text": "make event"}
+{"id": "8990-hi", "group": "8990", "lang": "hi", "text": "आयोजन बनाओ"}
+{"id": "8990-ta", "group": "8990", "lang": "ta", "text": "நிகழ்வை உருவாக்கு"}
+{"id": "8990-es", "group": "8990", "lang": "es", "text": "crear un evento"}
+{"id": "8990-zh", "group": "8990", "lang": "zh", "text": "事件"}
+{"id": "8990-ar", "group": "8990", "lang": "ar", "text": "سوي فعالية"}
+{"id": "9030-en", "group": "9030", "lang": "en", "text": "remove from calendar my medical appointment for today"}
+{"id": "9030-hi", "group": "9030", "lang": "hi", "text": "आज के लिए मेरी चिकित्सा नियुक्ति को कैलेंडर से हटा दें"}
+{"id": "9030-ta", "group": "9030", "lang": "ta", "text": "இன்று என்னுடைய மருத்துவ நியமனத்தைக் காலண்டரிலிருந்து அகற்று"}
+{"id": "9030-es", "group": "9030", "lang": "es", "text": "borra de mi calendario la cita médica de hoy"}
+{"id": "9030-zh", "group": "9030", "lang": "zh", "text": "移除今天日历上的我的医疗预约"}
+{"id": "9030-ar", "group": "9030", "lang": "ar", "text": "احذف من الأجندا الموعد الطبي حقي اليوم"}
+{"id": "9402-en", "group": "9402", "lang": "en", "text": "play nine hundred and eighty nine the radio station"}
+{"id": "9402-hi", "group": "9402", "lang": "hi", "text": "नौ सौ नवासी रेडियो स्टेशन को चालू करें"}
+{"id": "9402-ta", "group": "9402", "lang": "ta", "text": "சூரியன் எப். எம். ரேடியோ ஸ்டேஷன் போடு"}
+{"id": "9402-es", "group": "9402", "lang": "es", "text": "pon la emisora novecientos ochenta y nueve"}
+{"id": "9402-zh", "group": "9402", "lang": "zh", "text": "播放九百八十九广播电台"}
+{"id": "9402-ar", "group": "9402", "lang": "ar", "text": "تسعمائة وتسعة وثمانون ال محطة إذاعية"}
+{"id": "9520-en", "group": "9520", "lang": "en", "text": "play the last doctor who radio broadcast"}
+{"id": "9520-hi", "group": "9520", "lang": "hi", "text": "radio broadcast करने वाले अंतिम डॉक्टर की भूमिका निभाएं"}
+{"id": "9520-ta", "group": "9520", "lang": "ta", "text": "வானொலி ஒலிபரப்பு"}
+{"id": "9520-es", "group": "9520", "lang": "es", "text": "pon cadena ser"}
+{"id": "9520-zh", "group": "9520", "lang": "zh", "text": "播放最后一个异世奇人广播"}
+{"id": "9520-ar", "group": "9520", "lang": "ar", "text": "radio broadcast"}
+{"id": "9554-en", "group": "9554", "lang": "en", "text": "play romantic music in nash f. m. ninety two point seven"}
+{"id": "9554-hi", "group": "9554", "lang": "hi", "text": "रेडियो एफ.एम. नब्बे दो बिंदु सात में रोमांटिक संगीत चलाएं"}
+{"id": "9554-ta", "group": "9554", "lang": "ta", "text": "காரைக்கால் எப் எம் இல் காதல் இசையை வாசிக்கவும்"}
+{"id": "9554-es", "group": "9554", "lang": "es", "text": "pon música romántica en cadena dial"}
+{"id": "9554-zh", "group": "9554", "lang": "zh", "text": "调频 f · m ·九十二点七分浪漫的音乐"}
+{"id": "9554-ar", "group": "9554", "lang": "ar", "text": "رومانسي موسيقى ناش و. م. اثنان وتسعون فاصلة سبعة"}
+{"id": "9568-en", "group": "9568", "lang": "en", "text": "play britney spears live concert series"}
+{"id": "9568-hi", "group": "9568", "lang": "hi", "text": "श्रेया घोषाल लाइव कॉन्सर्ट सीरीज़ चलाएं"}
+{"id": "9568-ta", "group": "9568", "lang": "ta", "text": "யுவன் ஷங்கர் ராஜா நேரடி கச்சேரி தொடரை விளையாடுங்கள்"}
+{"id": "9568-es", "group": "9568", "lang": "es", "text": "pon rosalía serie de concierto en directo"}
+{"id": "9568-zh", "group": "9568", "lang": "zh", "text": "毛阿敏现场音乐会系列"}
+{"id": "9568-ar", "group": "9568", "lang": "ar", "text": "أصالة حفلات مباشرة سلسلة"}
+{"id": "9726-en", "group": "9726", "lang": "en", "text": "stop audiobook"}
+{"id": "9726-hi", "group": "9726", "lang": "hi", "text": "ऑडियोबुक बंद करो"}
+{"id": "9726-ta", "group": "9726", "lang": "ta", "text": "ஆடியோபுக்கை நிறுத்து"}
+{"id": "9726-es", "group": "9726", "lang": "es", "text": "para audiolibro"}
+{"id": "9726-zh", "group": "9726", "lang": "zh", "text": "停止有声书"}
+{"id": "9726-ar", "group": "9726", "lang": "ar", "text": "stop audiobook now"}
+{"id": "9767-en", "group": "9767", "lang": "en", "text": "play audiobook of planets"}
+{"id": "9767-hi", "group": "9767", "lang": "hi", "text": "सफ़ल सोच का सफ़ल जादू की ऑडियोबुक चलाएं"}
+{"id": "9767-ta", "group": "9767", "lang": "ta", "text": "பிளானட் ஆடியோபுக்கை இயக்கவும்"}
+{"id": "9767-es", "group": "9767", "lang": "es", "text": "reproducir audiolibro de planetas"}
+{"id": "9767-zh", "group": "9767", "lang": "zh", "text": "播放倚天屠龙记有声读物"}
+{"id": "9767-ar", "group": "9767", "lang": "ar", "text": "شغل الكتاب الصوتي فن التفكير"}
+{"id": "9844-en", "group": "9844", "lang": "en", "text": "continue the last chapter of the audio book i was listening to"}
+{"id": "9844-hi", "group": "9844", "lang": "hi", "text": "मैं जिस ऑडियो किताब को सुन रहा था उसका आखिरी अध्याय जारी रखें"}
+{"id": "9844-ta", "group": "9844", "lang": "ta", "text": "நான் கேட்டுக்கொண்டிருந்த ஒலி புத்தகம் கடைசி அத்தியாயத்தைத் தொடரவும்"}
+{"id": "9844-es", "group": "9844", "lang": "es", "text": "continuar con el último capítulo del audiolibro que estaba escuchando"}
+{"id": "9844-zh", "group": "9844", "lang": "zh", "text": "继续播放我正在听的有声读物的最后一章"}
+{"id": "9844-ar", "group": "9844", "lang": "ar", "text": "أكمل لي الفصل الأخير من الكتاب الصوتي الذي كنت أستمع إليه"}
+{"id": "9980-en", "group": "9980", "lang": "en", "text": "what is the menu today add some boiled vegetables also to it"}
+{"id": "9980-hi", "group": "9980", "lang": "hi", "text": "आज खाना में जो बनने जा रहा है उसमें उबला हुआ हल्के राम सब्जी भी मिला देना"}
+{"id": "9980-ta", "group": "9980", "lang": "ta", "text": "இன்றைய மெனு என்ன அதில் வேகவைத்த காய்கறிகளையும் சேர்க்கவும்"}
+{"id": "9980-es", "group": "9980", "lang": "es", "text": "cuál es el menú hoy añade algunas verduras hervidas también a él"}
+{"id": "9980-zh", "group": "9980", "lang": "zh", "text": "今天水煮蔬菜"}
+{"id": "9980-ar", "group": "9980", "lang": "ar", "text": "وش هو menu اليوم وحط بعض من خضار مسلوقة بعد"}
+{"id": "10107-en", "group": "10107", "lang": "en", "text": "i need a recipe of veg pulav"}
+{"id": "10107-hi", "group": "10107", "lang": "hi", "text": "मुझे पुलाव की विधि की ज़रूरत है"}
+{"id": "10107-ta", "group": "10107", "lang": "ta", "text": "தக்காளி கொழம்பு செய்வதற்க்கான செய்முறை எனக்கு தேவை"}
+{"id": "10107-es", "group": "10107", "lang": "es", "text": "necesito una receta del pastel de verduras"}
+{"id": "10107-zh", "group": "10107", "lang": "zh", "text": "我需要一个炖排骨的食谱"}
+{"id": "10107-ar", "group": "10107", "lang": "ar", "text": "ابغى وصفة سليق"}
+{"id": "10150-en", "group": "10150", "lang": "en", "text": "how to make taco"}
+{"id": "10150-hi", "group": "10150", "lang": "hi", "text": "समोसा कैसे बनाते हैं"}
+{"id": "10150-ta", "group": "10150", "lang": "ta", "text": "ஸ்பிரிங்ரோல் எப்படிசெய்வது"}
+{"id": "10150-es", "group": "10150", "lang": "es", "text": "como hacer taco"}
+{"id": "10150-zh", "group": "10150", "lang": "zh", "text": "怎么做墨西哥卷饼"}
+{"id": "10150-ar", "group": "10150", "lang": "ar", "text": "كيف تسوي taco"}
+{"id": "10156-en", "group": "10156", "lang": "en", "text": "i need to know how to make stuffed peppers"}
+{"id": "10156-hi", "group": "10156", "lang": "hi", "text": "मुझे बताओ बैंगन का भर्ता कैसे बनाया जाता है"}
+{"id": "10156-ta", "group": "10156", "lang": "ta", "text": "அடைத்த மிளகுத்தூள் குழம்பு எப்படி செய்வது என்று எனக்குத் தெரிய வேண்டும்"}
+{"id": "10156-es", "group": "10156", "lang": "es", "text": "necesito saber como hacer pimientos rellenos"}
+{"id": "10156-zh", "group": "10156", "lang": "zh", "text": "我想知道酿青椒怎么做"}
+{"id": "10156-ar", "group": "10156", "lang": "ar", "text": "أبغا أعرف كيف تسوي الجريش"}
+{"id": "10268-en", "group": "10268", "lang": "en", "text": "let's play global thermonuclear war"}
+{"id": "10268-hi", "group": "10268", "lang": "hi", "text": "चलो तीन पत्ती खेलते हैं"}
+{"id": "10268-ta", "group": "10268", "lang": "ta", "text": "டெம்புள் ரன் விளையாடலாம்"}
+{"id": "10268-es", "group": "10268", "lang": "es", "text": "juguemos al trivial"}
+{"id": "10268-zh", "group": "10268", "lang": "zh", "text": "让我们玩王者荣耀"}
+{"id": "10268-ar", "group": "10268", "lang": "ar", "text": "لنشغل فيفا"}
+{"id": "10350-en", "group": "10350", "lang": "en", "text": "play racing"}
+{"id": "10350-hi", "group": "10350", "lang": "hi", "text": "तीन पत्ती खेलें"}
+{"id": "10350-ta", "group": "10350", "lang": "ta", "text": "பந்தய விளையாட்டுக்கள்"}
+{"id": "10350-es", "group": "10350", "lang": "es", "text": "jugar mario kart"}
+{"id": "10350-zh", "group": "10350", "lang": "zh", "text": "玩狼人杀"}
+{"id": "10350-ar", "group": "10350", "lang": "ar", "text": "لعب سباق"}
+{"id": "10352-en", "group": "10352", "lang": "en", "text": "play papa pear saga"}
+{"id": "10352-hi", "group": "10352", "lang": "hi", "text": "तीन पत्ती खेलना"}
+{"id": "10352-ta", "group": "10352", "lang": "ta", "text": "டேம் விளையாடு"}
+{"id": "10352-es", "group": "10352", "lang": "es", "text": "jugar papa pear saga"}
+{"id": "10352-zh", "group": "10352", "lang": "zh", "text": "玩开心消消乐"}
+{"id": "10352-ar", "group": "10352", "lang": "ar", "text": "شغلي لودو"}
+{"id": "10399-en", "group": "10399", "lang": "en", "text": "please open and play chess with me"}
+{"id": "10399-hi", "group": "10399", "lang": "hi", "text": "कृपया खोलो और मेरे साथ तीन पत्ती खेलो"}
+{"id": "10399-ta", "group": "10399", "lang": "ta", "text": "என்னுடன் சதுரங்க ஆட்டம் விளையாடு"}
+{"id": "10399-es", "group": "10399", "lang": "es", "text": "por favor abre y juega al ajedrez conmigo"}
+{"id": "10399-zh", "group": "10399", "lang": "zh", "text": "请打开并和我玩棋"}
+{"id": "10399-ar", "group": "10399", "lang": "ar", "text": "شطرنج"}
+{"id": "10455-en", "group": "10455", "lang": "en", "text": "what's on my to-do list"}
+{"id": "10455-hi", "group": "10455", "lang": "hi", "text": "मेरी काम करने की सूची में क्या है"}
+{"id": "10455-ta", "group": "10455", "lang": "ta", "text": "நான் செய்ய வேண்டிய பட்டியலில் என்ன இருக்கிறது"}
+{"id": "10455-es", "group": "10455", "lang": "es", "text": "qué hay en mi lista de tareas pendientes"}
+{"id": "10455-zh", "group": "10455", "lang": "zh", "text": "我的必做清单内容是什么"}
+{"id": "10455-ar", "group": "10455", "lang": "ar", "text": "ايش عندي على قائمة المهام حقي"}
+{"id": "10503-en", "group": "10503", "lang": "en", "text": "add the post office to my list of errands for saturday"}
+{"id": "10503-hi", "group": "10503", "lang": "hi", "text": "पोस्ट ऑफिस को शनिवार के मेरे कामों की सूची में जोड़ें"}
+{"id": "10503-ta", "group": "10503", "lang": "ta", "text": "சனிக்கிழமைக்கான எனது பணிகளின் பட்டியலில் தபால் அலுவலகத்தைச் சேர்க்கவும்"}
+{"id": "10503-es", "group": "10503", "lang": "es", "text": "añadir la oficina de correos a mi lista de recados para el sábado"}
+{"id": "10503-zh", "group": "10503", "lang": "zh", "text": "给我周六要干的活加上邮局"}
+{"id": "10503-ar", "group": "10503", "lang": "ar", "text": "ظيف البريد لقائمة مهام السبت"}
+{"id": "10563-en", "group": "10563", "lang": "en", "text": "can you create a list for me"}
+{"id": "10563-hi", "group": "10563", "lang": "hi", "text": "क्या आप मेरे लिए एक list बना सकते हैं"}
+{"id": "10563-ta", "group": "10563", "lang": "ta", "text": "எனக்காக ஒரு பட்டியல் உருவாக்க முடியுமா"}
+{"id": "10563-es", "group": "10563", "lang": "es", "text": "puedes crear una lista para mí"}
+{"id": "10563-zh", "group": "10563", "lang": "zh", "text": "你能为我创建一个清单吗"}
+{"id": "10563-ar", "group": "10563", "lang": "ar", "text": "ممكن تسوي لي قائمة"}
+{"id": "10621-en", "group": "10621", "lang": "en", "text": "add paav bhaji in menu card"}
+{"id": "10621-hi", "group": "10621", "lang": "hi", "text": "पाव भाजी को मेनू कार्ड में शामिल करो"}
+{"id": "10621-ta", "group": "10621", "lang": "ta", "text": "மெனு அட்டை பிரெட் ஆம்லேட் சேர்க்கவும்"}
+{"id": "10621-es", "group": "10621", "lang": "es", "text": "agregar maria jose en la tarjeta de menú"}
+{"id": "10621-zh", "group": "10621", "lang": "zh", "text": "把水煮鱼加到菜单"}
+{"id": "10621-ar", "group": "10621", "lang": "ar", "text": "ظيف مرقوق لقائمة الأكل"}
+{"id": "10756-en", "group": "10756", "lang": "en", "text": "clear out the shopping list"}
+{"id": "10756-hi", "group": "10756", "lang": "hi", "text": "ख़रीदारी की सूची साफ़ करें"}
+{"id": "10756-ta", "group": "10756", "lang": "ta", "text": "ஷாப்பிங் பட்டியலை அழிக்கவும்"}
+{"id": "10756-es", "group": "10756", "lang": "es", "text": "borra la lista de la compra"}
+{"id": "10756-zh", "group": "10756", "lang": "zh", "text": "清理购物清单"}
+{"id": "10756-ar", "group": "10756", "lang": "ar", "text": "امسح قائمة التسوق"}
+{"id": "10816-en", "group": "10816", "lang": "en", "text": "create a playlist"}
+{"id": "10816-hi", "group": "10816", "lang": "hi", "text": "एक प्लेलिस्ट बनाओ"}
+{"id": "10816-ta", "group": "10816", "lang": "ta", "text": "ஒரு பிளேலிஸ்ட்டை உருவாக்கவும்"}
+{"id": "10816-es", "group": "10816", "lang": "es", "text": "crear una lista de reproducción"}
+{"id": "10816-zh", "group": "10816", "lang": "zh", "text": "创建一个播放列表"}
+{"id": "10816-ar", "group": "10816", "lang": "ar", "text": "سوي قائمة تشغيل"}
+{"id": "10970-en", "group": "10970", "lang": "en", "text": "delete the last phrase"}
+{"id": "10970-hi", "group": "10970", "lang": "hi", "text": "अंतिम वाक्यांश हटाएं"}
+{"id": "10970-ta", "group": "10970", "lang": "ta", "text": "கடைசி சொற்றொடரை நீக்கவும்"}
+{"id": "10970-es", "group": "10970", "lang": "es", "text": "eliminar la última frase"}
+{"id": "10970-zh", "group": "10970", "lang": "zh", "text": "删除最后的词组"}
+{"id": "10970-ar", "group": "10970", "lang": "ar", "text": "امسح آخر جملة"}
+{"id": "11081-en", "group": "11081", "lang": "en", "text": "what lists are in my notebook"}
+{"id": "11081-hi", "group": "11081", "lang": "hi", "text": "मेरी नोटबुक में कौन सी सूचियां हैं"}
+{"id": "11081-ta", "group": "11081", "lang": "ta", "text": "என்னுடைய நோட்புக்கில் என்ன பட்டியல்கள் உள்ளன"}
+{"id": "11081-es", "group": "11081", "lang": "es", "text": "qué listas hay en mi cuaderno"}
+{"id": "11081-zh", "group": "11081", "lang": "zh", "text": "在我的笔记本上有哪些清单"}
+{"id": "11081-ar", "group": "11081", "lang": "ar", "text": "ايش القوائم اللي عندي على المذكرة"}
+{"id": "11133-en", "group": "11133", "lang": "en", "text": "remove the guest list i created last week"}
+{"id": "11133-hi", "group": "11133", "lang": "hi", "text": "पिछले सप्ताह मैंने जो अतिथि की सूची बनाई थी उसे हटा दो"}
+{"id": "11133-ta", "group": "11133", "lang": "ta", "text": "கடந்த வாரம் நான் உருவாக்கிய விருந்தினர் பட்டியலை அகற்று"}
+{"id": "11133-es", "group": "11133", "lang": "es", "text": "eliminar la lista de invitados que creé la semana pasada"}
+{"id": "11133-zh", "group": "11133", "lang": "zh", "text": "删除我上周创建的客人清单"}
+{"id": "11133-ar", "group": "11133", "lang": "ar", "text": "احذف قائمة الظيوف اللي سويتها الأسبوع الماظي"}
+{"id": "11174-en", "group": "11174", "lang": "en", "text": "list all the lists on this device"}
+{"id": "11174-hi", "group": "11174", "lang": "hi", "text": "इस डिवाइस में जो भी सूची हैं उनकी सूची बनाओ"}
+{"id": "11174-ta", "group": "11174", "lang": "ta", "text": "இந்த சாதனத்தில் உள்ள அனைத்து பட்டியல்களையும் பட்டியலிடுங்கள்"}
+{"id": "11174-es", "group": "11174", "lang": "es", "text": "listar todas las listas de este dispositivo"}
+{"id": "11174-zh", "group": "11174", "lang": "zh", "text": "列出这个设备上所有的清单"}
+{"id": "11174-ar", "group": "11174", "lang": "ar", "text": "اسرد كل القوائم على هذا الجهاز"}
+{"id": "11306-en", "group": "11306", "lang": "en", "text": "play that podcast i was listening to yesterday"}
+{"id": "11306-hi", "group": "11306", "lang": "hi", "text": "वह पॉडकास्ट चलाओ जो मैं listening to yesterday"}
+{"id": "11306-ta", "group": "11306", "lang": "ta", "text": "நான் நேற்று கேட்ட போட்காஸ்டை விளையாடு"}
+{"id": "11306-es", "group": "11306", "lang": "es", "text": "pon ese podcast que estaba escuchando ayer"}
+{"id": "11306-zh", "group": "11306", "lang": "zh", "text": "播放我昨天正在听的那个博客"}
+{"id": "11306-ar", "group": "11306", "lang": "ar", "text": "شغل التسجيل اللي استمعت البارحة"}
+{"id": "11423-en", "group": "11423", "lang": "en", "text": "go backward thirty seconds"}
+{"id": "11423-hi", "group": "11423", "lang": "hi", "text": "तीस सेकंड पीछे जाओ"}
+{"id": "11423-ta", "group": "11423", "lang": "ta", "text": "முப்பது வினாடிகள் பின்னோக்கி செல்லவும்"}
+{"id": "11423-es", "group": "11423", "lang": "es", "text": "retrocede treinta segundos"}
+{"id": "11423-zh", "group": "11423", "lang": "zh", "text": "倒退三十秒"}
+{"id": "11423-ar", "group": "11423", "lang": "ar", "text": "ارجع ورا ثلاثين ثانية"}
+{"id": "11616-en", "group": "11616", "lang": "en", "text": "are there any events going on downtown tonight"}
+{"id": "11616-hi", "group": "11616", "lang": "hi", "text": "क्या आज रात शहर में कोई कार्यक्रम चल रहा है"}
+{"id": "11616-ta", "group": "11616", "lang": "ta", "text": "இன்றிரவு சென்னைக்கு செல்லும் எந்த நிகழ்வுகளும் உள்ளனவா"}
+{"id": "11616-es", "group": "11616", "lang": "es", "text": "hay algún evento pasando en el centro esta noche"}
+{"id": "11616-zh", "group": "11616", "lang": "zh", "text": "今晚市中心会举办什么活动吗"}
+{"id": "11616-ar", "group": "11616", "lang": "ar", "text": "أبي أعرف اذا فيه فعاليات قاعدة تصير وسط البلد الليلة"}
+{"id": "11636-en", "group": "11636", "lang": "en", "text": "what movies are going around me"}
+{"id": "11636-hi", "group": "11636", "lang": "hi", "text": "मेरे आसपास कौन सी फिल्में चल रही हैं"}
+{"id": "11636-ta", "group": "11636", "lang": "ta", "text": "என்ன படங்கள் என்னை சுற்றி நடக்கிரறது"}
+{"id": "11636-es", "group": "11636", "lang": "es", "text": "que peliculas estan pasando a mi alrededor"}
+{"id": "11636-zh", "group": "11636", "lang": "zh", "text": "我周围都是些什么电影"}
+{"id": "11636-ar", "group": "11636", "lang": "ar", "text": "ايش الأفلام اللي تنعرض قريب مني"}
+{"id": "11677-en", "group": "11677", "lang": "en", "text": "locate me the amazon restaurants"}
+{"id": "11677-hi", "group": "11677", "lang": "hi", "text": "मुझे दिल्ली के रेस्टोरेंट्स दिखाओ"}
+{"id": "11677-ta", "group": "11677", "lang": "ta", "text": "ராயல் கொர்ட்டு மதுரையில் என்னை கண்டுபிடிக்க"}
+{"id": "11677-es", "group": "11677", "lang": "es", "text": "localizame los restaurantes amazon"}
+{"id": "11677-zh", "group": "11677", "lang": "zh", "text": "定位下鼎泰丰餐馆"}
+{"id": "11677-ar", "group": "11677", "lang": "ar", "text": "حدد لي مطعم القرية النجدية"}
+{"id": "11681-en", "group": "11681", "lang": "en", "text": "please show me marathon nearby me"}
+{"id": "11681-hi", "group": "11681", "lang": "hi", "text": "कृपया मुझे मेरे निकट मैराथन दिखाओ"}
+{"id": "11681-ta", "group": "11681", "lang": "ta", "text": "தயவு செய்து எனக்கு அருகில் உள்ள மாரத்தான் காட்டு"}
+{"id": "11681-es", "group": "11681", "lang": "es", "text": "por favor muéstra me maratón cerca de mí"}
+{"id": "11681-zh", "group": "11681", "lang": "zh", "text": "请查看我附近的马拉松比赛"}
+{"id": "11681-ar", "group": "11681", "lang": "ar", "text": "لو سمحت وريني marathon قريب مني"}
+{"id": "11685-en", "group": "11685", "lang": "en", "text": "i would be happy if you update me the events going on our area"}
+{"id": "11685-hi", "group": "11685", "lang": "hi", "text": "मुझे खुशी होगी अगर आप मुझे हमारे क्षेत्र में होने वाली आयोजन से अवगत कराएंगे"}
+{"id": "11685-ta", "group": "11685", "lang": "ta", "text": "எங்கள் பகுதியில் நடக்கும் நிகழ்வுகளை நீங்கள் எனக்கு புதுப்பித்தால் நான் மகிழ்ச்சியடைவேன்"}
+{"id": "11685-es", "group": "11685", "lang": "es", "text": "estaria feliz si actualizas los eventos que hay en mi zona"}
+{"id": "11685-zh", "group": "11685", "lang": "zh", "text": "如果你把我们地区发生的事件告诉我我会很高兴的"}
+{"id": "11685-ar", "group": "11685", "lang": "ar", "text": "بكون فرحانة اذا أعطيتني خبر عن الفعاليات اللي تصير في منطقتي"}
+{"id": "11700-en", "group": "11700", "lang": "en", "text": "show me reviews of my nearest location food court"}
+{"id": "11700-hi", "group": "11700", "lang": "hi", "text": "मुझे मेरे निकटतम स्थान फ़ूड कोर्ट की समीक्षाएँ दिखाएँ"}
+{"id": "11700-ta", "group": "11700", "lang": "ta", "text": "எனது அருகிலுள்ள இருப்பிட உணவு நீதிமன்றத்தின் விமர்சனங்களை எனக்குக் காட்டுங்கள்"}
+{"id": "11700-es", "group": "11700", "lang": "es", "text": "muéstrame reseñas del patio de comidas de mi ubicación más cercana"}
+{"id": "11700-zh", "group": "11700", "lang": "zh", "text": "给我展示最近的美食广场"}
+{"id": "11700-ar", "group": "11700", "lang": "ar", "text": "وريني تقييمات لأقرب صالة طعام في موقعي"}
+{"id": "11764-en", "group": "11764", "lang": "en", "text": "cisco system"}
+{"id": "11764-hi", "group": "11764", "lang": "hi", "text": "सिस्को सिस्टम के बारे में बताओ"}
+{"id": "11764-ta", "group": "11764", "lang": "ta", "text": "cisco அமைப்பு"}
+{"id": "11764-es", "group": "11764", "lang": "es", "text": "sistema cisco"}
+{"id": "11764-zh", "group": "11764", "lang": "zh", "text": "思科系统"}
+{"id": "11764-ar", "group": "11764", "lang": "ar", "text": "نظام cisco"}
+{"id": "11987-en", "group": "11987", "lang": "en", "text": "look up movies near me"}
+{"id": "11987-hi", "group": "11987", "lang": "hi", "text": "मेरे आस-पास की फिल्में देखें"}
+{"id": "11987-ta", "group": "11987", "lang": "ta", "text": "என் அருகில் உள்ள திரைப்படங்கள் பாருங்கள்"}
+{"id": "11987-es", "group": "11987", "lang": "es", "text": "buscar cine cerca de mí"}
+{"id": "11987-zh", "group": "11987", "lang": "zh", "text": "找下靠近我的电影"}
+{"id": "11987-ar", "group": "11987", "lang": "ar", "text": "ابحث عن الأفلام القريبة مني"}
+{"id": "12310-en", "group": "12310", "lang": "en", "text": "give me the list of available train tickets from edinburgh to leeds"}
+{"id": "12310-hi", "group": "12310", "lang": "hi", "text": "मुझे अयोध्या से अमृतसर के लिए उपलब्ध रेलगाड़ी टिकटों की सूची दें"}
+{"id": "12310-ta", "group": "12310", "lang": "ta", "text": "சென்னையிலிருந்து மதுரைக்கு கிடைக்கும் ரயில் டிக்கெட்டுகளின் பட்டியலை என்னிடம் கொடு"}
+{"id": "12310-es", "group": "12310", "lang": "es", "text": "dame la lista de billetes de tren disponibles de madrid a valencia"}
+{"id": "12310-zh", "group": "12310", "lang": "zh", "text": "把从爱丁堡到利兹的有效火车票清单给我"}
+{"id": "12310-ar", "group": "12310", "lang": "ar", "text": "علمني بقائمة حجز قطار الرياض ل دبي"}
+{"id": "12381-en", "group": "12381", "lang": "en", "text": "book a train ticket from baltimore maryland to new york new york"}
+{"id": "12381-hi", "group": "12381", "lang": "hi", "text": "बलरामपुर उत्तर प्रदेश से अयोध्या उत्तर प्रदेश के लिए रेलगाड़ी का टिकट खरीदें"}
+{"id": "12381-ta", "group": "12381", "lang": "ta", "text": "ஆலப்புழா கேராளாவிலிருந்து சென்னை தமிழ்நாட்டிற்கு தொடர்வண்டி சீட்டை முன்பதிவு செய்யுங்கள்"}
+{"id": "12381-es", "group": "12381", "lang": "es", "text": "reserva un billete de tren de benalmádena málaga a barcelona barcelona"}
+{"id": "12381-zh", "group": "12381", "lang": "zh", "text": "订一张从巴尔的摩马里兰到纽约的火车票"}
+{"id": "12381-ar", "group": "12381", "lang": "ar", "text": "قطار حفر الباطن خميس مشيط"}
+{"id": "12413-en", "group": "12413", "lang": "en", "text": "what is the current traffic situation"}
+{"id": "12413-hi", "group": "12413", "lang": "hi", "text": "यातायात की मौजूदा स्थिति क्या है"}
+{"id": "12413-ta", "group": "12413", "lang": "ta", "text": "தற்போதைய போக்குவரத்து நிலைமை என்ன"}
+{"id": "12413-es", "group": "12413", "lang": "es", "text": "cuál es la situación actual del tráfico"}
+{"id": "12413-zh", "group": "12413", "lang": "zh", "text": "现在的交通状况如何"}
+{"id": "12413-ar", "group": "12413", "lang": "ar", "text": "محطة"}
+{"id": "12442-en", "group": "12442", "lang": "en", "text": "what is the traffic situation at the bazaar highway"}
+{"id": "12442-hi", "group": "12442", "lang": "hi", "text": "बाजार राजमार्ग पर यातायात की स्थिति क्या है"}
+{"id": "12442-ta", "group": "12442", "lang": "ta", "text": "அந்த பஜார் நெடுஞ்சாலையில் போக்குவரத்து நிலைமை என்ன"}
+{"id": "12442-es", "group": "12442", "lang": "es", "text": "cual es la situación del tráfico en el centro de madrid"}
+{"id": "12442-zh", "group": "12442", "lang": "zh", "text": "市集高速的交通状况如何"}
+{"id": "12442-ar", "group": "12442", "lang": "ar", "text": "وضع ال طريق جدة المدينة السريع"}
+{"id": "12558-en", "group": "12558", "lang": "en", "text": "please book me a taxi uber"}
+{"id": "12558-hi", "group": "12558", "lang": "hi", "text": "कृपया मेरे लिए uber taxi बूक करो"}
+{"id": "12558-ta", "group": "12558", "lang": "ta", "text": "எனக்கு ஒரு உபெர் டாக்ஸி புக் செய்"}
+{"id": "12558-es", "group": "12558", "lang": "es", "text": "por favor pídeme un uber"}
+{"id": "12558-zh", "group": "12558", "lang": "zh", "text": "请帮我预订一辆出租车"}
+{"id": "12558-ar", "group": "12558", "lang": "ar", "text": "اوبر"}
+{"id": "12797-en", "group": "12797", "lang": "en", "text": "train times from near me to location"}
+{"id": "12797-hi", "group": "12797", "lang": "hi", "text": "मेरे नजदीक से जयपुर तक की train का समय"}
+{"id": "12797-ta", "group": "12797", "lang": "ta", "text": "எனக்கு அருகில் இருந்துதொடர்வண்டி இருப்பிடத்திற்கு செல்ல நேரம்"}
+{"id": "12797-es", "group": "12797", "lang": "es", "text": "horario de trenes cercanos a mí a ubicación"}
+{"id": "12797-zh", "group": "12797", "lang": "zh", "text": "附近到指定地点的火车时间"}
+{"id": "12797-ar", "group": "12797", "lang": "ar", "text": "انو اقرب قطار يكون قريب من موقع بيتي"}
+{"id": "12813-en", "group": "12813", "lang": "en", "text": "please book a ticket of rajdhani express train from jaipur"}
+{"id": "12813-hi", "group": "12813", "lang": "hi", "text": "कृपया जयपुर से राजधानी एक्सप्रेस रेलगाड़ी का टिकट बुक करें"}
+{"id": "12813-ta", "group": "12813", "lang": "ta", "text": "ஜெய்ப்பூரில் இருந்து ராஜ்தானி விரைவு ரயிலின் டிக்கெட்டை முன்பதிவு செய்யவும்"}
+{"id": "12813-es", "group": "12813", "lang": "es", "text": "por favor reserve un boleto del tren expreso rajdhani desde jaipur"}
+{"id": "12813-zh", "group": "12813", "lang": "zh", "text": "京沪高铁火车上海"}
+{"id": "12813-ar", "group": "12813", "lang": "ar", "text": "الحرمين السريع قطار مكة"}
+{"id": "12851-en", "group": "12851", "lang": "en", "text": "show me direction to my home"}
+{"id": "12851-hi", "group": "12851", "lang": "hi", "text": "मुझे मेरे घर के लिए रास्ता दिखाओ"}
+{"id": "12851-ta", "group": "12851", "lang": "ta", "text": "என் வீட்டிற்கு செல்லும் திசையை காட்டு"}
+{"id": "12851-es", "group": "12851", "lang": "es", "text": "muéstrame la dirección a mi casa"}
+{"id": "12851-zh", "group": "12851", "lang": "zh", "text": "指出我去我的家的方向"}
+{"id": "12851-ar", "group": "12851", "lang": "ar", "text": "وريني البيت"}
+{"id": "12883-en", "group": "12883", "lang": "en", "text": "book a train ticket weekend of the twenty sixth phoenix to los angeles"}
+{"id": "12883-hi", "group": "12883", "lang": "hi", "text": "बड़ोदरा से कोलकाता के लिए वीकेंड में छब्बीस तारीख की ट्रेन टिकट बुक करो"}
+{"id": "12883-ta", "group": "12883", "lang": "ta", "text": "இருபத்தி ஆறாம் தேதி வார இறுதியில் சிக்கிம் இல் இருந்து நாகாலாந்துக்கு ஒரு ரயில் டிக்கெட்டை முன்பதிவு செய்"}
+{"id": "12883-es", "group": "12883", "lang": "es", "text": "reserva un billete para el fin de semana del veintiséis madrid barcelona"}
+{"id": "12883-zh", "group": "12883", "lang": "zh", "text": "订一张凤凰城二十六号周末去洛杉矶的火车票"}
+{"id": "12883-ar", "group": "12883", "lang": "ar", "text": "قطار نهاية الأسبوع ستة وعشرين النماص خميس مشيط"}
+{"id": "12932-en", "group": "12932", "lang": "en", "text": "olly i need directions to madison street"}
+{"id": "12932-hi", "group": "12932", "lang": "hi", "text": "olly मुझे मीरा रोड की directions चाहिए"}
+{"id": "12932-ta", "group": "12932", "lang": "ta", "text": "ஒல்லி எனக்கு ரங்கநாதன் தெரு வழிகள் தேவை"}
+{"id": "12932-es", "group": "12932", "lang": "es", "text": "necesito indicaciones para llegar a la calle madison"}
+{"id": "12932-zh", "group": "12932", "lang": "zh", "text": "我需要去麦迪逊街的方向"}
+{"id": "12932-ar", "group": "12932", "lang": "ar", "text": "شارع التحلية"}
+{"id": "13166-en", "group": "13166", "lang": "en", "text": "spell and define oscillate"}
+{"id": "13166-hi", "group": "13166", "lang": "hi", "text": "जादू करें और हिलाना को परिभाषित करें"}
+{"id": "13166-ta", "group": "13166", "lang": "ta", "text": "ஊசலாடு என்றால் என்ன அதை எழுத்து கூட்டி சொல்லு"}
+{"id": "13166-es", "group": "13166", "lang": "es", "text": "deletrea y define oscilar"}
+{"id": "13166-zh", "group": "13166", "lang": "zh", "text": "拼写并定义摆动"}
+{"id": "13166-ar", "group": "13166", "lang": "ar", "text": "انطق و عرف المنطق"}
+{"id": "13172-en", "group": "13172", "lang": "en", "text": "calculate two multiplied by two"}
+{"id": "13172-hi", "group": "13172", "lang": "hi", "text": "दो गुणा दो की गणना करें"}
+{"id": "13172-ta", "group": "13172", "lang": "ta", "text": "இரண்டை இரண்டால் பெருக்கி கணக்கிடுங்கள்"}
+{"id": "13172-es", "group": "13172", "lang": "es", "text": "calcular dos multiplicado por dos"}
+{"id": "13172-zh", "group": "13172", "lang": "zh", "text": "二乘以二等于什么"}
+{"id": "13172-ar", "group": "13172", "lang": "ar", "text": "احسب اثنين في اثنين"}
+{"id": "13222-en", "group": "13222", "lang": "en", "text": "where does kate middleton buy her kids clothes"}
+{"id": "13222-hi", "group": "13222", "lang": "hi", "text": "अक्षय कुमार अपने बच्चों के कपड़े कहाँ से खरीदते हैं"}
+{"id": "13222-ta", "group": "13222", "lang": "ta", "text": "ராஜா ராம் தனது குழந்தைகளின் ஆடைகளை எங்கே வாங்குகிறார்"}
+{"id": "13222-es", "group": "13222", "lang": "es", "text": "dónde compra kate middleton la ropa de sus hijos"}
+{"id": "13222-zh", "group": "13222", "lang": "zh", "text": "凯特米德尔顿在哪里给她的孩子买衣服"}
+{"id": "13222-ar", "group": "13222", "lang": "ar", "text": "من وين تشتري kate middleton ملابس عيالها"}
+{"id": "13242-en", "group": "13242", "lang": "en", "text": "what is the best chocolate chip cookies recipe"}
+{"id": "13242-hi", "group": "13242", "lang": "hi", "text": "सबसे अच्छी चॉकलेट चिप कुकीज रेसिपी क्या है"}
+{"id": "13242-ta", "group": "13242", "lang": "ta", "text": "சிறந்த லெமன் சாதம் செய்முறை என்ன"}
+{"id": "13242-es", "group": "13242", "lang": "es", "text": "cuál es la mejor receta de galletas con pepitas de chocolate"}
+{"id": "13242-zh", "group": "13242", "lang": "zh", "text": "什么是最好的巧克力曲奇饼干食谱"}
+{"id": "13242-ar", "group": "13242", "lang": "ar", "text": "وش أفضل وصفة للكبسة"}
+{"id": "13255-en", "group": "13255", "lang": "en", "text": "please give me information about john abraham lincon"}
+{"id": "13255-hi", "group": "13255", "lang": "hi", "text": "कृपया मुझे नरेंद्र मोदी के बारे में जानकारी दें"}
+{"id": "13255-ta", "group": "13255", "lang": "ta", "text": "தயவு செய்து பால மணிகண்டன் பற்றிய தகவல் தாருங்கள்"}
+{"id": "13255-es", "group": "13255", "lang": "es", "text": "por favor dame información sobre john abraham lincoln"}
+{"id": "13255-zh", "group": "13255", "lang": "zh", "text": "请给我关于孙中山的信息"}
+{"id": "13255-ar", "group": "13255", "lang": "ar", "text": "من فضلك أعطني معلومات عن الملك عبد العزيز"}
+{"id": "13383-en", "group": "13383", "lang": "en", "text": "how many states have the death penalty"}
+{"id": "13383-hi", "group": "13383", "lang": "hi", "text": "कितने राज्यों में मृत्युदंड हैं"}
+{"id": "13383-ta", "group": "13383", "lang": "ta", "text": "எத்தனை மாநிலங்களில் மரண தண்டனை உள்ளது"}
+{"id": "13383-es", "group": "13383", "lang": "es", "text": "cuántos estados tienen la pena de muerte"}
+{"id": "13383-zh", "group": "13383", "lang": "zh", "text": "有多少个州有死刑"}
+{"id": "13383-ar", "group": "13383", "lang": "ar", "text": "كم عدد الدول التي لديها عقوبة الإعدام"}
+{"id": "13459-en", "group": "13459", "lang": "en", "text": "what is twelve divided by four"}
+{"id": "13459-hi", "group": "13459", "lang": "hi", "text": "बारह क्या चार से विभाजित है"}
+{"id": "13459-ta", "group": "13459", "lang": "ta", "text": "பன்னிரண்டை நான்கால் வகுத்தால் என்ன"}
+{"id": "13459-es", "group": "13459", "lang": "es", "text": "cuanto es doce dividido por cuatro"}
+{"id": "13459-zh", "group": "13459", "lang": "zh", "text": "十二除以四等于多少"}
+{"id": "13459-ar", "group": "13459", "lang": "ar", "text": "ما هو اثني عشر مقسومًا على أربعة"}
+{"id": "13722-en", "group": "13722", "lang": "en", "text": "list exchange rate information for the day for u. s. d. to jpy"}
+{"id": "13722-hi", "group": "13722", "lang": "hi", "text": "यूएसडी से जेपीवाई के लिए दिन के लिए विनिमय दर की जानकारी सूचीबद्ध करें"}
+{"id": "13722-ta", "group": "13722", "lang": "ta", "text": "இன்று அமெரிக்க டாலர் மற்றும் யூரோவுக்கான எக்ஸ்சேஞ்ச் ரேட்டை பட்டியலிடவும்"}
+{"id": "13722-es", "group": "13722", "lang": "es", "text": "enumere la información del tipo de cambio del día para dólares americanos a yenes japaneses"}
+{"id": "13722-zh", "group": "13722", "lang": "zh", "text": "列出当天美元兑日元的汇率信息"}
+{"id": "13722-ar", "group": "13722", "lang": "ar", "text": "قائمة معلومات سعر الصرف لليوم من الريال السعودي إلى الدرهم الإماراتي"}
+{"id": "13796-en", "group": "13796", "lang": "en", "text": "what is the exchange rate between us and mexico"}
+{"id": "13796-hi", "group": "13796", "lang": "hi", "text": "अमेरिका और मेक्सिको के बीच विनिमय दर क्या है"}
+{"id": "13796-ta", "group": "13796", "lang": "ta", "text": "அமெரிக்க டாலருக்கும் மெக்சிகோ பெசோவிற்கும் இடையிலான மாற்று விகிதம் என்ன"}
+{"id": "13796-es", "group": "13796", "lang": "es", "text": "cuál es el tipo de cambio entre estados unidos y méxico"}
+{"id": "13796-zh", "group": "13796", "lang": "zh", "text": "美元对墨西哥比索的兑换汇率是多少"}
+{"id": "13796-ar", "group": "13796", "lang": "ar", "text": "ما هو سعر الصرف السعودية وبين الإمارات"}
+{"id": "13855-en", "group": "13855", "lang": "en", "text": "what are lady gagas most popular songs"}
+{"id": "13855-hi", "group": "13855", "lang": "hi", "text": "अरिजीत सिंह के सबसे लोकप्रिय गाने कौन से हैं"}
+{"id": "13855-ta", "group": "13855", "lang": "ta", "text": "ஹாரிஸ் ஜெயராஜ் மிகவும் பிரபலமான பாடல்கள் என்ன"}
+{"id": "13855-es", "group": "13855", "lang": "es", "text": "cuáles son las canciones más populares de david bustamante"}
+{"id": "13855-zh", "group": "13855", "lang": "zh", "text": "邓紫棋最流行的歌曲是哪一首"}
+{"id": "13855-ar", "group": "13855", "lang": "ar", "text": "زينه عماد"}
+{"id": "13907-en", "group": "13907", "lang": "en", "text": "define flabbergasted"}
+{"id": "13907-hi", "group": "13907", "lang": "hi", "text": "अचंभित परिभाषित करें"}
+{"id": "13907-ta", "group": "13907", "lang": "ta", "text": "திகைத்துப் போனது பற்றி வரையறுக்க"}
+{"id": "13907-es", "group": "13907", "lang": "es", "text": "definir asombrado"}
+{"id": "13907-zh", "group": "13907", "lang": "zh", "text": "艾芬大吃一惊"}
+{"id": "13907-ar", "group": "13907", "lang": "ar", "text": "تعريف مندهش"}
+{"id": "13974-en", "group": "13974", "lang": "en", "text": "where is laos located"}
+{"id": "13974-hi", "group": "13974", "lang": "hi", "text": "भारत कहाँ स्थित है"}
+{"id": "13974-ta", "group": "13974", "lang": "ta", "text": "சித்தூர் எங்கே அமைந்துள்ளது"}
+{"id": "13974-es", "group": "13974", "lang": "es", "text": "donde se encuentra laos"}
+{"id": "13974-zh", "group": "13974", "lang": "zh", "text": "老挝位于哪里"}
+{"id": "13974-ar", "group": "13974", "lang": "ar", "text": "أين تقع لاوس"}
+{"id": "13984-en", "group": "13984", "lang": "en", "text": "consequences to actions"}
+{"id": "13984-hi", "group": "13984", "lang": "hi", "text": "कार्यों के परिणाम"}
+{"id": "13984-ta", "group": "13984", "lang": "ta", "text": "செயல்களின் பின்விளைவுகள்"}
+{"id": "13984-es", "group": "13984", "lang": "es", "text": "consecuencias a las acciones"}
+{"id": "13984-zh", "group": "13984", "lang": "zh", "text": "行动的后果"}
+{"id": "13984-ar", "group": "13984", "lang": "ar", "text": "تداعيات الافعال"}
+{"id": "14090-en", "group": "14090", "lang": "en", "text": "facebook current stock rate"}
+{"id": "14090-hi", "group": "14090", "lang": "hi", "text": "फेसबुक वर्तमान स्टॉक दर"}
+{"id": "14090-ta", "group": "14090", "lang": "ta", "text": "முகநூலின் தற்போதைய பங்கு விகிதம்"}
+{"id": "14090-es", "group": "14090", "lang": "es", "text": "tasa de acciones actual de facebook"}
+{"id": "14090-zh", "group": "14090", "lang": "zh", "text": "脸书当前股价"}
+{"id": "14090-ar", "group": "14090", "lang": "ar", "text": "قيمة سهم فيسبوك الحالية"}
+{"id": "14223-en", "group": "14223", "lang": "en", "text": "answer for three times four"}
+{"id": "14223-hi", "group": "14223", "lang": "hi", "text": "तीन गुणा चार का उत्तर बताओ"}
+{"id": "14223-ta", "group": "14223", "lang": "ta", "text": "மூணு பெருக்கல் நாலு என்ன"}
+{"id": "14223-es", "group": "14223", "lang": "es", "text": "responde tres por cuatro"}
+{"id": "14223-zh", "group": "14223", "lang": "zh", "text": "三乘四等于多少"}
+{"id": "14223-ar", "group": "14223", "lang": "ar", "text": "الإجابة على ثلاثة ضرب أربعة"}
+{"id": "14243-en", "group": "14243", "lang": "en", "text": "details on person"}
+{"id": "14243-hi", "group": "14243", "lang": "hi", "text": "व्यक्ति के बारे में विवरण"}
+{"id": "14243-ta", "group": "14243", "lang": "ta", "text": "நபர் பற்றிய விவரங்கள்"}
+{"id": "14243-es", "group": "14243", "lang": "es", "text": "detalles en persona"}
+{"id": "14243-zh", "group": "14243", "lang": "zh", "text": "人的详细信息"}
+{"id": "14243-ar", "group": "14243", "lang": "ar", "text": "تفاصيل عن شخص"}
+{"id": "14268-en", "group": "14268", "lang": "en", "text": "can you do nine plus two"}
+{"id": "14268-hi", "group": "14268", "lang": "hi", "text": "क्या आप नौ जोड़ दो कर सकते हैं"}
+{"id": "14268-ta", "group": "14268", "lang": "ta", "text": "ஒன்பதையும் இரண்டையும் கூட்ட முடியுமா"}
+{"id": "14268-es", "group": "14268", "lang": "es", "text": "puedes hacer nueve más dos"}
+{"id": "14268-zh", "group": "14268", "lang": "zh", "text": "九加二等于什么"}
+{"id": "14268-ar", "group": "14268", "lang": "ar", "text": "هل يمكنك عمل تسعة زائد اثنين"}
+{"id": "14419-en", "group": "14419", "lang": "en", "text": "is angeline having a new movie this year"}
+{"id": "14419-hi", "group": "14419", "lang": "hi", "text": "ऐश्वर्या राय की इस साल एक नई फिल्म आ रही है"}
+{"id": "14419-ta", "group": "14419", "lang": "ta", "text": "ஸ்ரேயா கோஷலின் இந்த ஆண்டு ஒரு புதிய திரைப்படத்தை வைத்திருக்கிறார்"}
+{"id": "14419-es", "group": "14419", "lang": "es", "text": "antonio banderas tiene una nueva película este año"}
+{"id": "14419-zh", "group": "14419", "lang": "zh", "text": "倪妮今年会有新电影吗"}
+{"id": "14419-ar", "group": "14419", "lang": "ar", "text": "هو أحلام الشامسي لديها فيلم جديد هذا العام"}
+{"id": "14437-en", "group": "14437", "lang": "en", "text": "find exchange rate for u. s. d. to pound"}
+{"id": "14437-hi", "group": "14437", "lang": "hi", "text": "यू एस डी से पाउंड के लिए विनिमय दर पाएं"}
+{"id": "14437-ta", "group": "14437", "lang": "ta", "text": "டாலருக்கும் இந்திய ரூபாய்க்கான மாற்று விகிதத்தைக் கண்டறியவும்"}
+{"id": "14437-es", "group": "14437", "lang": "es", "text": "encuentra el tipo de cambio de dólar estadounidense a libra"}
+{"id": "14437-zh", "group": "14437", "lang": "zh", "text": "找到美元兑英镑的汇率"}
+{"id": "14437-ar", "group": "14437", "lang": "ar", "text": "العثور على سعر الصرف من الريال السعودي إلى الدرهم الإماراتي"}
+{"id": "14646-en", "group": "14646", "lang": "en", "text": "tell me about the cheapest flight fares to nj today"}
+{"id": "14646-hi", "group": "14646", "lang": "hi", "text": "कानपुर की आज cheapest fight fares के बारे मे बताओ"}
+{"id": "14646-ta", "group": "14646", "lang": "ta", "text": "இன்றைக்கு டெல்லிகான மலிவான விமானக் கட்டணங்களைப் பற்றி சொல்லுங்கள்"}
+{"id": "14646-es", "group": "14646", "lang": "es", "text": "dime cuales son las tarifas mas baratas de vuelo a valencia hoy"}
+{"id": "14646-zh", "group": "14646", "lang": "zh", "text": "告诉我今天到新泽西州最便宜的机票价格"}
+{"id": "14646-ar", "group": "14646", "lang": "ar", "text": "الرياض اليوم"}
+{"id": "14701-en", "group": "14701", "lang": "en", "text": "describe the heart stone card game"}
+{"id": "14701-hi", "group": "14701", "lang": "hi", "text": "ताश के पत्ते का खेल का वर्णन करें"}
+{"id": "14701-ta", "group": "14701", "lang": "ta", "text": "ஹார்ட் ஸ்டோன் கார்டு கேம் விளையாட்டை விவரிக்கவும்"}
+{"id": "14701-es", "group": "14701", "lang": "es", "text": "describe el juego de cartas corazón piedra"}
+{"id": "14701-zh", "group": "14701", "lang": "zh", "text": "描述炉石传说"}
+{"id": "14701-ar", "group": "14701", "lang": "ar", "text": "أوصف لعبة فيفا"}
+{"id": "14762-en", "group": "14762", "lang": "en", "text": "dollar to euro exchange rate"}
+{"id": "14762-hi", "group": "14762", "lang": "hi", "text": "डॉलर से रुपये विनिमय दर"}
+{"id": "14762-ta", "group": "14762", "lang": "ta", "text": "யூரோவின் பரிமாற்ற விகிதம் டாலர்"}
+{"id": "14762-es", "group": "14762", "lang": "es", "text": "tipo de cambio dólar estadounidense a euro"}
+{"id": "14762-zh", "group": "14762", "lang": "zh", "text": "美元兑欧元汇率"}
+{"id": "14762-ar", "group": "14762", "lang": "ar", "text": "سعر صرف الريال السعودي إلى الدرهم الإماراتي"}
+{"id": "14820-en", "group": "14820", "lang": "en", "text": "more stock price"}
+{"id": "14820-hi", "group": "14820", "lang": "hi", "text": "अधिक स्टॉक मूल्य"}
+{"id": "14820-ta", "group": "14820", "lang": "ta", "text": "இன்னும் கூடுதலான பங்கு விலை"}
+{"id": "14820-es", "group": "14820", "lang": "es", "text": "más precio de las acciones"}
+{"id": "14820-zh", "group": "14820", "lang": "zh", "text": "更多股价"}
+{"id": "14820-ar", "group": "14820", "lang": "ar", "text": "أسعار أسهم أكثر"}
+{"id": "14879-en", "group": "14879", "lang": "en", "text": "meaning of"}
+{"id": "14879-hi", "group": "14879", "lang": "hi", "text": "का अर्थ"}
+{"id": "14879-ta", "group": "14879", "lang": "ta", "text": "அர்த்தம்"}
+{"id": "14879-es", "group": "14879", "lang": "es", "text": "el significado de"}
+{"id": "14879-zh", "group": "14879", "lang": "zh", "text": "的意思"}
+{"id": "14879-ar", "group": "14879", "lang": "ar", "text": "ما معنى"}
+{"id": "15010-en", "group": "15010", "lang": "en", "text": "how much is one american dollars worth in england"}
+{"id": "15010-hi", "group": "15010", "lang": "hi", "text": "इंग्लैंड में एक अमेरिकी डॉलर का मूल्य कितना है"}
+{"id": "15010-ta", "group": "15010", "lang": "ta", "text": "இங்கிலாந்து ஒரு இந்தியன் ரூபாய் மதிப்பு எவ்வளவு"}
+{"id": "15010-es", "group": "15010", "lang": "es", "text": "cuánto vale un dólar americano en inglaterra"}
+{"id": "15010-zh", "group": "15010", "lang": "zh", "text": "一美元在英国值多少钱"}
+{"id": "15010-ar", "group": "15010", "lang": "ar", "text": "كام يساوي الدولار في السعودية"}
+{"id": "15075-en", "group": "15075", "lang": "en", "text": "olly where did the first americans settle"}
+{"id": "15075-hi", "group": "15075", "lang": "hi", "text": "ओली पहले अमेरिकी कहाँ बसे थे"}
+{"id": "15075-ta", "group": "15075", "lang": "ta", "text": "ஓலி முதல் அமெரிக்கர்கள் எங்கே குடியேறினர்"}
+{"id": "15075-es", "group": "15075", "lang": "es", "text": "olly donde se establecieron las primeras estadounidenses"}
+{"id": "15075-zh", "group": "15075", "lang": "zh", "text": "olly 第一批美国人在哪里定居"}
+{"id": "15075-ar", "group": "15075", "lang": "ar", "text": "أولي أين استقر الأمريكيون الأوائل"}
+{"id": "15095-en", "group": "15095", "lang": "en", "text": "what region is miami located"}
+{"id": "15095-hi", "group": "15095", "lang": "hi", "text": "जयपुर किस क्षेत्र में स्थित है"}
+{"id": "15095-ta", "group": "15095", "lang": "ta", "text": "ஒரிசா எந்த பகுதியில் அமைந்துள்ளது"}
+{"id": "15095-es", "group": "15095", "lang": "es", "text": "en que región esta almería"}
+{"id": "15095-zh", "group": "15095", "lang": "zh", "text": "迈阿密位于哪个地区"}
+{"id": "15095-ar", "group": "15095", "lang": "ar", "text": "ما هي المنطقة الواقعة في سيناء"}
+{"id": "15213-en", "group": "15213", "lang": "en", "text": "what is the trending now"}
+{"id": "15213-hi", "group": "15213", "lang": "hi", "text": "अभी क्या चलन है"}
+{"id": "15213-ta", "group": "15213", "lang": "ta", "text": "இப்போது ட்ரெண்டிங் கில் என்ன இருக்கிறது"}
+{"id": "15213-es", "group": "15213", "lang": "es", "text": "qué es tendencia ahora"}
+{"id": "15213-zh", "group": "15213", "lang": "zh", "text": "现在流行什么"}
+{"id": "15213-ar", "group": "15213", "lang": "ar", "text": "ما هو الخبر رائج الآن"}
+{"id": "15225-en", "group": "15225", "lang": "en", "text": "show me latest notifications"}
+{"id": "15225-hi", "group": "15225", "lang": "hi", "text": "मुझे नवीनतम सूचनाएं दिखाएं"}
+{"id": "15225-ta", "group": "15225", "lang": "ta", "text": "சமீபத்திய அறிவிப்புகளைக் காட்டு"}
+{"id": "15225-es", "group": "15225", "lang": "es", "text": "enséñame las últimas notificaciones"}
+{"id": "15225-zh", "group": "15225", "lang": "zh", "text": "显示我最新的通知"}
+{"id": "15225-ar", "group": "15225", "lang": "ar", "text": "أظهر لي آخر إشعارات"}
+{"id": "15280-en", "group": "15280", "lang": "en", "text": "facebook"}
+{"id": "15280-hi", "group": "15280", "lang": "hi", "text": "फेसबुक"}
+{"id": "15280-ta", "group": "15280", "lang": "ta", "text": "முகநூல்"}
+{"id": "15280-es", "group": "15280", "lang": "es", "text": "facebook"}
+{"id": "15280-zh", "group": "15280", "lang": "zh", "text": "微博"}
+{"id": "15280-ar", "group": "15280", "lang": "ar", "text": "فيسبوك"}
+{"id": "15413-en", "group": "15413", "lang": "en", "text": "get me a person a. s. a. p."}
+{"id": "15413-hi", "group": "15413", "lang": "hi", "text": "मुझे जल्द से जल्द एक व्यक्ति प्राप्त करें"}
+{"id": "15413-ta", "group": "15413", "lang": "ta", "text": "கூடிய விரைவில் எனக்கு ஒரு நபரை கொண்டு வாருங்கள்"}
+{"id": "15413-es", "group": "15413", "lang": "es", "text": "consígueme a alguien tan pronto sea posible"}
+{"id": "15413-zh", "group": "15413", "lang": "zh", "text": "尽快给我找个人来"}
+{"id": "15413-ar", "group": "15413", "lang": "ar", "text": "جيب لي واحد بسرعة"}
+{"id": "15546-en", "group": "15546", "lang": "en", "text": "tweet about cold pizza to papa johns"}
+{"id": "15546-hi", "group": "15546", "lang": "hi", "text": "dominos को र्हंदे pizza के बारे में tweet करो"}
+{"id": "15546-ta", "group": "15546", "lang": "ta", "text": "பாப்பா ஜான்ஸுக்கு குளிர் பீட்சா பற்றி ட்வீட் செய்யுங்கள்"}
+{"id": "15546-es", "group": "15546", "lang": "es", "text": "tuitea sobre la pizza fría de telepizza"}
+{"id": "15546-zh", "group": "15546", "lang": "zh", "text": "向棒约翰微博冷披萨"}
+{"id": "15546-ar", "group": "15546", "lang": "ar", "text": "غرد عن البيتزا الباردة في كارفور"}
+{"id": "15686-en", "group": "15686", "lang": "en", "text": "hello my item which i bought from some one has gone out of order"}
+{"id": "15686-hi", "group": "15686", "lang": "hi", "text": "hello मेरी चीज़ जो मैंने किसी से खरीदी थी खराब हो गई है"}
+{"id": "15686-ta", "group": "15686", "lang": "ta", "text": "வணக்கம் நான் சிலரிடம் வாங்கிய எனது பொருள் பழுதடைந்துவிட்டது"}
+{"id": "15686-es", "group": "15686", "lang": "es", "text": "hola lo que compré de alguien ya no funciona"}
+{"id": "15686-zh", "group": "15686", "lang": "zh", "text": "你好我从别人那里买的东西已经坏了"}
+{"id": "15686-ar", "group": "15686", "lang": "ar", "text": "سلام الغرض اللي اشتريته من واحد خرب ومعد يشتغل"}
+{"id": "15763-en", "group": "15763", "lang": "en", "text": "please check for new emails"}
+{"id": "15763-hi", "group": "15763", "lang": "hi", "text": "कृपया नए ईमेल की जांच करें"}
+{"id": "15763-ta", "group": "15763", "lang": "ta", "text": "புதிய மின்னஞ்சல்கள் குறித்து சரிபார்க்கவும்"}
+{"id": "15763-es", "group": "15763", "lang": "es", "text": "por favor revisa correos electrónicos nuevos"}
+{"id": "15763-zh", "group": "15763", "lang": "zh", "text": "请检查新的电子邮件"}
+{"id": "15763-ar", "group": "15763", "lang": "ar", "text": "تكفى شوف اذا عندي ايميلات جديدة"}
+{"id": "15777-en", "group": "15777", "lang": "en", "text": "tell me if i have new emails"}
+{"id": "15777-hi", "group": "15777", "lang": "hi", "text": "मुझे बताओ कि क्या मेरे पास नए ईमेल हैं"}
+{"id": "15777-ta", "group": "15777", "lang": "ta", "text": "என்னிடம் புதிய மின்னஞ்சல்கள் இருந்தால் சொல்லுங்கள்"}
+{"id": "15777-es", "group": "15777", "lang": "es", "text": "dime si tengo nuevo correos electrónicos"}
+{"id": "15777-zh", "group": "15777", "lang": "zh", "text": "如果有新电子邮件了请告诉我"}
+{"id": "15777-ar", "group": "15777", "lang": "ar", "text": "قول لي اذا وصلتني ايميلات جديدة"}
+{"id": "15880-en", "group": "15880", "lang": "en", "text": "please check my mails"}
+{"id": "15880-hi", "group": "15880", "lang": "hi", "text": "कृपया मेरे मेल देखें"}
+{"id": "15880-ta", "group": "15880", "lang": "ta", "text": "தயவுசெய்து எனது அஞ்சல்களை சரிபார்க்கவும்"}
+{"id": "15880-es", "group": "15880", "lang": "es", "text": "por favor revisa mis correos"}
+{"id": "15880-zh", "group": "15880", "lang": "zh", "text": "请检查我的邮件"}
+{"id": "15880-ar", "group": "15880", "lang": "ar", "text": "بالله عليك تاكدلي من ايميلي"}
+{"id": "15971-en", "group": "15971", "lang": "en", "text": "what was the last email from work"}
+{"id": "15971-hi", "group": "15971", "lang": "hi", "text": "काम से आखिरी ईमेल क्या था"}
+{"id": "15971-ta", "group": "15971", "lang": "ta", "text": "வேலையிலிருந்து வந்த கடைசி மின்னஞ்சல் என்ன"}
+{"id": "15971-es", "group": "15971", "lang": "es", "text": "cuál fue el último correo del trabajo"}
+{"id": "15971-zh", "group": "15971", "lang": "zh", "text": "最近一封工作邮件是什么"}
+{"id": "15971-ar", "group": "15971", "lang": "ar", "text": "وش كان آخر email من الشغل"}
+{"id": "15983-en", "group": "15983", "lang": "en", "text": "what is the email address for tessa"}
+{"id": "15983-hi", "group": "15983", "lang": "hi", "text": "तृषा का ईमेल एड्रेस क्या है"}
+{"id": "15983-ta", "group": "15983", "lang": "ta", "text": "பிரியாவின் மின்னஞ்சல் முகவரி என்ன"}
+{"id": "15983-es", "group": "15983", "lang": "es", "text": "cuál es la dirección de correo electrónico de rosa"}
+{"id": "15983-zh", "group": "15983", "lang": "zh", "text": "梅梅的电子邮箱地址是什么"}
+{"id": "15983-ar", "group": "15983", "lang": "ar", "text": "وش email نهى"}
+{"id": "16005-en", "group": "16005", "lang": "en", "text": "send email to joseph at gmail dot com"}
+{"id": "16005-hi", "group": "16005", "lang": "hi", "text": "प्रखर ऐट जीमेल डॉट कॉम पर ईमेल भेजें"}
+{"id": "16005-ta", "group": "16005", "lang": "ta", "text": "ஜோசப் ஜிமெயில் டாட் காம்க்கு மின்னஞ்சல் அனுப்பவும்"}
+{"id": "16005-es", "group": "16005", "lang": "es", "text": "enviar correo electrónico a jose arroba gmail punto com"}
+{"id": "16005-zh", "group": "16005", "lang": "zh", "text": "发送电子邮件给 joseph at gmail dot com"}
+{"id": "16005-ar", "group": "16005", "lang": "ar", "text": "أرسل email على bader at gmail dot com"}
+{"id": "16089-en", "group": "16089", "lang": "en", "text": "have i received new emails in the last ten minutes"}
+{"id": "16089-hi", "group": "16089", "lang": "hi", "text": "क्या मुझे आखिरी दस मिनट में कोई नए ईमेल्स आए हैं"}
+{"id": "16089-ta", "group": "16089", "lang": "ta", "text": "கடந்த பத்து நிமிடங்களில் எனக்கு புதிய மின்னஞ்சல்கள் வந்துள்ளன"}
+{"id": "16089-es", "group": "16089", "lang": "es", "text": "he recibido nuevos correos electrónicos en los últimos diez minutos"}
+{"id": "16089-zh", "group": "16089", "lang": "zh", "text": "我过去的十分钟收到新邮件了吗"}
+{"id": "16089-ar", "group": "16089", "lang": "ar", "text": "هل جتني أي إيميلات جديدة في آخر عشر دقايق"}
+{"id": "16148-en", "group": "16148", "lang": "en", "text": "quick reply to jack so please send a mail"}
+{"id": "16148-hi", "group": "16148", "lang": "hi", "text": "ललित को जल्दी से जवाब दो इसके लिए एक मेल भेजो"}
+{"id": "16148-ta", "group": "16148", "lang": "ta", "text": "ஜாக் விரைவான பதில் எனவே ஒரு அஞ்சல் அனுப்ப தயவு செய்து"}
+{"id": "16148-es", "group": "16148", "lang": "es", "text": "responde rápido a noa por favor envíale un correo electrónico"}
+{"id": "16148-zh", "group": "16148", "lang": "zh", "text": "快速回复李强请发送邮件"}
+{"id": "16148-ar", "group": "16148", "lang": "ar", "text": "رد سريع على محمد عشان كذا لو سمحت إرسل البريد"}
+{"id": "16168-en", "group": "16168", "lang": "en", "text": "have any emails arrived in the last fifteen minutes"}
+{"id": "16168-hi", "group": "16168", "lang": "hi", "text": "क्या आखिरी पंद्रह मिनट में कोई ईमेल आए हैं"}
+{"id": "16168-ta", "group": "16168", "lang": "ta", "text": "கடந்த பதினைந்து நிமிடங்களில் ஏதேனும் மின்னஞ்சல்கள் வந்துள்ளனவா"}
+{"id": "16168-es", "group": "16168", "lang": "es", "text": "ha llegado algún correo electrónico en los últimos quince minutos"}
+{"id": "16168-zh", "group": "16168", "lang": "zh", "text": "最近十五分钟内有没有收到电子邮件"}
+{"id": "16168-ar", "group": "16168", "lang": "ar", "text": "وصلتني أي ايميلات في آخر ربع ساعة"}
+{"id": "16225-en", "group": "16225", "lang": "en", "text": "open contacts"}
+{"id": "16225-hi", "group": "16225", "lang": "hi", "text": "कॉन्टेक्ट्स खोलो"}
+{"id": "16225-ta", "group": "16225", "lang": "ta", "text": "திறந்த தொடர்புகள்"}
+{"id": "16225-es", "group": "16225", "lang": "es", "text": "abre contactos"}
+{"id": "16225-zh", "group": "16225", "lang": "zh", "text": "打开通讯录"}
+{"id": "16225-ar", "group": "16225", "lang": "ar", "text": "افتح جهات الاتصال"}
+{"id": "16399-en", "group": "16399", "lang": "en", "text": "have i gotten any new email"}
+{"id": "16399-hi", "group": "16399", "lang": "hi", "text": "क्या मुझे कोई भी नया ईमेल मिला है"}
+{"id": "16399-ta", "group": "16399", "lang": "ta", "text": "எனக்கு ஏதாவது புதிய மின்னஞ்சல் வந்திருக்கிறதா"}
+{"id": "16399-es", "group": "16399", "lang": "es", "text": "he recibido algún correo nuevo"}
+{"id": "16399-zh", "group": "16399", "lang": "zh", "text": "我收到任何新的电子邮件了吗"}
+{"id": "16399-ar", "group": "16399", "lang": "ar", "text": "وصلني أي email جديد"}
+{"id": "16471-en", "group": "16471", "lang": "en", "text": "check emails from john"}
+{"id": "16471-hi", "group": "16471", "lang": "hi", "text": "जॉन से ईमेल जांचें"}
+{"id": "16471-ta", "group": "16471", "lang": "ta", "text": "ஜானின் மின்னஞ்சல்களை சரிபார்க்கவும்"}
+{"id": "16471-es", "group": "16471", "lang": "es", "text": "revisa los correos electrónicos de juan"}
+{"id": "16471-zh", "group": "16471", "lang": "zh", "text": "查找来自李雷的电子邮件"}
+{"id": "16471-ar", "group": "16471", "lang": "ar", "text": "شوف الإيميلات اللي من سلطان"}
+{"id": "16501-en", "group": "16501", "lang": "en", "text": "please send a mail to my friend divya how are you"}
+{"id": "16501-hi", "group": "16501", "lang": "hi", "text": "कृपया मेरी दोस्त दिव्या को एक मेल भेजें आप कैसे हैं"}
+{"id": "16501-ta", "group": "16501", "lang": "ta", "text": "தயவு செய்து என் தோழி திவ்யா எப்படி இருக்கிறீர்கள் என்று ஒரு மெயில் அனுப்பவும்"}
+{"id": "16501-es", "group": "16501", "lang": "es", "text": "por favor envía un correo a mi amigo juan cómo estás"}
+{"id": "16501-zh", "group": "16501", "lang": "zh", "text": "请给我的朋友小美发邮件说你好吗"}
+{"id": "16501-ar", "group": "16501", "lang": "ar", "text": "تكفى أرسل email لصديقتي مها وقول لها كيف حالك"}
+{"id": "16648-en", "group": "16648", "lang": "en", "text": "please check my emails for me"}
+{"id": "16648-hi", "group": "16648", "lang": "hi", "text": "कृपया मेरे लिए मेरे ईमेल देखें"}
+{"id": "16648-ta", "group": "16648", "lang": "ta", "text": "எனக்கான எனது மின்னஞ்சல்களைச் சரிபார்க்கவும்"}
+{"id": "16648-es", "group": "16648", "lang": "es", "text": "por favor revisa mis correos por mi"}
+{"id": "16648-zh", "group": "16648", "lang": "zh", "text": "请为我检查我的电子邮件"}
+{"id": "16648-ar", "group": "16648", "lang": "ar", "text": "تكفى شوف ايميلاتي عشاني"}
+{"id": "16668-en", "group": "16668", "lang": "en", "text": "have any emails come in since four hundred today"}
+{"id": "16668-hi", "group": "16668", "lang": "hi", "text": "क्या आज चार सौ से कोई ईमेल आया है"}
+{"id": "16668-ta", "group": "16668", "lang": "ta", "text": "இன்று நானூறு முதல் ஏதேனும் மின்னஞ்சல்கள் வந்துள்ளனவா"}
+{"id": "16668-es", "group": "16668", "lang": "es", "text": "ha recibido algún correo electrónico desde cuatrocientos hoy"}
+{"id": "16668-zh", "group": "16668", "lang": "zh", "text": "从今天四点到现在收到任何邮件了吗"}
+{"id": "16668-ar", "group": "16668", "lang": "ar", "text": "وصلتني أي ايميلات من الساعة أربعة اليوم"}
+{"id": "16758-en", "group": "16758", "lang": "en", "text": "any new email since last time"}
+{"id": "16758-hi", "group": "16758", "lang": "hi", "text": "पिछली बार से कोई नया ईमेल"}
+{"id": "16758-ta", "group": "16758", "lang": "ta", "text": "கடைசி நேரத்தில் இருந்து ஏதேனும் புதிய புதிய அஞ்சல்"}
+{"id": "16758-es", "group": "16758", "lang": "es", "text": "cualquier correo electrónico nuevo desde la última vez"}
+{"id": "16758-zh", "group": "16758", "lang": "zh", "text": "自从上次有什么新邮件吗"}
+{"id": "16758-ar", "group": "16758", "lang": "ar", "text": "أي email جديد من آخر مره"}
+{"id": "16763-en", "group": "16763", "lang": "en", "text": "emails in the last ten minutes"}
+{"id": "16763-hi", "group": "16763", "lang": "hi", "text": "पिछले दस मिनट में ईमेल"}
+{"id": "16763-ta", "group": "16763", "lang": "ta", "text": "கடைசி பத்து நிமிடங்களில் மின்னஞ்சல்கள்"}
+{"id": "16763-es", "group": "16763", "lang": "es", "text": "correos electrónicos en los últimos diez minutos"}
+{"id": "16763-zh", "group": "16763", "lang": "zh", "text": "最近十分钟的电子邮件"}
+{"id": "16763-ar", "group": "16763", "lang": "ar", "text": "الإيميلات اللي في آخر عشر دقايق"}
+{"id": "16872-en", "group": "16872", "lang": "en", "text": "find naty from my contacts and send her an email"}
+{"id": "16872-hi", "group": "16872", "lang": "hi", "text": "मेरे संपर्कों से सिद्धि ढूंढें और उसे एक ईमेल भेजें"}
+{"id": "16872-ta", "group": "16872", "lang": "ta", "text": "எனது தொடர்புகளிலிருந்து நாட்டியைக் கண்டுபிடித்து அவளுக்கு மின்னஞ்சல் அனுப்பு"}
+{"id": "16872-es", "group": "16872", "lang": "es", "text": "busca a lucia en mis contactos y envíale un correo electrónico"}
+{"id": "16872-zh", "group": "16872", "lang": "zh", "text": "从我的联系人中找到小美并给她发送电子邮件"}
+{"id": "16872-ar", "group": "16872", "lang": "ar", "text": "دور على شوق في جهات الإتصال وأرسلها email"}
+{"id": "16880-en", "group": "16880", "lang": "en", "text": "email jerry regarding the meeting"}
+{"id": "16880-hi", "group": "16880", "lang": "hi", "text": "सोनम को बैठक के संबंध में ईमेल करो"}
+{"id": "16880-ta", "group": "16880", "lang": "ta", "text": "சந்திப்பு தொடர்பாக ஜெர்ரி மின்னஞ்சல்"}
+{"id": "16880-es", "group": "16880", "lang": "es", "text": "envía un correo a juan sobre la reunión"}
+{"id": "16880-zh", "group": "16880", "lang": "zh", "text": "关于会议发邮件给家明"}
+{"id": "16880-ar", "group": "16880", "lang": "ar", "text": "أرسل email لماجد عن الإجتماع"}
+{"id": "16899-en", "group": "16899", "lang": "en", "text": "have i received any emails from jeffrey burnette"}
+{"id": "16899-hi", "group": "16899", "lang": "hi", "text": "क्या मुझे मोहित महाजन से कोई भी नए ईमेल आए हैं"}
+{"id": "16899-ta", "group": "16899", "lang": "ta", "text": "அருண்குமார் எனக்கு ஏதேனும் மின்னஞ்சல்கள் வந்திருக்கிறதா"}
+{"id": "16899-es", "group": "16899", "lang": "es", "text": "he recibido algún correo electrónico de pablo mejia"}
+{"id": "16899-zh", "group": "16899", "lang": "zh", "text": "我有没有收到任何来自陈大文的电子邮件"}
+{"id": "16899-ar", "group": "16899", "lang": "ar", "text": "وصلتني أي ايميلات من عبدالله السبيعي ولا لا"}
+{"id": "17011-en", "group": "17011", "lang": "en", "text": "can you send an email to"}
+{"id": "17011-hi", "group": "17011", "lang": "hi", "text": "क्या आप ईमेल भेज सकते हैं"}
+{"id": "17011-ta", "group": "17011", "lang": "ta", "text": "நீங்கள் ஒரு மின்னஞ்சல் அனுப்ப முடியும்"}
+{"id": "17011-es", "group": "17011", "lang": "es", "text": "puedes enviar un correo electrónico a"}
+{"id": "17011-zh", "group": "17011", "lang": "zh", "text": "你可以发电子邮件给"}
+{"id": "17011-ar", "group": "17011", "lang": "ar", "text": "ممكن ترسل email الى"}
+{"id": "17015-en", "group": "17015", "lang": "en", "text": "start reply"}
+{"id": "17015-hi", "group": "17015", "lang": "hi", "text": "जवाब शुरू करें"}
+{"id": "17015-ta", "group": "17015", "lang": "ta", "text": "பதிலளிக்கத் தொடங்குங்கள்"}
+{"id": "17015-es", "group": "17015", "lang": "es", "text": "empezar a responder"}
+{"id": "17015-zh", "group": "17015", "lang": "zh", "text": "启动回复"}
+{"id": "17015-ar", "group": "17015", "lang": "ar", "text": "ابدأ الرد"}
+{"id": "17043-en", "group": "17043", "lang": "en", "text": "send email to tim at hotmail dot com"}
+{"id": "17043-hi", "group": "17043", "lang": "hi", "text": "tim at hotmail dot com पे ईमेल भेजो"}
+{"id": "17043-ta", "group": "17043", "lang": "ta", "text": "குமார் அட் ஹாட்மெயில் டாட் காம் என்ற முகவரிக்கு மின்னஞ்சல் அனுப்பவும்"}
+{"id": "17043-es", "group": "17043", "lang": "es", "text": "envía un correo electrónico a juan arroba hotmail punto com"}
+{"id": "17043-zh", "group": "17043", "lang": "zh", "text": "发送电子邮件给 tim at hotmail dot com"}
+{"id": "17043-ar", "group": "17043", "lang": "ar", "text": "أرسل email على majid at hotmail dot com"}
+{"id": "17111-en", "group": "17111", "lang": "en", "text": "contact detail of paul"}
+{"id": "17111-hi", "group": "17111", "lang": "hi", "text": "रोहन का संपर्क विवरण"}
+{"id": "17111-ta", "group": "17111", "lang": "ta", "text": "கான்டாக்ட் டீட்டெயில் பிரவின்"}
+{"id": "17111-es", "group": "17111", "lang": "es", "text": "contacto de paul"}
+{"id": "17111-zh", "group": "17111", "lang": "zh", "text": "家明的联系人资料"}
+{"id": "17111-ar", "group": "17111", "lang": "ar", "text": "تفاصيل التواصل مع سلمان"}

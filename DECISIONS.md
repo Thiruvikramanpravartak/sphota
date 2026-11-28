@@ -851,3 +851,77 @@ A full review of the project (`docs/research/strategic-review.md`). Decisions:
 **Owner decisions this raises** (not taken here): named authors for the paper; repository
 settings in `RELEASING.md`; the release date; an API budget for the comparison with LLM topic
 labelling (strategic review §2.4).
+
+## D-058 Comparison with LLM topic labelling (pre-registered before the LLM side runs)
+Strategic review §2.4: "an LLM can do this" is the competitor the project never answered.
+**Data:** 200 MASSIVE test commands × 6 languages (en, hi, ta, es, zh, ar) = 1,200 messages, 52
+gold intents (`bench/llm-compare/sample.jsonl`, CC BY 4.0, seed 0). MASSIVE test has been used
+before (domains, short text, v1.2), but never to compare with an LLM, and nothing here changes a
+Sphota default. MASSIVE has been public since 2022, so the LLM may have seen it in training. That
+favours the LLM; disclosed.
+**LLM side** (`scripts/llm_label.py`, standard library only; sends nothing but the sample):
+taxonomy workflow (proposes ≤ 40 topics from 150 English messages, then assigns all 1,200, 20 per
+request), run twice with a regenerated taxonomy, plus once more with run 1's taxonomy; and a
+free-text label per message, run twice. Temperature 0. The model is whatever inference endpoint
+the owner is permitted to use, recorded by name.
+**Sphota side** (`scripts/llm_score.py`): frozen theme (first code block), frozen region, groups
+fitted to the file. **Disclosure:** this side was computed before this entry was written. It is
+the shipped method with no tuning, and nothing was changed after seeing it: V-measure 0.569 /
+0.305 / 0.714; same label as English 0.299 / 0.442 / 0.791; identical on re-encoding 1.000;
+58.8 messages/s on 4 vCPUs.
+**Measures, the same for all methods:** V-measure against gold intents; number of groups; share
+of non-English messages labelled like their English original; repeatability (identical label,
+and V-measure between the two groupings); messages per second and tokens per message.
+**Not a gate:** reported in the paper whatever the outcome; no claim of superiority is made in
+either direction.
+**Predictions** for an instruction-tuned LLM of the ~25B class:
+* taxonomy: V-measure 0.75–0.85 (above Sphota's 0.71); same label as English 0.80–0.92;
+* a regenerated taxonomy: grouping V-measure 0.70–0.85 with run 1, but almost no identical labels
+  (names change), so labels from two runs are not comparable;
+* free-text labels: 300–700 distinct labels; V-measure 0.70–0.80; same label as English
+  0.30–0.55; identical on re-run 0.60–0.90;
+* cost: 1–10 messages/s on a GPU server, against about 59/s on 4 CPU cores for Sphota.
+
+## D-059 Baselines at equal bits (pre-registered before running)
+The paper's agreement numbers lack a trivial reference. **Question:** at the same number of top-level
+cells, how much of Sphota's agreement comes from k-means on the meaning-LDA space, and how much
+any partition would give?
+**Setting:** frozen s1 canonical space (small scale); FLORES devtest, 12 languages (already used;
+this is a description, not a confirmation); cross-model through the v1.2 adapters (7 models,
+English). Cells K = 32, 256, 4096 (5, 8, 12 bits).
+**Methods on the same canonical vectors:** (a) k-means (the Sphota recipe, seed 0, re-clustered at
+K); (b) random hyperplanes (sign of log₂K random directions, seed 0); (c) PCA signs (sign of the
+top log₂K principal components); (d) random centroids (K random training points, no k-means);
+(e) k-means on PCA-only vectors (no meaning-LDA; cross-language only, since adapters target the
+canonical space).
+**Measures:** translation agreement (en vs each of 11 languages, all pairs, no confidence filter);
+cross-model agreement (English); chance agreement Σp² from each method's cell distribution; lift
+= agreement / chance.
+**Predictions:** k-means beats hyperplanes and PCA signs at every K on both measures by ≥ 10
+points at 8 and 12 bits. PCA signs beat random hyperplanes. Random centroids land between k-means
+and the hashing methods. Meaning-LDA beats PCA-only at every K (consistent with §3.2's 46.1 vs
+34.1 at 4096).
+
+## D-060 Retrieval benchmark for the migration hub (pre-registered before running)
+The wedge (D-057): change the query model without re-indexing. Evidence so far is FLORES
+sentence matching only.
+**Data:** ArguAna and SciDocs (MTEB versions, CC BY-SA 4.0, pinned revisions), English, standard
+test qrels. Never used in this project before. Documents are truncated by each model's own
+maximum length. Every model uses its project input convention (e5 models: "query: " on both
+sides, as in the frozen space; no other instruction prefixes), identical in all conditions.
+**Models:** the anchor (multilingual-e5-small, which holds the existing index) and the 7 v1.2
+registry models (the new query model B).
+**Conditions, nDCG@10 and recall@100:**
+1. *re-embed*: documents and queries with B (raw cosine); the cost the hub avoids.
+2. *old index*: documents and queries with the anchor (raw).
+3. **hub**: documents with the anchor, projected to s1; queries with B through its v1.2 adapter.
+4. *hub ceiling*: documents and queries with the anchor, both projected to s1 (projection loss alone).
+5. *pairwise map*: queries with B, ridge-mapped into the anchor's raw space (fitted on the same
+   40k training pairs as the adapters); documents raw anchor. This is the N² alternative.
+**Rule:** on each dataset, the claim "switch query models without re-indexing" is **supported**
+if, averaged over the 7 models, (a) hub nDCG@10 ≥ 0.90 × re-embed nDCG@10, and (b) hub nDCG@10 ≥
+pairwise-map nDCG@10 − 1.0 point. Otherwise the README says what retention was measured and drops
+"never re-index" as a headline.
+**Predictions:** retention 0.80–0.95, below 0.90 on at least one dataset (the 256-d space was fitted
+for cross-language agreement, not retrieval); hub ceiling 0.90–0.98 of old index; hub within ±2
+points of the pairwise map.

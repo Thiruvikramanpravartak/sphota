@@ -256,7 +256,7 @@ release: [SECURITY.md](SECURITY.md). Report vulnerabilities privately via the Se
 @misc{sphota2026,
   title  = {How Many Bits of Meaning Do Languages and Embedding Models Share?
             A Pre-Registered Study with a Frozen Multilingual Code},
-  author = {{The Sphota Authors}},
+  author = {{Thiruvikraman G S}},
   year   = {2026},
   note   = {https://github.com/thiruvikramanpravartak/sphota}
 }

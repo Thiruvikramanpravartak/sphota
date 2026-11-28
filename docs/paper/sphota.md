@@ -1,6 +1,6 @@
 ---
 title: "Can Meaning Have Universal Coordinates? A Pre-Registered Gate, an Adapter Bottleneck, a Narrow Pass at 256 Cells, and What a Frozen Multilingual Code Can Still Do"
-author: "The Sphota Authors"
+author: "Thiruvikraman G S"
 date: "November 2026 (preprint draft, not yet submitted; cs.CL, cross-list cs.IR)"
 ---
 

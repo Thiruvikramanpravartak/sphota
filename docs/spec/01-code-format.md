@@ -2,7 +2,7 @@
 
 ```
 Status:     Frozen (space version s1)
-Editors:    The Sphota Authors
+Editors:    Thiruvikraman G S
 Normative:  Yes. Key words MUST, SHOULD, MAY are per RFC 2119 / RFC 8174.
 ```
 

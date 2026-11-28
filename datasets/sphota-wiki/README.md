@@ -42,5 +42,5 @@ as CC-BY-SA-4.0. Codes and labels: Apache-2.0 (Sphota).
 
 ```bibtex
 @misc{sphota2026, title={Sphota: An Open, Frozen, Human-Readable Coordinate System for Meaning},
-      author={{The Sphota Authors}}, year={2026}}
+      author={{Thiruvikraman G S}}, year={2026}}
 ```

@@ -1,0 +1,69 @@
+{
+ "design": "D-058",
+ "n_messages": 1200,
+ "n_intents": 52,
+ "languages": [
+  "ar",
+  "en",
+  "es",
+  "hi",
+  "ta",
+  "zh"
+ ],
+ "methods": {
+  "Sphota: theme (frozen first block)": {
+   "v_measure": 0.5689,
+   "v_measure_en": 0.7419,
+   "groups": 257,
+   "missing": 0,
+   "same_label_as_english": 0.299,
+   "same_label_as_english_per_lang": {
+    "ar": 0.25,
+    "es": 0.42,
+    "hi": 0.31,
+    "ta": 0.22,
+    "zh": 0.295
+   }
+  },
+  "Sphota: region (32, frozen)": {
+   "v_measure": 0.305,
+   "v_measure_en": 0.4884,
+   "groups": 27,
+   "missing": 0,
+   "same_label_as_english": 0.442,
+   "same_label_as_english_per_lang": {
+    "ar": 0.4,
+    "es": 0.555,
+    "hi": 0.42,
+    "ta": 0.36,
+    "zh": 0.475
+   }
+  },
+  "Sphota: groups fitted to the file": {
+   "v_measure": 0.7142,
+   "v_measure_en": 0.7754,
+   "groups": 70,
+   "missing": 0,
+   "same_label_as_english": 0.791,
+   "same_label_as_english_per_lang": {
+    "ar": 0.67,
+    "es": 0.855,
+    "hi": 0.86,
+    "ta": 0.735,
+    "zh": 0.835
+   }
+  }
+ },
+ "repeatability": {
+  "Sphota: theme, encoded twice": {
+   "identical_label": 1.0,
+   "same_grouping_v_measure": 1.0
+  }
+ },
+ "cost": {
+  "Sphota": {
+   "messages_per_second": 58.8,
+   "hardware": "4 vCPU, ONNX fp32, no GPU"
+  }
+ }
+}
