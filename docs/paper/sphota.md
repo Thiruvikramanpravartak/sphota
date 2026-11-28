@@ -115,7 +115,7 @@ much of their cross-lingual alignment survives discretization.
 **Quantization and hashing.** Product quantization (Jégou et al., 2011) and locality-sensitive
 hashing (Charikar, 2002) compress vectors for search within one model; they make no claim that
 codes agree across models or languages. Random-hyperplane and PCA-sign codes are the natural
-baselines for our capacity measure at equal bits; we plan to report them (§12).
+baselines for our capacity measure at equal bits; we report them in §5.5.
 
 **Compatible representations.** Backward-compatible training (Shen et al., 2020) makes a new model's
 embeddings comparable with an old one by training the new model; model stitching (Bansal et al.,
@@ -380,6 +380,30 @@ minimum, and it moved from under 8 bits (linear adapters) to 8.8–9.0 bits (non
 120k pairs), about 450–500 cells. We propose capacity as a reporting standard for semantic-ID and
 shared-space work: it is comparable across systems, monotone in quality, and makes the cost of
 granularity explicit.
+
+**Baselines at equal bits.** What does a trivial code score? On the same canonical vectors,
+held-out data and v1.2 adapters, we compared partitions with the same number of cells (D-059,
+pre-registered; FLORES devtest, so descriptive). Cells show translation / cross-model agreement,
+every pair counted:
+
+<!-- table:baselines -->
+| Method | 32 cells (5 bits) | 256 cells (8 bits) | 4096 cells (12 bits) |
+|---|---|---|---|
+| k-means on the meaning space (Sphota) | 71.8% / 74.2% | 61.9% / 62.3% | 45.3% / 41.1% |
+| random centroids, same space | 56.9% / 54.0% | 50.7% / 48.3% | 34.8% / 29.0% |
+| k-means on PCA only (no meaning-LDA) | 47.0% / n/a | 51.3% / n/a | 33.4% / n/a |
+| PCA signs | 47.0% / 43.1% | 27.9% / 24.5% | 13.2% / 9.7% |
+| random hyperplanes (LSH) | 23.3% / 21.5% | 10.9% / 8.8% | 3.8% / 2.5% |
+| *chance, same cell sizes as k-means* | 10.6% | 2.1% | 0.8% |
+<!-- /table -->
+
+All four predictions held. Hashing codes lose most agreement (random hyperplanes keep 3.8% of
+translations together at 12 bits, against 45.3% for k-means). But random centroids in the same
+space already reach 51% at 256 cells against 62% for k-means: **most of the agreement comes from
+the meaning space, and k-means adds about ten points.** Meaning-LDA adds 10–25 points over PCA at
+every size. A lead, not a gate result: with the v1.2 adapters, the frozen small anchor reaches
+59.6% cross-model agreement at 256 cells on the gate panel (32.8% with linear adapters), although
+coverage and language collapse still fail there (§5.1).
 
 **Where the bars come from.** The thresholds (60%, 80%, 60%, 5%) were set before any GPU run as
 round numbers that a product could rely on, not derived from theory. Readers with other needs can
@@ -731,8 +755,7 @@ publish with provenance attestations and no stored tokens.
 ## 12. Limitations
 
 Most experiments are CPU-scale (≤ 80k fitting sentences, 12 languages); three GPU runs reached
-~450k sentences. We report no baselines at equal bits (random hyperplanes, PCA signs, plain k-means on raw
-vectors), so absolute agreement levels lack a trivial reference; this is the next experiment. Model
+~450k sentences. Baselines at equal bits (§5.5) use one evaluation set already used for design. Model
 migration is measured on sentence matching, not on retrieval benchmarks. Capacity (§5.5) is
 interpolated between measured sizes and is a summary, not a test. The only gate pass (§5.3) is at
 exactly 256 cells with one heavy anchor (bge-m3,
@@ -777,6 +800,7 @@ are built by `scripts/build_paper.py`. Commands (all accept `--scale {tiny,small
 | §5.3 GPU gate (runs 1–2) | `bash scripts/gpu_build_v2.sh --scale medium` | `v2-gate-medium-*.json` |
 | §5.3 GPU run 3 | `notebooks/kaggle_gpu_gate.ipynb` (`python -m sphota.build.gate v3sweep --scale medium`) | `v3-sweep-medium-*.json` |
 | §5.5 capacity | `python scripts/capacity.py` | `capacity.json` |
+| §5.5 baselines | `python -m sphota.build.baselines --scale small` | `baselines-small.json` |
 | §6 adapters | `python -m sphota.build.adapter_study --scale small` | `adapter-study-small.json` |
 | §6 v1.1 | `python -m sphota.build.adapters_v11 --scale small` | `adapters-v1.1-small.json` |
 | §6 v1.2 | `python -m sphota.build.adapters_v11 --scale small --set v1.2` | `adapters-v1.2-small.json` |

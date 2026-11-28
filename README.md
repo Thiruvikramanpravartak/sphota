@@ -158,6 +158,7 @@ languages; STS-B paraphrases). Full tables: [docs/benchmark.md](docs/benchmark.m
 | Paraphrase gets the same prefix (English) | **72%** | 54% | 38% | 28% |
 | …when the English code is confident (≥ 0.7; **only 36% of English, 26% of all held-out sentences**) | 67% | | | |
 | …when *both* codes are confident (≥ 0.7; 16% of pairs) | 89% | | | |
+| *Reference at the same 4096 cells: random hyperplanes (LSH) / chance* | *4% / 0.8%* | | | |
 
 | Never re-index (index with model X, query with the anchor) | recall@10 |
 |---|---|

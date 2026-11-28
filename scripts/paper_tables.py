@@ -365,6 +365,32 @@ def t_capacity() -> str:
     return "\n".join(rows)
 
 
+def t_baselines() -> str:
+    """Baselines at equal bits (D-059): translation / cross-model agreement and chance."""
+    d = load("baselines-small.json")
+    names = {
+        "kmeans": "k-means on the meaning space (Sphota)",
+        "random_centroids": "random centroids, same space",
+        "kmeans_pca_only": "k-means on PCA only (no meaning-LDA)",
+        "pca_signs": "PCA signs",
+        "hyperplanes": "random hyperplanes (LSH)",
+    }
+    rows = [
+        "| Method | 32 cells (5 bits) | 256 cells (8 bits) | 4096 cells (12 bits) |",
+        "|---|---|---|---|",
+    ]
+    for key, label in names.items():
+        cells = []
+        for K in ("32", "256", "4096"):
+            r = d["methods"][K][key]
+            xm = f" / {pct(r['cross_model'])}" if "cross_model" in r else " / n/a"
+            cells.append(f"{pct(r['translation'])}{xm}")
+        rows.append(f"| {label} | " + " | ".join(cells) + " |")
+    chance = " | ".join(pct(d["methods"][K]["kmeans"]["chance"]) for K in ("32", "256", "4096"))
+    rows.append(f"| *chance, same cell sizes as k-means* | {chance} |")
+    return "\n".join(rows)
+
+
 def t_v12() -> str:
     """v1.1 -> v1.2 (D-052): held-out MASSIVE commands and the FLORES certificate."""
     d = load("adapters-v1.2-small.json")
@@ -395,6 +421,7 @@ TABLES = {
     "v11": t_v11,
     "v12": t_v12,
     "capacity": t_capacity,
+    "baselines": t_baselines,
     "sweep": t_sweep,
     "sweepk": t_sweep_k,
     "indic": t_indic,

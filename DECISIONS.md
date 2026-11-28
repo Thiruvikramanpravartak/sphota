@@ -925,3 +925,24 @@ pairwise-map nDCG@10 − 1.0 point. Otherwise the README says what retention was
 **Predictions:** retention 0.80–0.95, below 0.90 on at least one dataset (the 256-d space was fitted
 for cross-language agreement, not retrieval); hub ceiling 0.90–0.98 of old index; hub within ±2
 points of the pairwise map.
+
+## D-059 result: baselines at equal bits — all four predictions held
+`bench/results/baselines-small.json` (`python -m sphota.build.baselines --scale small`). Translation /
+cross-model agreement (v1.2 adapters, 7 models), every pair:
+
+| method | 32 cells | 256 | 4096 |
+|---|---|---|---|
+| k-means, meaning space (Sphota) | 71.8 / 74.2 | 61.9 / 62.3 | 45.3 / 41.1 |
+| random centroids, same space | 56.9 / 54.0 | 50.7 / 48.3 | 34.8 / 29.0 |
+| k-means, PCA only | 47.0 / – | 51.3 / – | 33.4 / – |
+| PCA signs | 47.0 / 43.1 | 27.9 / 24.5 | 13.2 / 9.7 |
+| random hyperplanes | 23.3 / 21.5 | 10.9 / 8.8 | 3.8 / 2.5 |
+| chance (k-means cell sizes) | 10.6 | 2.1 | 0.8 |
+
+Predictions: k-means ≥ 10 points above hashing at 8 and 12 bits (held, 34–42 points); PCA signs
+above hyperplanes (held); random centroids in between (held); meaning-LDA above PCA-only at every
+size (held: +10.6 to +24.8). Finding: most agreement comes from the space; k-means adds about ten
+points over random centroids.
+**Lead (not a gate result):** on the frozen small anchor with v1.2 adapters, cross-model agreement at
+256 cells is 59.6% on the gate's 5-model panel (62.3% on 7 models), against 32.8% with linear
+adapters (D-022 sweep). Coverage (49.2%) and collapse (54.6%) at 256 cells still fail there.

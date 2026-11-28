@@ -71,7 +71,9 @@ def chat(args, prompt: str, stats: dict) -> str:
     if args.api_key_env:
         key = os.environ.get(args.api_key_env)
         if not key:
-            sys.exit(f"environment variable {args.api_key_env} is empty; set it or drop --api-key-env")
+            sys.exit(
+                f"environment variable {args.api_key_env} is empty; set it or drop --api-key-env"
+            )
         headers["Authorization"] = f"Bearer {key}"
     req = urllib.request.Request(
         args.base_url.rstrip("/") + "/chat/completions",
@@ -129,7 +131,7 @@ def label_batches(args, rows, template, fmt_kwargs, key, done, out, stats):
     todo = [r for r in rows if (key, r["id"]) not in done]
     for s in range(0, len(todo), BATCH):
         batch = todo[s : s + BATCH]
-        msgs = "\n".join(f'{r["id"]}: {r["text"]}' for r in batch)
+        msgs = "\n".join(f"{r['id']}: {r['text']}" for r in batch)
         got: dict = {}
         for _ in range(3):  # retry until every id is labelled
             reply = parse_json(chat(args, template.format(messages=msgs, **fmt_kwargs), stats))
@@ -139,16 +141,25 @@ def label_batches(args, rows, template, fmt_kwargs, key, done, out, stats):
                 break
         with out.open("a", encoding="utf-8") as f:
             for r in batch:
-                f.write(json.dumps({"run": key, "id": r["id"], "label": got.get(r["id"])}, ensure_ascii=False) + "\n")
+                f.write(
+                    json.dumps(
+                        {"run": key, "id": r["id"], "label": got.get(r["id"])}, ensure_ascii=False
+                    )
+                    + "\n"
+                )
                 done.add((key, r["id"]))
         print(f"  {key}: {min(s + BATCH, len(todo))}/{len(todo)}", flush=True)
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap = argparse.ArgumentParser(
+        description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
+    )
     ap.add_argument("--base-url", required=True, help="OpenAI-compatible base URL, ending in /v1")
     ap.add_argument("--model", required=True)
-    ap.add_argument("--api-key-env", default=None, help="name of an environment variable holding the key")
+    ap.add_argument(
+        "--api-key-env", default=None, help="name of an environment variable holding the key"
+    )
     ap.add_argument("--temperature", type=float, default=0.0)
     ap.add_argument("--max-tokens", type=int, default=2048)
     ap.add_argument("--timeout", type=float, default=300)
@@ -160,7 +171,9 @@ def main() -> None:
     if args.limit:
         rows = rows[: args.limit]
     host = urllib.request.urlparse(args.base_url).hostname
-    print(f"Will send {len(rows)} public MASSIVE commands (bench/llm-compare/sample.jsonl) to {host}, model {args.model}.")
+    print(
+        f"Will send {len(rows)} public MASSIVE commands (bench/llm-compare/sample.jsonl) to {host}, model {args.model}."
+    )
     if not args.yes and input("Continue? [y/N] ").strip().lower() != "y":
         sys.exit("stopped")
 
@@ -173,8 +186,21 @@ def main() -> None:
         for line in out.open(encoding="utf-8"):
             r = json.loads(line)
             done.add((r["run"], r["id"]))
-    stats = meta.get("stats") or {"calls": 0, "seconds": 0.0, "prompt_tokens": 0, "completion_tokens": 0, "errors": 0}
-    meta.update({"model": args.model, "temperature": args.temperature, "n_messages": len(rows), "batch": BATCH})
+    stats = meta.get("stats") or {
+        "calls": 0,
+        "seconds": 0.0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "errors": 0,
+    }
+    meta.update(
+        {
+            "model": args.model,
+            "temperature": args.temperature,
+            "n_messages": len(rows),
+            "batch": BATCH,
+        }
+    )
     meta.setdefault("taxonomies", {})
 
     def save():
@@ -188,18 +214,24 @@ def main() -> None:
             save()
         topics = "\n".join(meta["taxonomies"][run])
         print(f"taxonomy run {run}: {len(meta['taxonomies'][run])} topics")
-        label_batches(args, rows, ASSIGN_PROMPT, {"topics": topics}, f"taxonomy{run}", done, out, stats)
+        label_batches(
+            args, rows, ASSIGN_PROMPT, {"topics": topics}, f"taxonomy{run}", done, out, stats
+        )
         save()
     # run 1's taxonomy again: assignment noise alone, without taxonomy drift
     topics = "\n".join(meta["taxonomies"]["1"])
-    label_batches(args, rows, ASSIGN_PROMPT, {"topics": topics}, "taxonomy1-fixed", done, out, stats)
+    label_batches(
+        args, rows, ASSIGN_PROMPT, {"topics": topics}, "taxonomy1-fixed", done, out, stats
+    )
     save()
     for run in ("1", "2"):
         label_batches(args, rows, OPEN_PROMPT, {}, f"open{run}", done, out, stats)
         save()
     meta["wall_seconds_this_session"] = round(time.time() - t_start, 1)
     save()
-    print(f"done: {out} and {meta_p}. Upload both files (they contain no endpoint address and no key).")
+    print(
+        f"done: {out} and {meta_p}. Upload both files (they contain no endpoint address and no key)."
+    )
 
 
 if __name__ == "__main__":
