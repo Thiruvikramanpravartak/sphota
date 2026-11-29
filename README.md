@@ -96,7 +96,7 @@ sphota certify --model sentence-transformers/all-MiniLM-L6-v2
 |---|---|---|
 | Model migration *(partial)* | `CodeIndex().add_texts(docs, model="A")` … `.search(q, model="B")` | items store code + canonical vector, so a new query model works before re-indexing. On real retrieval (ArguAna, SciDocs) it keeps **37–61%** of re-embedding quality: a fallback while you re-embed, not a replacement ([paper §6.1](docs/paper/sphota.md)) |
 | Topic analytics | `sphota analyze data.csv` or drop the file in the [Atlas](atlas/) | groups fitted to your file + stable theme codes, across languages; named by your own messages; HTML report + per-message CSV |
-| Use your existing embeddings | `encode(text, model="intfloat/multilingual-e5-base")` | 7 certified adapters (MiniLM, bge-small/base, gte, LaBSE, multilingual MiniLM, e5-base); nonlinear v1.2 set by default (sentences and short commands) ([adapters](docs/adapters.md)) |
+| Use your existing embeddings | `encode(text, model="intfloat/multilingual-e5-base")` | 7 certified adapters (MiniLM, bge-small/base, gte, LaBSE, multilingual MiniLM, e5-base); nonlinear v1.3 set by default (sentences and short commands) ([adapters](docs/adapters.md)) |
 | Cross-lingual search & dedupe | `cross_lingual_search(q, docs)`, `dedupe(texts)` | Tamil query → Hindi, Spanish, English docs |
 | Semantic cache *(experimental)* | `SemanticCache(depth=2).get_or_compute(q, llm)` | hits across paraphrases and languages; wrong-hit rate not yet measured |
 | Routing *(experimental)* | `PrefixRouter().fit(examples, routes).route(text)` | rules written once apply to every language; accuracy not yet measured |
@@ -143,7 +143,7 @@ capacity*, in bits (log₂ of the cell count at which a pre-registered bar is cr
 | Research: bge-m3 anchor, nonlinear adapters | ≥ 10 bits | 8.8–9.0 bits | 8.8–9.0 bits |
 
 Languages are no longer the limit; models are. A stronger anchor and nonlinear adapters together
-moved that limit from 5.6 to about 9 bits. Measured on FLORES-200 devtest; a confirmation on unused data is running (D-055).
+moved that limit from 5.6 to about 9 bits. Measured on FLORES-200 devtest. On unused data (NTREX-128, run 4) cross-model agreement at 256 cells is 58.9–60.4%, so the research build is just under 8 bits there (D-061).
 Definition and numbers: `scripts/capacity.py`, `bench/results/capacity.json`,
 [paper §5.5](docs/paper/sphota.md).
 
@@ -181,7 +181,7 @@ can be placed confidently in wrong regions. Security and privacy limits: [threat
 
 ```text
 text ─▶ anchor model (multilingual-e5-small, 384-d) ─▶ y = (x − μ)·W   (frozen meaning-LDA, 256-d)
-other model ─▶ certified adapter (nonlinear, v1.2) ───┘
+other model ─▶ certified adapter (nonlinear, v1.3) ───┘
 y ─▶ residual k-means 4096 · 256 · 256 · 256 ─▶ (i1,i2,i3,i4) + calibrated confidence
   ─▶ affine permutation + Crockford base32 ─▶ JYZA-7M-X0-A8
 ```
@@ -221,7 +221,7 @@ draft in [docs/paper/](docs/paper/sphota.md).
 
 **North star: a GPS for meaning.** One frozen, open address for any text, in any language, from
 any embedding model, at fine resolution. Today that holds at the coarse levels (regions, themes),
-and the third GPU run (D-054) passed the gate at 256 cells with a strong anchor, pending confirmation.
+and the third GPU run (D-054) passed the gate at 256 cells with a strong anchor, but a confirmation on unused data did not replicate it (D-061).
 The bottleneck was agreement *between models*, and nonlinear adapters closed most of it. Research on that bottleneck continues in the open (`bench/results/adapter-study-*.json`,
 D-028), and a future space `s2` will be proposed only if it passes the pre-registered bar.
 
@@ -230,13 +230,15 @@ coverage ≥ 60%, confident translation agreement ≥ 80%, cross-model ≥ 60%, 
 GPU runs 1–2 (D-022, D-048): **FAIL**; cross-model agreement was the obstacle (best 59.2%). GPU run 3
 (D-054, pre-registered, bge-m3 anchor + nonlinear adapters): **PASS at 256 regions on both
 replicates** (61.4–65.3% / 85.8–86.8% / 61.5–61.8% / ≤ 0.1%). The pass is narrow: it fails at 512+
-regions and its confidence intervals touch the bar. It must be confirmed on unused data before any
-`s2` space is proposed. Notebook: `notebooks/kaggle_gpu_gate.ipynb`; results `bench/results/v3-sweep-*.json`.
+regions and its confidence intervals touch the bar. GPU run 4 (D-061, pre-registered, NTREX-128, three new replicates):
+**not replicated**: cross-model 58.9–60.4%, 1 of 3 replicates passes. No `s2` space is proposed. Notebook: `notebooks/kaggle_gpu_gate.ipynb`; results `bench/results/v3-sweep-*.json`.
 
 
 Next, in order ([strategic review](docs/research/strategic-review.md)):
 
-1. Confirm the 256-cell pass on unused data (GPU run 4, D-055); better default adapters (D-056).
+1. Done: the 256-cell pass did not replicate on unused data (D-061); v1.3 adapters are the new
+   default. Next research step: more adapter capacity and data (a lead of +1.5 points), judged on a
+   new unused evaluation set.
 2. Model migration on real retrieval: measured (D-060), the hub keeps 37–61% of re-embedding
    quality; the loss is in the adapters. Next: adapters fitted on in-domain documents.
 3. Baselines at equal bits (random hyperplanes, PCA signs, plain k-means), so every number has a

@@ -19,10 +19,11 @@ peaks at 50% (bar: 60%). A controlled adapter study then shows that much of this
 roughly doubles same-cell agreement with the anchor (five small models: 16.0% → 34.1% at 4096
 cells, 32.6% → 56.1% at 256 cells; multilingual-e5-base: 30.9% → 70.5% at 256 cells), keeps cross-model sentence matching at ~100% recall@10, and is still improving at 40k training
 pairs, while ridge is flat. A third, pre-registered GPU run (bge-m3 anchor, nonlinear adapters on
-120k pairs, 130 evaluations planned as one sweep with two independent replicates) **passes the gate
-at 256 cells on both replicates** (cross-model 61.8% and 61.5%, both 95% intervals touching 60%).
-The pass is narrow: it fails at 512 and 1024 cells and with a multilingual-e5-large anchor, and it
-still needs confirmation on held-out data no run has used. We summarize every build by one number,
+120k pairs, 130 evaluations planned as one sweep with two independent replicates) passes the gate
+at 256 cells on both replicates (cross-model 61.8% and 61.5%, both 95% intervals touching 60%), but
+**a pre-registered confirmation on unused data (NTREX-128, three new replicates) does not replicate
+it**: cross-model agreement is 58.9–60.4%, and the best configuration passes on one replicate of
+three. On fresh data, agreement between models sits at the bar, not above it. We summarize every build by one number,
 its *shared-address capacity*: the bits of a top-level code that survive a change of language or
 of model. It is under 5 bits for the frozen release and 8.8–9.0 bits for the best research build,
 with languages no longer the limit (≥ 10 bits); models are. An exploratory configuration without
@@ -82,7 +83,8 @@ resolution, for now.
    across granularity, sample design, anchor and data scale (§4–5).
 3. A controlled adapter study identifying the linear adapter as a major part of the cross-model
    bottleneck, and nonlinear adapters that double agreement (§6), leading to a narrow,
-   pre-registered pass of the gate at 256 cells (§5.3).
+   pre-registered pass of the gate at 256 cells (§5.3) that did **not** replicate on unused data
+   (§5.3.1), a worked example of adaptive overfitting caught by a confirmation run.
 4. *Shared-address capacity*: a single number in bits for how fine a code can be before it stops
    agreeing across languages or models, proposed as a reporting standard (§5.5).
 5. A six-domain evaluation on license-clean public data, including code and Indian languages (§7, §9).
@@ -128,7 +130,8 @@ stored vectors; we state this in the threat model and never claim otherwise.
 
 **Adaptive evaluation.** Reusing a test set across decisions inflates apparent performance (Dwork
 et al., 2015). We counter it with pre-registration, a single declared primary per run, and a
-confirmation on unused data before any change to the standard (§5.3, D-055).
+confirmation on unused data before any change to the standard (§5.3.1, D-055). Here the
+confirmation failed, which is the case the protocol exists for.
 
 **Topic models and clustering benchmarks.** BERTopic (Grootendorst, 2022) clusters embeddings and
 labels clusters with c-TF-IDF, refitting per corpus. MTEB (Muennighoff et al., 2023) evaluates
@@ -290,7 +293,7 @@ five qualifications:
 4. **Anchor-specific.** The multilingual-e5-large anchor collapses languages with MASSIVE scatter
    (79–80%) and misses coverage without it.
 5. **Adaptive use of one test set.** FLORES devtest has now judged three runs. A confirmation on
-   unused data comes before any change to the frozen standard.
+   unused data comes before any change to the frozen standard (§5.3.1: it did not replicate).
 
 <!-- table:sweepk -->
 | Anchor | Scatter | Width D | Cells | Coverage | Translation, confident | Cross-model [95% CI, rep 0] | Worst collapse | Pass |
@@ -321,6 +324,35 @@ five qualifications:
 The near-zero command agreement that motivated the premortem (a tiny-scale diagnostic) did not
 reproduce at medium scale (56.6% / 44.9% without command pairs). It was a scale artifact, and we
 report the falsified prediction.
+
+**5.3.1 Confirmation on unused data (run 4).** We pre-registered a confirmation (D-055) on NTREX-128
+(newstest2019 with human translations into all 12 languages; never used before), with three new
+replicates that re-draw both the k-means and the adapter-training seed, and two configurations
+fixed in advance: C1 is run 3's primary; C2 drops the MASSIVE scatter (run 3's strongest
+exploratory row). A configuration is confirmed only if all four criteria pass on all three
+replicates.
+
+<!-- table:confirm4 -->
+| Configuration | Replicate | Coverage | Translation, confident | Cross-model [95% CI] | Worst collapse | Criteria | FLORES cross-model |
+|---|---|---|---|---|---|---|---|
+| C2: no scatter | 2 | 58.9% | 85.3% | 59.5% [58.1%–61.1%] | 0.1% | 2/4 | 63.1% |
+| C2: no scatter | 3 | 63.7% | 83.5% | 58.9% [57.4%–60.5%] | 0.0% | 3/4 | 64.1% |
+| C2: no scatter | 4 | 62.7% | 83.6% | 60.4% [58.9%–62.0%] | 0.1% | 4/4 | 63.0% |
+| C1: all-MASSIVE scatter (run 3's primary) | 2 | 59.3% | 81.0% | 52.0% [50.4%–53.5%] | 0.0% | 2/4 | 60.7% |
+| C1: all-MASSIVE scatter (run 3's primary) | 3 | 62.5% | 79.9% | 53.2% [51.6%–54.8%] | 0.1% | 2/4 | 60.3% |
+| C1: all-MASSIVE scatter (run 3's primary) | 4 | 58.1% | 81.0% | 53.7% [52.1%–55.2%] | 0.0% | 2/4 | 61.2% |
+<!-- /table -->
+
+**Neither configuration is confirmed** (D-061). C2 fails cross-model agreement on two replicates
+by at most 1.1 points (59.5%, 58.9%; the third is 60.4%), and coverage on one. C1, run 3's primary,
+falls to 52–54% cross-model. On FLORES, the same C2 adapters pass on all three replicates
+(63.0–64.1%), which shows how much of run 3's margin came from a set that had guided three runs.
+We predicted C2 at 60–63% and C1 at 57–60%; both ranges were too high. The command claim (≥ 60%
+cross-model on MASSIVE validation) holds for both (64.6–77.9%), and four models never used in the
+design agree with the anchor 65.3–65.9% on NTREX. An exploratory continuation (400k pairs, a
+2,048-unit hidden layer) reached 61.3% / 61.2% at 256 cells on two replicates, a lead about 1.5
+points higher, but failed coverage on one; it was cut short by the session limit. **Run 3's pass
+is therefore reported as not replicated, and the frozen standard is unchanged.**
 
 **5.4 Can the space learn short text?** §7 shows that short informal commands agree across
 languages far less often than FLORES sentences. The canonical space decides what counts as "the
@@ -566,6 +598,28 @@ Two exploratory leads point the same way: the pairwise map loses much of its gap
 models with both, the nonlinear v1.2 adapter beats the linear v1 adapter (0.275 vs 0.223 on
 ArguAna). The next test is adapters fitted on in-domain text, pre-registered on unseen data.
 
+### 6.2 More training data: adapter set v1.3
+
+The v1.3 set (D-056) is the v1.2 recipe with 400k sentence pairs per model and every MASSIVE-train
+command (all 12 languages for multilingual models), trained on the GPU and re-certified on CPU with
+the same held-out data as v1.2:
+
+<!-- table:v13 -->
+| Model | FLORES same cell, English | FLORES same cell, 12 languages | Commands, same cell, English | Commands, same region, English | Grade |
+|---|---|---|---|---|---|
+| all-MiniLM-L6-v2 | 35.8% → 42.2% | 8.7% → 11.9% | 49.8% → 47.8% | 64.0% → 62.6% | certified |
+| bge-small-en-v1.5 | 37.9% → 48.1% | 9.8% → 14.2% | 52.3% → 50.6% | 66.9% → 66.4% | certified |
+| gte-small | 35.1% → 43.8% | 9.2% → 12.8% | 46.9% → 49.9% | 63.4% → 63.8% | certified |
+| paraphrase-multilingual-MiniLM-L12-v2 | 37.8% → 40.2% | 33.7% → 35.8% | 52.2% → 52.1% | 67.7% → 65.3% | certified-multilingual |
+| LaBSE | 36.5% → 43.8% | 34.0% → 39.6% | 54.6% → 53.9% | 67.3% → 65.1% | certified-multilingual |
+| multilingual-e5-base | 53.8% → 60.5% | 50.7% → 55.2% | 60.2% → 64.0% | 74.5% → 74.9% | certified-multilingual |
+| bge-base-en-v1.5 | 42.5% → 48.2% | 12.5% → 16.6% | 53.8% → 52.8% | 69.0% → 68.0% | certified |
+<!-- /table -->
+
+Mean over 7 models: FLORES same cell English +6.8 points, 12 languages +3.9; commands +0.2 (same
+cell) and −1.0 (same region, inside the pre-registered 1.0-point limit); no grade drops. It met its
+rule and became the default (D-061). More data still helps sentences; commands have plateaued.
+
 ## 7. Beyond FLORES: six domains
 
 FLORES sentences are formal, parallel and close to the Wikipedia fitting corpus. We therefore
@@ -798,8 +852,8 @@ migration on retrieval (§6.1) is measured on two English sets at small scale, w
 on sentences only. Capacity (§5.5) is
 interpolated between measured sizes and is a summary, not a test. The only gate pass (§5.3) is at
 exactly 256 cells with one heavy anchor (bge-m3,
-568M parameters). Its 95% intervals touch the bar, and the held-out FLORES devtest set has judged
-all three GPU runs, so the pass needs confirmation on unused data. Run 3's result file was
+568M parameters), and it did not replicate on unused data (§5.3.1). No unused parallel evaluation set
+remains in reserve for the next confirmation. Run 3's result file was
 reconstructed from the run log after a notebook error; every reported number was printed there. Region
 and cell labels are machine-generated and not natively reviewed. The six domains are English-heavy
 outside MASSIVE and IndicReviews; IndicReviews is machine- or human-translated parallel text whose
@@ -815,9 +869,9 @@ trained on MASSIVE train, a sibling of the MASSIVE test and validation sets used
 Can meaning have universal coordinates? With today's small multilingual encoders, our pre-registered
 answer is **no**: the frozen release and every build in two GPU runs fail a fixed, held-out gate at
 ≥ 256 cells. The failure was not a wall. Most of it was the linear adapter, and a third run with a
-strong anchor (bge-m3) and nonlinear adapters **passes at 256 cells on both replicates**, narrowly
-and not yet confirmed on unused data. At 512 cells and beyond, and with a smaller anchor, it still
-fails. At coarse resolution the answer is a qualified
+strong anchor (bge-m3) and nonlinear adapters passed at 256 cells on both replicates, narrowly, and
+**did not replicate on unused data**: there, agreement between models sits at the 60% bar. At 512
+cells and beyond, and with a smaller anchor, it fails. At coarse resolution the answer is a qualified
 **yes**, with an important caveat measured here for the first time on real text: short informal
 messages agree across languages far less often than parallel benchmarks suggest. Two levers we
 measured move these numbers, each with a price: teaching the space short parallel text (a 30-point
@@ -838,8 +892,10 @@ are built by `scripts/build_paper.py`. Commands (all accept `--scale {tiny,small
 | §5.1 sweep | `python -m sphota.build.gate sweep --scale small` | `l1-sweep.json`, `anchor-check.json` |
 | §5.3 GPU gate (runs 1–2) | `bash scripts/gpu_build_v2.sh --scale medium` | `v2-gate-medium-*.json` |
 | §5.3 GPU run 3 | `notebooks/kaggle_gpu_gate.ipynb` (`python -m sphota.build.gate v3sweep --scale medium`) | `v3-sweep-medium-*.json` |
+| §5.3.1 GPU run 4 (confirmation) | `notebooks/kaggle_gpu_gate.ipynb` (`python -m sphota.build.gate v3sweep --scale medium --grid confirm4`) | `v4-confirm-medium-bge-m3.json`, `v4-improve-medium-bge-m3.json` |
 | §5.5 capacity | `python scripts/capacity.py` | `capacity.json` |
 | §5.5 baselines | `python -m sphota.build.baselines --scale small` | `baselines-small.json` |
+| §6.2 v1.3 | `python -m sphota.build.adapters_v11 --scale medium --set v1.3` (GPU), then `--scale small --set v1.3 --certify-only` | `adapters-v1.3-medium.json`, `adapters-v1.3-small.json` |
 | §6.1 retrieval | `python -m sphota.build.retrieval --scale small` (`--leads` for the leads) | `retrieval-small.json`, `retrieval-leads-small.json` |
 | §6 adapters | `python -m sphota.build.adapter_study --scale small` | `adapter-study-small.json` |
 | §6 v1.1 | `python -m sphota.build.adapters_v11 --scale small` | `adapters-v1.1-small.json` |

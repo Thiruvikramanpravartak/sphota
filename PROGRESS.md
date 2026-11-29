@@ -1,6 +1,14 @@
 # Progress — final summary (v1.0.0rc1, space s1)
 
 ## Latest (2026-11-29)
+- **GPU run 4 (D-061): the run-3 pass did not replicate.** On unused NTREX-128, cross-model
+  agreement at 256 cells is 58.9–60.4% (bar 60%); C2 passes 1 of 3 replicates, C1 none. Positioning
+  and the frozen standard are unchanged. Run 4's improvement part stopped at the time limit after
+  one configuration (lead: +1.5 points with 400k pairs and a wider adapter).
+- **Adapter set v1.3 is the default (D-056, D-061):** FLORES same cell English +6.8 points over
+  v1.2, 12 languages +3.9, commands unchanged, no grade drops.
+- **In-domain adapter test (D-062) running on CPU:** fine-tune the default adapter on 1,000 of the
+  user's documents; six unused NanoBEIR sets.
 - **Retrieval benchmark for the migration hub (D-060): claim not supported.** Index with the
   anchor, query with 7 other models through v1.2 adapters: 61% (ArguAna) and 37% (SciDocs) of
   re-embedding nDCG@10 (bar 90%). Beats a pairwise ridge map on both. The canonical space loses

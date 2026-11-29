@@ -27,7 +27,10 @@ The *space version* (`s1`) is independent of the library version and is frozen.
 - Adapter files are validated before use: expected arrays only, shapes, finite values, and a
   declared-size limit (`SPHOTA_MAX_ADAPTER_MB`).
 - `scripts/capacity.py`: shared-address capacity in bits for every measured build (D-057).
-- Adapter set **v1.2**, the default (D-052, D-053): the v1.1 recipe plus short-command training
+- Adapter set **v1.3**, the default (D-056, D-061): 400k sentence pairs and every MASSIVE-train
+  command. FLORES same-cell agreement +6.8 points over v1.2; commands and migration recall unchanged.
+  `adapters="v1.2"` selects the previous set.
+- Adapter set **v1.2** (D-052, D-053): the v1.1 recipe plus short-command training
   pairs. Held-out commands: +23 points same-cell agreement; sentences and migration recall unchanged.
   `adapters="v1.1"` selects the previous set.
 - Adapter set **v1.1** (`adapters="v1"` / `SPHOTA_ADAPTERS=v1` for the linear set):

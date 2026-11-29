@@ -391,6 +391,43 @@ def t_baselines() -> str:
     return "\n".join(rows)
 
 
+def t_confirm4() -> str:
+    """GPU run 4 part A (D-055/D-061): confirmation on NTREX-128, three new replicates."""
+    res = load("v4-confirm-medium-bge-m3.json")
+    names = {"none": "C2: no scatter", "massive_full": "C1: all-MASSIVE scatter (run 3's primary)"}
+    rows = [
+        "| Configuration | Replicate | Coverage | Translation, confident | Cross-model [95% CI] | Worst collapse | Criteria | FLORES cross-model |",
+        "|---|---|---|---|---|---|---|---|",
+    ]
+    for r in res["rows"]:
+        n, f = r["evals"]["ntrex"], r["evals"]["flores"]
+        lo, hi = n["cross_model_ci95"]
+        rows.append(
+            f"| {names[r['space']]} | {r['seed']} | {pct(n['coverage'])} | "
+            f"{pct(n['translation_confident'])} | {pct(n['cross_model'])} [{pct(lo)}–{pct(hi)}] | "
+            f"{pct(n['collapse_max'])} | {n['passes']}/4 | {pct(f['cross_model'])} |"
+        )
+    return "\n".join(rows)
+
+
+def t_v13() -> str:
+    """v1.2 -> v1.3 (D-056/D-061): local CPU re-certification, same held-out data."""
+    d = load("adapters-v1.3-small.json")
+    rows = [
+        "| Model | FLORES same cell, English | FLORES same cell, 12 languages | Commands, same cell, English | Commands, same region, English | Grade |",
+        "|---|---|---|---|---|---|",
+    ]
+    for m, v in d.items():
+        a, b, c = v["v1.2"], v["v1.3"], v["commands"]
+        rows.append(
+            f"| {m.split('/')[-1]} | {pct(a['agreement_same_text_en'][0])} → {pct(b['agreement_same_text_en'][0])} | "
+            f"{pct(a['agreement_same_text'][0])} → {pct(b['agreement_same_text'][0])} | "
+            f"{pct(c['v1.2']['l1_en'])} → {pct(c['v1.3']['l1_en'])} | "
+            f"{pct(c['v1.2']['region_en'])} → {pct(c['v1.3']['region_en'])} | {b['grade']} |"
+        )
+    return "\n".join(rows)
+
+
 def t_retrieval() -> str:
     """Migration hub on real retrieval (D-060): nDCG@10, mean of the 7 v1.2 models."""
     d = load("retrieval-small.json")
@@ -483,6 +520,8 @@ TABLES = {
     "capacity": t_capacity,
     "baselines": t_baselines,
     "retrieval": t_retrieval,
+    "confirm4": t_confirm4,
+    "v13": t_v13,
     "sweep": t_sweep,
     "sweepk": t_sweep_k,
     "indic": t_indic,

@@ -16,8 +16,9 @@ Optional (``kind == "mlp2"``, adapter set v1.1, D-028): ``W1`` (d_model, H), ``c
 ``y = x @ A + b + gelu(x @ W1 + c1) @ W2 + c2`` (tanh-approximated GELU, numpy only).
 Arrays may be stored as float16; they are used as float32. Loaded with ``allow_pickle=False``.
 
-Adapter sets: ``v1.2`` (default since D-053: the v1.1 recipe plus short-command training pairs;
-same-cell agreement on held-out commands +23 points, sentences unchanged, D-052), ``v1.1``
+Adapter sets: ``v1.3`` (default since D-061: the v1.2 recipe with 400k sentence pairs and every
+MASSIVE-train command; FLORES same-cell agreement +6.8 points over v1.2, commands unchanged),
+``v1.2`` (the v1.1 recipe plus short-command training pairs; held-out commands +23 points, D-052), ``v1.1``
 (nonlinear, sentences only, D-028/D-030) and ``v1`` (the original linear registry frozen inside the
 release). Choose with ``adapters="v1.1"`` or ``SPHOTA_ADAPTERS=v1.1``.
 """
@@ -212,7 +213,7 @@ def _set_dir(name: str) -> Path:
 
 
 def registry(release_root: Path | None = None, adapters: str | None = None) -> dict[str, Any]:
-    """Adapter registry of a set (``v1``: frozen, inside the release; ``v1.1`` / ``v1.2``:
+    """Adapter registry of a set (``v1``: frozen, inside the release; ``v1.1`` to ``v1.3``:
     nonlinear)."""
     name = _set_name(adapters)
     if release_root is not None and name == "v1":
@@ -242,8 +243,8 @@ def registry_entry(model: str) -> dict[str, Any] | None:
 def get_adapter(model: str, adapters: str | None = None) -> Adapter:
     """Registry adapter for ``model`` (HF id, short name, or path to an ``.npz``).
 
-    ``adapters`` picks the set: ``"v1.2"`` (default, nonlinear, trained with short commands too),
-    ``"v1.1"`` (nonlinear, sentences only) or ``"v1"`` (frozen, linear);
+    ``adapters`` picks the set: ``"v1.3"`` (default, nonlinear, more data), ``"v1.2"``
+    (nonlinear, trained with short commands too), ``"v1.1"`` (nonlinear, sentences only) or ``"v1"`` (frozen, linear);
     ``SPHOTA_ADAPTERS`` sets the default for a process.
     """
     return _get_adapter(model, _set_name(adapters))

@@ -14,7 +14,7 @@ use this on Monday?" in one sentence. Three things are true at once:
 |---|---|---|
 | **Migration hub**: store one canonical vector, change embedding models without re-embedding | 96.5–99.1% recall@10 on FLORES sentence matching; **37–61% of re-embedding nDCG@10 on real retrieval** (D-060) | Tested on retrieval and failed the 90% bar. The space is fine; the adapters lose detail on unfamiliar text. |
 | **Frozen coarse topic key**: 32 regions and themes, same across languages, deterministic, offline | 79% confident translation agreement, 64.5% cross-model; six-domain study | Works, modest numbers, undersold against its real competitor (an LLM labelling topics). |
-| **Measurement**: a pre-registered gate, and now a capacity number | Three GPU runs, one narrow pass; `capacity.json` | The most original contribution, and it was not framed as one. |
+| **Measurement**: a pre-registered gate, and now a capacity number | Four GPU runs; one narrow pass that did not replicate on unused data (D-061); `capacity.json` | The most original contribution, and it was not framed as one. The failed confirmation is itself a finding. |
 
 The fine "universal address" is no longer a yes/no dream. It is a quantity: **how many bits of a
 top-level code survive a change of language or of model.** From existing results
@@ -121,7 +121,7 @@ Standards grow by a wedge, a network effect and a contribution surface.
 |---|---|---|
 | What is the one claim? | Was a list of findings | Reframed around capacity in bits (done, D-057) |
 | Why k-means? What do trivial codes score? | Missing | Baselines at equal bits (planned, pre-register) |
-| Is the pass real or adaptive overfitting? | Run 4 prepared on unused data | Report whichever way it falls |
+| Is the pass real or adaptive overfitting? | Run 4: not replicated on unused data (D-061) | Reported; framed as the protocol working |
 | Does migration work on real retrieval? | Missing | Retrieval benchmark (planned, pre-register) |
 | Where do thresholds come from? | Stated as fixed | Say plainly: chosen as round numbers before the runs; report full curves so readers can apply their own |
 | Statistics? | CIs in run 3 only | CIs and replicate spread everywhere they are cheap |
@@ -145,7 +145,7 @@ attestations, strict CSP, escaped output). The gaps were about claims and inputs
 
 ## 7. Sequence
 
-1. **Run 4** (prepared): confirmation on unused data, v1.3 adapters, more cells.
+1. **Run 4** (done, D-061): the pass did not replicate; v1.3 adapters became the default.
 2. **Retrieval benchmark for the migration hub** (CPU, pre-registered): the wedge's proof.
 3. **Baselines at equal bits** (CPU, pre-registered): the paper's missing control.
 4. **LLM comparison** for topic labelling (needs an API budget; owner decision).

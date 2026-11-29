@@ -35,7 +35,19 @@ full-scale adapter.
 Full certificates (exact and neighbourhood agreement, fidelity) are in the
 [benchmark](benchmark.md) and the [leaderboard](https://github.com/thiruvikramanpravartak/sphota/blob/main/bench/leaderboard/index.html).
 
-## Short commands too (set v1.2, the default)
+## More training data (set v1.3, the default)
+
+**v1.3** is the v1.2 recipe with more data: 400k sentence pairs (Wikipedia and FLORES dev, 12
+languages) for every model, plus every MASSIVE-train command (11,492 English; all 12 languages,
+about 138k, for multilingual models). Trained on a GPU, re-certified on CPU. Against v1.2 on the
+same held-out data (mean of 7 models): FLORES same cell English 39.9% → 46.7%, 12 languages
+22.7% → 26.6%; commands same cell English 52.9% → 53.0%, same region 67.6% → 66.6%; migration
+recall unchanged; no grade drops. It met its pre-registered rule (D-056, D-061). Per model:
+[paper §6](paper/sphota.md). `adapters="v1.2"` selects the previous set. Rebuild:
+`python -m sphota.build.adapters_v11 --scale medium --set v1.3` (GPU), then
+`--scale small --set v1.3 --certify-only` on the machine that will use it.
+
+## Short commands too (set v1.2)
 
 **v1.2** is the v1.1 recipe with one change: the training pairs also include short voice-assistant
 commands (MASSIVE train; 11,492 English, plus 2,000 per other language for multilingual models).
@@ -53,7 +65,7 @@ recall is unchanged (D-052, D-053).
 | multilingual-e5-base | 49.6% → **60.2%** | 69.2% → 74.5% | 52.8% → 53.8% |
 | bge-base-en-v1.5 | 28.0% → **53.8%** | 47.2% → 69.0% | 41.1% → 42.5% |
 
-`adapters="v1.1"` (or `SPHOTA_ADAPTERS=v1.1`) selects the previous set. Rebuild:
+`adapters="v1.1"` (or `SPHOTA_ADAPTERS=v1.1`) selects the set before it. Rebuild:
 `python -m sphota.build.adapters_v11 --scale small --set v1.2`.
 
 ## Nonlinear adapters (set v1.1)
@@ -64,13 +76,13 @@ other model's code lands in the anchor's own cell, keep migration recall at ~100
 same certification. Shipped as numpy-only `.npz` (≈ 9.7 MB in total, float16 hidden weights).
 
 ```python
-encode("The CEO resigned", model="sentence-transformers/all-MiniLM-L6-v2")              # v1.2 (default)
+encode("The CEO resigned", model="sentence-transformers/all-MiniLM-L6-v2")              # v1.3 (default)
 encode("The CEO resigned", model="sentence-transformers/all-MiniLM-L6-v2", adapters="v1.1")
 encode("The CEO resigned", model="sentence-transformers/all-MiniLM-L6-v2", adapters="v1")  # linear
 ```
 
 ```bash
-sphota encode -m minilm-l6 "The CEO resigned"                 # v1.2 (default)
+sphota encode -m minilm-l6 "The CEO resigned"                 # v1.3 (default)
 SPHOTA_ADAPTERS=v1 python my_app.py                           # the linear set for a process
 ```
 
@@ -84,7 +96,7 @@ SPHOTA_ADAPTERS=v1 python my_app.py                           # the linear set f
 | multilingual-e5-base | — (v1.1 only) → **52.8%** | — → 51.0% | — → 100.0% | certified-multilingual |
 | bge-base-en-v1.5 | — (v1.1 only) → **41.1%** | — → 12.4% | — → 100.0% | certified |
 
-v1.1 was the default from D-030 until v1.2 (D-053), both before the first public release, so no
+v1.1 was the default from D-030 until v1.2 (D-053), and v1.2 until v1.3 (D-061), all before the first public release, so no
 stored codes change. The linear `v1` set stays available, frozen inside the release. Codes from the two sets
 can differ for the same model, so record which set produced a stored code. Rebuild:
 `python -m sphota.build.adapters_v11 --scale small`.
