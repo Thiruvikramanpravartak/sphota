@@ -191,10 +191,11 @@ def load_adapter(path: str | Path, sha256: str | None = None) -> Adapter:
     )
 
 
-ADAPTER_SETS = ("v1", "v1.1", "v1.2")
-# D-053: v1.2 (v1.1 + short-command training pairs) passed its pre-registered rule (D-052); still
-# before the first public release, so no stored codes change meaning
-DEFAULT_SET = "v1.2"
+ADAPTER_SETS = ("v1", "v1.1", "v1.2", "v1.3")
+# D-053: v1.2 (v1.1 + short-command training pairs) passed its pre-registered rule (D-052).
+# D-061: v1.3 (400k pairs + every MASSIVE-train command) passed D-056 on a local CPU
+# re-certification. Still before the first public release, so no stored codes change meaning.
+DEFAULT_SET = "v1.3"
 
 
 def _set_name(adapters: str | None) -> str:

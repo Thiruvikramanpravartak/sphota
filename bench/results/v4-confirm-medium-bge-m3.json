@@ -1,0 +1,2799 @@
+{
+ "design": "D-055",
+ "grid": "confirm4",
+ "gate_test": true,
+ "anchor": "BAAI/bge-m3",
+ "scale": "medium",
+ "primary": null,
+ "primaries": [
+  {
+   "name": "C2",
+   "space": "none",
+   "spec": [
+    "mlp",
+    120000,
+    1024,
+    true
+   ],
+   "K1": 256,
+   "D": 256
+  },
+  {
+   "name": "C1",
+   "space": "massive_full",
+   "spec": [
+    "mlp",
+    120000,
+    1024,
+    true
+   ],
+   "K1": 256,
+   "D": 256
+  }
+ ],
+ "decisive_eval": "ntrex",
+ "evals": [
+  "ntrex",
+  "flores"
+ ],
+ "commands_split": "validation",
+ "sizes": [
+  256
+ ],
+ "seeds": [
+  2,
+  3,
+  4
+ ],
+ "panel": [
+  "sentence-transformers/all-MiniLM-L6-v2",
+  "BAAI/bge-small-en-v1.5",
+  "thenlper/gte-small",
+  "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+  "sentence-transformers/LaBSE"
+ ],
+ "extra_panel": [
+  "intfloat/multilingual-e5-base",
+  "BAAI/bge-base-en-v1.5",
+  "sentence-transformers/distiluse-base-multilingual-cased-v2",
+  "mixedbread-ai/mxbai-embed-large-v1"
+ ],
+ "n_adapter_pairs": 400000,
+ "n_command_pairs": 11492,
+ "n_command_pairs_ml": 0,
+ "n_eval": {
+  "flores": 1012,
+  "ntrex": 1997
+ },
+ "massive_meanings": 11492,
+ "provenance": {
+  "python": "3.13.16",
+  "numpy": "2.1.3",
+  "git": "dbd1c1aa73dfcfa85a72932509313b02df35917f",
+  "torch": "2.11.0+cu130",
+  "sentence_transformers": "5.7.0",
+  "gpu": "Tesla T4",
+  "revisions": {
+   "BAAI/bge-m3": "5617a9f61b028005a4858fdac845db406aefb181",
+   "sentence-transformers/all-MiniLM-L6-v2": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+   "BAAI/bge-small-en-v1.5": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+   "thenlper/gte-small": "17e1f347d17fe144873b1201da91788898c639cd",
+   "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2": "e8f8c211226b894fcb81acc59f3b34ba3efd5f42",
+   "sentence-transformers/LaBSE": "836121a0533e5664b21c7aacc5d22951f2b8b25b",
+   "intfloat/multilingual-e5-base": "d128750597153bb5987e10b1c3493a34e5a4502a",
+   "BAAI/bge-base-en-v1.5": "a5beb1e3e68b9ab74eb54cfd186867f64f240e1a",
+   "sentence-transformers/distiluse-base-multilingual-cased-v2": "bfe45d0732ca50787611c0fe107ba278c7f3f889",
+   "mixedbread-ai/mxbai-embed-large-v1": "b33106f585b9ce46904ad7443a3b52b7a63e231c"
+  }
+ },
+ "rows": [
+  {
+   "space": "none",
+   "D": 256,
+   "adapter": "mlp-120000-h1024+cmd",
+   "spec": [
+    "mlp",
+    120000,
+    1024,
+    true
+   ],
+   "K1": 256,
+   "seed": 2,
+   "coverage": 0.5886,
+   "translation_confident": 0.8532,
+   "cross_model": 0.5951,
+   "cross_model_ci95": [
+    0.5805,
+    0.6107
+   ],
+   "cross_model_per_model": {
+    "all-MiniLM-L6-v2": 0.5714,
+    "bge-small-en-v1.5": 0.6239,
+    "gte-small": 0.6209,
+    "paraphrase-multilingual-MiniLM-L12-v2": 0.5724,
+    "LaBSE": 0.5869
+   },
+   "collapse_max": 0.001,
+   "collapse_worst_lang": "ar",
+   "verdict": {
+    "1_coverage": {
+     "value": 0.5886,
+     "pass": false
+    },
+    "2_translation_confident": {
+     "value": 0.8532,
+     "pass": true
+    },
+    "3_cross_model": {
+     "value": 0.5951,
+     "pass": false
+    },
+    "4_collapse_max": {
+     "value": 0.001,
+     "pass": true
+    }
+   },
+   "passes": 2,
+   "cross_model_extra": 0.6545,
+   "cross_model_extra_per_model": {
+    "multilingual-e5-base": 0.685,
+    "bge-base-en-v1.5": 0.6625,
+    "distiluse-base-multilingual-cased-v2": 0.6109,
+    "mxbai-embed-large-v1": 0.6595
+   },
+   "cross_model_commands": 0.6813,
+   "massive_same_cell": 0.6542,
+   "evals": {
+    "ntrex": {
+     "coverage": 0.5886,
+     "translation_confident": 0.8532,
+     "cross_model": 0.5951,
+     "cross_model_ci95": [
+      0.5805,
+      0.6107
+     ],
+     "cross_model_per_model": {
+      "all-MiniLM-L6-v2": 0.5714,
+      "bge-small-en-v1.5": 0.6239,
+      "gte-small": 0.6209,
+      "paraphrase-multilingual-MiniLM-L12-v2": 0.5724,
+      "LaBSE": 0.5869
+     },
+     "collapse_max": 0.001,
+     "collapse_worst_lang": "ar",
+     "verdict": {
+      "1_coverage": {
+       "value": 0.5886,
+       "pass": false
+      },
+      "2_translation_confident": {
+       "value": 0.8532,
+       "pass": true
+      },
+      "3_cross_model": {
+       "value": 0.5951,
+       "pass": false
+      },
+      "4_collapse_max": {
+       "value": 0.001,
+       "pass": true
+      }
+     },
+     "passes": 2,
+     "cross_model_extra": 0.6545,
+     "cross_model_extra_per_model": {
+      "multilingual-e5-base": 0.685,
+      "bge-base-en-v1.5": 0.6625,
+      "distiluse-base-multilingual-cased-v2": 0.6109,
+      "mxbai-embed-large-v1": 0.6595
+     }
+    },
+    "flores": {
+     "coverage": 0.6297,
+     "translation_confident": 0.8902,
+     "cross_model": 0.631,
+     "cross_model_ci95": [
+      0.6103,
+      0.6528
+     ],
+     "cross_model_per_model": {
+      "all-MiniLM-L6-v2": 0.5958,
+      "bge-small-en-v1.5": 0.6551,
+      "gte-small": 0.6235,
+      "paraphrase-multilingual-MiniLM-L12-v2": 0.6344,
+      "LaBSE": 0.6462
+     },
+     "collapse_max": 0.001,
+     "collapse_worst_lang": "zh",
+     "verdict": {
+      "1_coverage": {
+       "value": 0.6297,
+       "pass": true
+      },
+      "2_translation_confident": {
+       "value": 0.8902,
+       "pass": true
+      },
+      "3_cross_model": {
+       "value": 0.631,
+       "pass": true
+      },
+      "4_collapse_max": {
+       "value": 0.001,
+       "pass": true
+      }
+     },
+     "passes": 4,
+     "cross_model_extra": 0.6833,
+     "cross_model_extra_per_model": {
+      "multilingual-e5-base": 0.7154,
+      "bge-base-en-v1.5": 0.6729,
+      "distiluse-base-multilingual-cased-v2": 0.6601,
+      "mxbai-embed-large-v1": 0.6848
+     }
+    }
+   },
+   "cross_model_extra_commands": 0.7193
+  },
+  {
+   "space": "none",
+   "D": 256,
+   "adapter": "mlp-120000-h1024+cmd",
+   "spec": [
+    "mlp",
+    120000,
+    1024,
+    true
+   ],
+   "K1": 256,
+   "seed": 3,
+   "coverage": 0.6367,
+   "translation_confident": 0.8351,
+   "cross_model": 0.5887,
+   "cross_model_ci95": [
+    0.5741,
+    0.6045
+   ],
+   "cross_model_per_model": {
+    "all-MiniLM-L6-v2": 0.5674,
+    "bge-small-en-v1.5": 0.5979,
+    "gte-small": 0.6129,
+    "paraphrase-multilingual-MiniLM-L12-v2": 0.5689,
+    "LaBSE": 0.5964
+   },
+   "collapse_max": 0.0,
+   "collapse_worst_lang": "hi",
+   "verdict": {
+    "1_coverage": {
+     "value": 0.6367,
+     "pass": true
+    },
+    "2_translation_confident": {
+     "value": 0.8351,
+     "pass": true
+    },
+    "3_cross_model": {
+     "value": 0.5887,
+     "pass": false
+    },
+    "4_collapse_max": {
+     "value": 0.0,
+     "pass": true
+    }
+   },
+   "passes": 3,
+   "cross_model_extra": 0.6532,
+   "cross_model_extra_per_model": {
+    "multilingual-e5-base": 0.682,
+    "bge-base-en-v1.5": 0.6665,
+    "distiluse-base-multilingual-cased-v2": 0.6034,
+    "mxbai-embed-large-v1": 0.661
+   },
+   "cross_model_commands": 0.6759,
+   "massive_same_cell": 0.6475,
+   "evals": {
+    "ntrex": {
+     "coverage": 0.6367,
+     "translation_confident": 0.8351,
+     "cross_model": 0.5887,
+     "cross_model_ci95": [
+      0.5741,
+      0.6045
+     ],
+     "cross_model_per_model": {
+      "all-MiniLM-L6-v2": 0.5674,
+      "bge-small-en-v1.5": 0.5979,
+      "gte-small": 0.6129,
+      "paraphrase-multilingual-MiniLM-L12-v2": 0.5689,
+      "LaBSE": 0.5964
+     },
+     "collapse_max": 0.0,
+     "collapse_worst_lang": "hi",
+     "verdict": {
+      "1_coverage": {
+       "value": 0.6367,
+       "pass": true
+      },
+      "2_translation_confident": {
+       "value": 0.8351,
+       "pass": true
+      },
+      "3_cross_model": {
+       "value": 0.5887,
+       "pass": false
+      },
+      "4_collapse_max": {
+       "value": 0.0,
+       "pass": true
+      }
+     },
+     "passes": 3,
+     "cross_model_extra": 0.6532,
+     "cross_model_extra_per_model": {
+      "multilingual-e5-base": 0.682,
+      "bge-base-en-v1.5": 0.6665,
+      "distiluse-base-multilingual-cased-v2": 0.6034,
+      "mxbai-embed-large-v1": 0.661
+     }
+    },
+    "flores": {
+     "coverage": 0.6631,
+     "translation_confident": 0.8772,
+     "cross_model": 0.6407,
+     "cross_model_ci95": [
+      0.619,
+      0.6628
+     ],
+     "cross_model_per_model": {
+      "all-MiniLM-L6-v2": 0.6117,
+      "bge-small-en-v1.5": 0.6532,
+      "gte-small": 0.6206,
+      "paraphrase-multilingual-MiniLM-L12-v2": 0.667,
+      "LaBSE": 0.6512
+     },
+     "collapse_max": 0.001,
+     "collapse_worst_lang": "zh",
+     "verdict": {
+      "1_coverage": {
+       "value": 0.6631,
+       "pass": true
+      },
+      "2_translation_confident": {
+       "value": 0.8772,
+       "pass": true
+      },
+      "3_cross_model": {
+       "value": 0.6407,
+       "pass": true
+      },
+      "4_collapse_max": {
+       "value": 0.001,
+       "pass": true
+      }
+     },
+     "passes": 4,
+     "cross_model_extra": 0.6838,
+     "cross_model_extra_per_model": {
+      "multilingual-e5-base": 0.7213,
+      "bge-base-en-v1.5": 0.6729,
+      "distiluse-base-multilingual-cased-v2": 0.6502,
+      "mxbai-embed-large-v1": 0.6907
+     }
+    }
+   },
+   "cross_model_extra_commands": 0.7098
+  },
+  {
+   "space": "none",
+   "D": 256,
+   "adapter": "mlp-120000-h1024+cmd",
+   "spec": [
+    "mlp",
+    120000,
+    1024,
+    true
+   ],
+   "K1": 256,
+   "seed": 4,
+   "coverage": 0.6266,
+   "translation_confident": 0.8358,
+   "cross_model": 0.6041,
+   "cross_model_ci95": [
+    0.5893,
+    0.6198
+   ],
+   "cross_model_per_model": {
+    "all-MiniLM-L6-v2": 0.5859,
+    "bge-small-en-v1.5": 0.6279,
+    "gte-small": 0.6089,
+    "paraphrase-multilingual-MiniLM-L12-v2": 0.5869,
+    "LaBSE": 0.6109
+   },
+   "collapse_max": 0.0005,
+   "collapse_worst_lang": "ar",
+   "verdict": {
+    "1_coverage": {
+     "value": 0.6266,
+     "pass": true
+    },
+    "2_translation_confident": {
+     "value": 0.8358,
+     "pass": true
+    },
+    "3_cross_model": {
+     "value": 0.6041,
+     "pass": true
+    },
+    "4_collapse_max": {
+     "value": 0.0005,
+     "pass": true
+    }
+   },
+   "passes": 4,
+   "cross_model_extra": 0.6589,
+   "cross_model_extra_per_model": {
+    "multilingual-e5-base": 0.7111,
+    "bge-base-en-v1.5": 0.651,
+    "distiluse-base-multilingual-cased-v2": 0.6144,
+    "mxbai-embed-large-v1": 0.659
+   },
+   "cross_model_commands": 0.6853,
+   "massive_same_cell": 0.6568,
+   "evals": {
+    "ntrex": {
+     "coverage": 0.6266,
+     "translation_confident": 0.8358,
+     "cross_model": 0.6041,
+     "cross_model_ci95": [
+      0.5893,
+      0.6198
+     ],
+     "cross_model_per_model": {
+      "all-MiniLM-L6-v2": 0.5859,
+      "bge-small-en-v1.5": 0.6279,
+      "gte-small": 0.6089,
+      "paraphrase-multilingual-MiniLM-L12-v2": 0.5869,
+      "LaBSE": 0.6109
+     },
+     "collapse_max": 0.0005,
+     "collapse_worst_lang": "ar",
+     "verdict": {
+      "1_coverage": {
+       "value": 0.6266,
+       "pass": true
+      },
+      "2_translation_confident": {
+       "value": 0.8358,
+       "pass": true
+      },
+      "3_cross_model": {
+       "value": 0.6041,
+       "pass": true
+      },
+      "4_collapse_max": {
+       "value": 0.0005,
+       "pass": true
+      }
+     },
+     "passes": 4,
+     "cross_model_extra": 0.6589,
+     "cross_model_extra_per_model": {
+      "multilingual-e5-base": 0.7111,
+      "bge-base-en-v1.5": 0.651,
+      "distiluse-base-multilingual-cased-v2": 0.6144,
+      "mxbai-embed-large-v1": 0.659
+     }
+    },
+    "flores": {
+     "coverage": 0.652,
+     "translation_confident": 0.8763,
+     "cross_model": 0.6304,
+     "cross_model_ci95": [
+      0.6073,
+      0.6522
+     ],
+     "cross_model_per_model": {
+      "all-MiniLM-L6-v2": 0.6107,
+      "bge-small-en-v1.5": 0.6443,
+      "gte-small": 0.6136,
+      "paraphrase-multilingual-MiniLM-L12-v2": 0.6314,
+      "LaBSE": 0.6522
+     },
+     "collapse_max": 0.001,
+     "collapse_worst_lang": "zh",
+     "verdict": {
+      "1_coverage": {
+       "value": 0.652,
+       "pass": true
+      },
+      "2_translation_confident": {
+       "value": 0.8763,
+       "pass": true
+      },
+      "3_cross_model": {
+       "value": 0.6304,
+       "pass": true
+      },
+      "4_collapse_max": {
+       "value": 0.001,
+       "pass": true
+      }
+     },
+     "passes": 4,
+     "cross_model_extra": 0.6744,
+     "cross_model_extra_per_model": {
+      "multilingual-e5-base": 0.7174,
+      "bge-base-en-v1.5": 0.6551,
+      "distiluse-base-multilingual-cased-v2": 0.6462,
+      "mxbai-embed-large-v1": 0.6789
+     }
+    }
+   },
+   "cross_model_extra_commands": 0.72
+  },
+  {
+   "space": "massive_full",
+   "D": 256,
+   "adapter": "mlp-120000-h1024+cmd",
+   "spec": [
+    "mlp",
+    120000,
+    1024,
+    true
+   ],
+   "K1": 256,
+   "seed": 2,
+   "coverage": 0.5932,
+   "translation_confident": 0.8095,
+   "cross_model": 0.5203,
+   "cross_model_ci95": [
+    0.504,
+    0.5351
+   ],
+   "cross_model_per_model": {
+    "all-MiniLM-L6-v2": 0.5103,
+    "bge-small-en-v1.5": 0.5288,
+    "gte-small": 0.5123,
+    "paraphrase-multilingual-MiniLM-L12-v2": 0.5093,
+    "LaBSE": 0.5408
+   },
+   "collapse_max": 0.0,
+   "collapse_worst_lang": "hi",
+   "verdict": {
+    "1_coverage": {
+     "value": 0.5932,
+     "pass": false
+    },
+    "2_translation_confident": {
+     "value": 0.8095,
+     "pass": true
+    },
+    "3_cross_model": {
+     "value": 0.5203,
+     "pass": false
+    },
+    "4_collapse_max": {
+     "value": 0.0,
+     "pass": true
+    }
+   },
+   "passes": 2,
+   "cross_model_extra": 0.5928,
+   "cross_model_extra_per_model": {
+    "multilingual-e5-base": 0.634,
+    "bge-base-en-v1.5": 0.5789,
+    "distiluse-base-multilingual-cased-v2": 0.5648,
+    "mxbai-embed-large-v1": 0.5934
+   },
+   "cross_model_commands": 0.7428,
+   "massive_same_cell": 0.7589,
+   "evals": {
+    "ntrex": {
+     "coverage": 0.5932,
+     "translation_confident": 0.8095,
+     "cross_model": 0.5203,
+     "cross_model_ci95": [
+      0.504,
+      0.5351
+     ],
+     "cross_model_per_model": {
+      "all-MiniLM-L6-v2": 0.5103,
+      "bge-small-en-v1.5": 0.5288,
+      "gte-small": 0.5123,
+      "paraphrase-multilingual-MiniLM-L12-v2": 0.5093,
+      "LaBSE": 0.5408
+     },
+     "collapse_max": 0.0,
+     "collapse_worst_lang": "hi",
+     "verdict": {
+      "1_coverage": {
+       "value": 0.5932,
+       "pass": false
+      },
+      "2_translation_confident": {
+       "value": 0.8095,
+       "pass": true
+      },
+      "3_cross_model": {
+       "value": 0.5203,
+       "pass": false
+      },
+      "4_collapse_max": {
+       "value": 0.0,
+       "pass": true
+      }
+     },
+     "passes": 2,
+     "cross_model_extra": 0.5928,
+     "cross_model_extra_per_model": {
+      "multilingual-e5-base": 0.634,
+      "bge-base-en-v1.5": 0.5789,
+      "distiluse-base-multilingual-cased-v2": 0.5648,
+      "mxbai-embed-large-v1": 0.5934
+     }
+    },
+    "flores": {
+     "coverage": 0.6416,
+     "translation_confident": 0.8576,
+     "cross_model": 0.6069,
+     "cross_model_ci95": [
+      0.584,
+      0.6289
+     ],
+     "cross_model_per_model": {
+      "all-MiniLM-L6-v2": 0.587,
+      "bge-small-en-v1.5": 0.6196,
+      "gte-small": 0.6018,
+      "paraphrase-multilingual-MiniLM-L12-v2": 0.6146,
+      "LaBSE": 0.6117
+     },
+     "collapse_max": 0.0,
+     "collapse_worst_lang": "hi",
+     "verdict": {
+      "1_coverage": {
+       "value": 0.6416,
+       "pass": true
+      },
+      "2_translation_confident": {
+       "value": 0.8576,
+       "pass": true
+      },
+      "3_cross_model": {
+       "value": 0.6069,
+       "pass": true
+      },
+      "4_collapse_max": {
+       "value": 0.0,
+       "pass": true
+      }
+     },
+     "passes": 4,
+     "cross_model_extra": 0.6673,
+     "cross_model_extra_per_model": {
+      "multilingual-e5-base": 0.7174,
+      "bge-base-en-v1.5": 0.6383,
+      "distiluse-base-multilingual-cased-v2": 0.6453,
+      "mxbai-embed-large-v1": 0.668
+     }
+    }
+   },
+   "cross_model_extra_commands": 0.7689
+  },
+  {
+   "space": "massive_full",
+   "D": 256,
+   "adapter": "mlp-120000-h1024+cmd",
+   "spec": [
+    "mlp",
+    120000,
+    1024,
+    true
+   ],
+   "K1": 256,
+   "seed": 3,
+   "coverage": 0.6251,
+   "translation_confident": 0.7987,
+   "cross_model": 0.532,
+   "cross_model_ci95": [
+    0.5162,
+    0.5477
+   ],
+   "cross_model_per_model": {
+    "all-MiniLM-L6-v2": 0.5188,
+    "bge-small-en-v1.5": 0.5293,
+    "gte-small": 0.5193,
+    "paraphrase-multilingual-MiniLM-L12-v2": 0.5153,
+    "LaBSE": 0.5774
+   },
+   "collapse_max": 0.0005,
+   "collapse_worst_lang": "zh",
+   "verdict": {
+    "1_coverage": {
+     "value": 0.6251,
+     "pass": true
+    },
+    "2_translation_confident": {
+     "value": 0.7987,
+     "pass": false
+    },
+    "3_cross_model": {
+     "value": 0.532,
+     "pass": false
+    },
+    "4_collapse_max": {
+     "value": 0.0005,
+     "pass": true
+    }
+   },
+   "passes": 2,
+   "cross_model_extra": 0.5998,
+   "cross_model_extra_per_model": {
+    "multilingual-e5-base": 0.653,
+    "bge-base-en-v1.5": 0.5969,
+    "distiluse-base-multilingual-cased-v2": 0.5638,
+    "mxbai-embed-large-v1": 0.5854
+   },
+   "cross_model_commands": 0.7788,
+   "massive_same_cell": 0.7918,
+   "evals": {
+    "ntrex": {
+     "coverage": 0.6251,
+     "translation_confident": 0.7987,
+     "cross_model": 0.532,
+     "cross_model_ci95": [
+      0.5162,
+      0.5477
+     ],
+     "cross_model_per_model": {
+      "all-MiniLM-L6-v2": 0.5188,
+      "bge-small-en-v1.5": 0.5293,
+      "gte-small": 0.5193,
+      "paraphrase-multilingual-MiniLM-L12-v2": 0.5153,
+      "LaBSE": 0.5774
+     },
+     "collapse_max": 0.0005,
+     "collapse_worst_lang": "zh",
+     "verdict": {
+      "1_coverage": {
+       "value": 0.6251,
+       "pass": true
+      },
+      "2_translation_confident": {
+       "value": 0.7987,
+       "pass": false
+      },
+      "3_cross_model": {
+       "value": 0.532,
+       "pass": false
+      },
+      "4_collapse_max": {
+       "value": 0.0005,
+       "pass": true
+      }
+     },
+     "passes": 2,
+     "cross_model_extra": 0.5998,
+     "cross_model_extra_per_model": {
+      "multilingual-e5-base": 0.653,
+      "bge-base-en-v1.5": 0.5969,
+      "distiluse-base-multilingual-cased-v2": 0.5638,
+      "mxbai-embed-large-v1": 0.5854
+     }
+    },
+    "flores": {
+     "coverage": 0.6512,
+     "translation_confident": 0.8503,
+     "cross_model": 0.6028,
+     "cross_model_ci95": [
+      0.5808,
+      0.6259
+     ],
+     "cross_model_per_model": {
+      "all-MiniLM-L6-v2": 0.5751,
+      "bge-small-en-v1.5": 0.6265,
+      "gte-small": 0.5919,
+      "paraphrase-multilingual-MiniLM-L12-v2": 0.6097,
+      "LaBSE": 0.6107
+     },
+     "collapse_max": 0.003,
+     "collapse_worst_lang": "zh",
+     "verdict": {
+      "1_coverage": {
+       "value": 0.6512,
+       "pass": true
+      },
+      "2_translation_confident": {
+       "value": 0.8503,
+       "pass": true
+      },
+      "3_cross_model": {
+       "value": 0.6028,
+       "pass": true
+      },
+      "4_collapse_max": {
+       "value": 0.003,
+       "pass": true
+      }
+     },
+     "passes": 4,
+     "cross_model_extra": 0.6635,
+     "cross_model_extra_per_model": {
+      "multilingual-e5-base": 0.7006,
+      "bge-base-en-v1.5": 0.6611,
+      "distiluse-base-multilingual-cased-v2": 0.6393,
+      "mxbai-embed-large-v1": 0.6532
+     }
+    }
+   },
+   "cross_model_extra_commands": 0.8014
+  },
+  {
+   "space": "massive_full",
+   "D": 256,
+   "adapter": "mlp-120000-h1024+cmd",
+   "spec": [
+    "mlp",
+    120000,
+    1024,
+    true
+   ],
+   "K1": 256,
+   "seed": 4,
+   "coverage": 0.5809,
+   "translation_confident": 0.8103,
+   "cross_model": 0.5366,
+   "cross_model_ci95": [
+    0.5207,
+    0.5523
+   ],
+   "cross_model_per_model": {
+    "all-MiniLM-L6-v2": 0.5018,
+    "bge-small-en-v1.5": 0.5463,
+    "gte-small": 0.5448,
+    "paraphrase-multilingual-MiniLM-L12-v2": 0.5153,
+    "LaBSE": 0.5749
+   },
+   "collapse_max": 0.0,
+   "collapse_worst_lang": "hi",
+   "verdict": {
+    "1_coverage": {
+     "value": 0.5809,
+     "pass": false
+    },
+    "2_translation_confident": {
+     "value": 0.8103,
+     "pass": true
+    },
+    "3_cross_model": {
+     "value": 0.5366,
+     "pass": false
+    },
+    "4_collapse_max": {
+     "value": 0.0,
+     "pass": true
+    }
+   },
+   "passes": 2,
+   "cross_model_extra": 0.5974,
+   "cross_model_extra_per_model": {
+    "multilingual-e5-base": 0.644,
+    "bge-base-en-v1.5": 0.5884,
+    "distiluse-base-multilingual-cased-v2": 0.5573,
+    "mxbai-embed-large-v1": 0.5999
+   },
+   "cross_model_commands": 0.646,
+   "massive_same_cell": 0.6628,
+   "evals": {
+    "ntrex": {
+     "coverage": 0.5809,
+     "translation_confident": 0.8103,
+     "cross_model": 0.5366,
+     "cross_model_ci95": [
+      0.5207,
+      0.5523
+     ],
+     "cross_model_per_model": {
+      "all-MiniLM-L6-v2": 0.5018,
+      "bge-small-en-v1.5": 0.5463,
+      "gte-small": 0.5448,
+      "paraphrase-multilingual-MiniLM-L12-v2": 0.5153,
+      "LaBSE": 0.5749
+     },
+     "collapse_max": 0.0,
+     "collapse_worst_lang": "hi",
+     "verdict": {
+      "1_coverage": {
+       "value": 0.5809,
+       "pass": false
+      },
+      "2_translation_confident": {
+       "value": 0.8103,
+       "pass": true
+      },
+      "3_cross_model": {
+       "value": 0.5366,
+       "pass": false
+      },
+      "4_collapse_max": {
+       "value": 0.0,
+       "pass": true
+      }
+     },
+     "passes": 2,
+     "cross_model_extra": 0.5974,
+     "cross_model_extra_per_model": {
+      "multilingual-e5-base": 0.644,
+      "bge-base-en-v1.5": 0.5884,
+      "distiluse-base-multilingual-cased-v2": 0.5573,
+      "mxbai-embed-large-v1": 0.5999
+     }
+    },
+    "flores": {
+     "coverage": 0.6237,
+     "translation_confident": 0.8527,
+     "cross_model": 0.6115,
+     "cross_model_ci95": [
+      0.5901,
+      0.6322
+     ],
+     "cross_model_per_model": {
+      "all-MiniLM-L6-v2": 0.584,
+      "bge-small-en-v1.5": 0.6206,
+      "gte-small": 0.5919,
+      "paraphrase-multilingual-MiniLM-L12-v2": 0.6225,
+      "LaBSE": 0.6383
+     },
+     "collapse_max": 0.0,
+     "collapse_worst_lang": "hi",
+     "verdict": {
+      "1_coverage": {
+       "value": 0.6237,
+       "pass": true
+      },
+      "2_translation_confident": {
+       "value": 0.8527,
+       "pass": true
+      },
+      "3_cross_model": {
+       "value": 0.6115,
+       "pass": true
+      },
+      "4_collapse_max": {
+       "value": 0.0,
+       "pass": true
+      }
+     },
+     "passes": 4,
+     "cross_model_extra": 0.6734,
+     "cross_model_extra_per_model": {
+      "multilingual-e5-base": 0.7164,
+      "bge-base-en-v1.5": 0.6601,
+      "distiluse-base-multilingual-cased-v2": 0.6433,
+      "mxbai-embed-large-v1": 0.6739
+     }
+    }
+   },
+   "cross_model_extra_commands": 0.6805
+  }
+ ],
+ "skipped": [],
+ "primary_results": [
+  {
+   "config": {
+    "name": "C2",
+    "space": "none",
+    "spec": [
+     "mlp",
+     120000,
+     1024,
+     true
+    ],
+    "K1": 256,
+    "D": 256
+   },
+   "gate": "PASS on 1 of 3 replicates only (not confirmed)",
+   "command_claim": true,
+   "rows": [
+    {
+     "space": "none",
+     "D": 256,
+     "adapter": "mlp-120000-h1024+cmd",
+     "spec": [
+      "mlp",
+      120000,
+      1024,
+      true
+     ],
+     "K1": 256,
+     "seed": 2,
+     "coverage": 0.5886,
+     "translation_confident": 0.8532,
+     "cross_model": 0.5951,
+     "cross_model_ci95": [
+      0.5805,
+      0.6107
+     ],
+     "cross_model_per_model": {
+      "all-MiniLM-L6-v2": 0.5714,
+      "bge-small-en-v1.5": 0.6239,
+      "gte-small": 0.6209,
+      "paraphrase-multilingual-MiniLM-L12-v2": 0.5724,
+      "LaBSE": 0.5869
+     },
+     "collapse_max": 0.001,
+     "collapse_worst_lang": "ar",
+     "verdict": {
+      "1_coverage": {
+       "value": 0.5886,
+       "pass": false
+      },
+      "2_translation_confident": {
+       "value": 0.8532,
+       "pass": true
+      },
+      "3_cross_model": {
+       "value": 0.5951,
+       "pass": false
+      },
+      "4_collapse_max": {
+       "value": 0.001,
+       "pass": true
+      }
+     },
+     "passes": 2,
+     "cross_model_extra": 0.6545,
+     "cross_model_extra_per_model": {
+      "multilingual-e5-base": 0.685,
+      "bge-base-en-v1.5": 0.6625,
+      "distiluse-base-multilingual-cased-v2": 0.6109,
+      "mxbai-embed-large-v1": 0.6595
+     },
+     "cross_model_commands": 0.6813,
+     "massive_same_cell": 0.6542,
+     "evals": {
+      "ntrex": {
+       "coverage": 0.5886,
+       "translation_confident": 0.8532,
+       "cross_model": 0.5951,
+       "cross_model_ci95": [
+        0.5805,
+        0.6107
+       ],
+       "cross_model_per_model": {
+        "all-MiniLM-L6-v2": 0.5714,
+        "bge-small-en-v1.5": 0.6239,
+        "gte-small": 0.6209,
+        "paraphrase-multilingual-MiniLM-L12-v2": 0.5724,
+        "LaBSE": 0.5869
+       },
+       "collapse_max": 0.001,
+       "collapse_worst_lang": "ar",
+       "verdict": {
+        "1_coverage": {
+         "value": 0.5886,
+         "pass": false
+        },
+        "2_translation_confident": {
+         "value": 0.8532,
+         "pass": true
+        },
+        "3_cross_model": {
+         "value": 0.5951,
+         "pass": false
+        },
+        "4_collapse_max": {
+         "value": 0.001,
+         "pass": true
+        }
+       },
+       "passes": 2,
+       "cross_model_extra": 0.6545,
+       "cross_model_extra_per_model": {
+        "multilingual-e5-base": 0.685,
+        "bge-base-en-v1.5": 0.6625,
+        "distiluse-base-multilingual-cased-v2": 0.6109,
+        "mxbai-embed-large-v1": 0.6595
+       }
+      },
+      "flores": {
+       "coverage": 0.6297,
+       "translation_confident": 0.8902,
+       "cross_model": 0.631,
+       "cross_model_ci95": [
+        0.6103,
+        0.6528
+       ],
+       "cross_model_per_model": {
+        "all-MiniLM-L6-v2": 0.5958,
+        "bge-small-en-v1.5": 0.6551,
+        "gte-small": 0.6235,
+        "paraphrase-multilingual-MiniLM-L12-v2": 0.6344,
+        "LaBSE": 0.6462
+       },
+       "collapse_max": 0.001,
+       "collapse_worst_lang": "zh",
+       "verdict": {
+        "1_coverage": {
+         "value": 0.6297,
+         "pass": true
+        },
+        "2_translation_confident": {
+         "value": 0.8902,
+         "pass": true
+        },
+        "3_cross_model": {
+         "value": 0.631,
+         "pass": true
+        },
+        "4_collapse_max": {
+         "value": 0.001,
+         "pass": true
+        }
+       },
+       "passes": 4,
+       "cross_model_extra": 0.6833,
+       "cross_model_extra_per_model": {
+        "multilingual-e5-base": 0.7154,
+        "bge-base-en-v1.5": 0.6729,
+        "distiluse-base-multilingual-cased-v2": 0.6601,
+        "mxbai-embed-large-v1": 0.6848
+       }
+      }
+     },
+     "cross_model_extra_commands": 0.7193
+    },
+    {
+     "space": "none",
+     "D": 256,
+     "adapter": "mlp-120000-h1024+cmd",
+     "spec": [
+      "mlp",
+      120000,
+      1024,
+      true
+     ],
+     "K1": 256,
+     "seed": 3,
+     "coverage": 0.6367,
+     "translation_confident": 0.8351,
+     "cross_model": 0.5887,
+     "cross_model_ci95": [
+      0.5741,
+      0.6045
+     ],
+     "cross_model_per_model": {
+      "all-MiniLM-L6-v2": 0.5674,
+      "bge-small-en-v1.5": 0.5979,
+      "gte-small": 0.6129,
+      "paraphrase-multilingual-MiniLM-L12-v2": 0.5689,
+      "LaBSE": 0.5964
+     },
+     "collapse_max": 0.0,
+     "collapse_worst_lang": "hi",
+     "verdict": {
+      "1_coverage": {
+       "value": 0.6367,
+       "pass": true
+      },
+      "2_translation_confident": {
+       "value": 0.8351,
+       "pass": true
+      },
+      "3_cross_model": {
+       "value": 0.5887,
+       "pass": false
+      },
+      "4_collapse_max": {
+       "value": 0.0,
+       "pass": true
+      }
+     },
+     "passes": 3,
+     "cross_model_extra": 0.6532,
+     "cross_model_extra_per_model": {
+      "multilingual-e5-base": 0.682,
+      "bge-base-en-v1.5": 0.6665,
+      "distiluse-base-multilingual-cased-v2": 0.6034,
+      "mxbai-embed-large-v1": 0.661
+     },
+     "cross_model_commands": 0.6759,
+     "massive_same_cell": 0.6475,
+     "evals": {
+      "ntrex": {
+       "coverage": 0.6367,
+       "translation_confident": 0.8351,
+       "cross_model": 0.5887,
+       "cross_model_ci95": [
+        0.5741,
+        0.6045
+       ],
+       "cross_model_per_model": {
+        "all-MiniLM-L6-v2": 0.5674,
+        "bge-small-en-v1.5": 0.5979,
+        "gte-small": 0.6129,
+        "paraphrase-multilingual-MiniLM-L12-v2": 0.5689,
+        "LaBSE": 0.5964
+       },
+       "collapse_max": 0.0,
+       "collapse_worst_lang": "hi",
+       "verdict": {
+        "1_coverage": {
+         "value": 0.6367,
+         "pass": true
+        },
+        "2_translation_confident": {
+         "value": 0.8351,
+         "pass": true
+        },
+        "3_cross_model": {
+         "value": 0.5887,
+         "pass": false
+        },
+        "4_collapse_max": {
+         "value": 0.0,
+         "pass": true
+        }
+       },
+       "passes": 3,
+       "cross_model_extra": 0.6532,
+       "cross_model_extra_per_model": {
+        "multilingual-e5-base": 0.682,
+        "bge-base-en-v1.5": 0.6665,
+        "distiluse-base-multilingual-cased-v2": 0.6034,
+        "mxbai-embed-large-v1": 0.661
+       }
+      },
+      "flores": {
+       "coverage": 0.6631,
+       "translation_confident": 0.8772,
+       "cross_model": 0.6407,
+       "cross_model_ci95": [
+        0.619,
+        0.6628
+       ],
+       "cross_model_per_model": {
+        "all-MiniLM-L6-v2": 0.6117,
+        "bge-small-en-v1.5": 0.6532,
+        "gte-small": 0.6206,
+        "paraphrase-multilingual-MiniLM-L12-v2": 0.667,
+        "LaBSE": 0.6512
+       },
+       "collapse_max": 0.001,
+       "collapse_worst_lang": "zh",
+       "verdict": {
+        "1_coverage": {
+         "value": 0.6631,
+         "pass": true
+        },
+        "2_translation_confident": {
+         "value": 0.8772,
+         "pass": true
+        },
+        "3_cross_model": {
+         "value": 0.6407,
+         "pass": true
+        },
+        "4_collapse_max": {
+         "value": 0.001,
+         "pass": true
+        }
+       },
+       "passes": 4,
+       "cross_model_extra": 0.6838,
+       "cross_model_extra_per_model": {
+        "multilingual-e5-base": 0.7213,
+        "bge-base-en-v1.5": 0.6729,
+        "distiluse-base-multilingual-cased-v2": 0.6502,
+        "mxbai-embed-large-v1": 0.6907
+       }
+      }
+     },
+     "cross_model_extra_commands": 0.7098
+    },
+    {
+     "space": "none",
+     "D": 256,
+     "adapter": "mlp-120000-h1024+cmd",
+     "spec": [
+      "mlp",
+      120000,
+      1024,
+      true
+     ],
+     "K1": 256,
+     "seed": 4,
+     "coverage": 0.6266,
+     "translation_confident": 0.8358,
+     "cross_model": 0.6041,
+     "cross_model_ci95": [
+      0.5893,
+      0.6198
+     ],
+     "cross_model_per_model": {
+      "all-MiniLM-L6-v2": 0.5859,
+      "bge-small-en-v1.5": 0.6279,
+      "gte-small": 0.6089,
+      "paraphrase-multilingual-MiniLM-L12-v2": 0.5869,
+      "LaBSE": 0.6109
+     },
+     "collapse_max": 0.0005,
+     "collapse_worst_lang": "ar",
+     "verdict": {
+      "1_coverage": {
+       "value": 0.6266,
+       "pass": true
+      },
+      "2_translation_confident": {
+       "value": 0.8358,
+       "pass": true
+      },
+      "3_cross_model": {
+       "value": 0.6041,
+       "pass": true
+      },
+      "4_collapse_max": {
+       "value": 0.0005,
+       "pass": true
+      }
+     },
+     "passes": 4,
+     "cross_model_extra": 0.6589,
+     "cross_model_extra_per_model": {
+      "multilingual-e5-base": 0.7111,
+      "bge-base-en-v1.5": 0.651,
+      "distiluse-base-multilingual-cased-v2": 0.6144,
+      "mxbai-embed-large-v1": 0.659
+     },
+     "cross_model_commands": 0.6853,
+     "massive_same_cell": 0.6568,
+     "evals": {
+      "ntrex": {
+       "coverage": 0.6266,
+       "translation_confident": 0.8358,
+       "cross_model": 0.6041,
+       "cross_model_ci95": [
+        0.5893,
+        0.6198
+       ],
+       "cross_model_per_model": {
+        "all-MiniLM-L6-v2": 0.5859,
+        "bge-small-en-v1.5": 0.6279,
+        "gte-small": 0.6089,
+        "paraphrase-multilingual-MiniLM-L12-v2": 0.5869,
+        "LaBSE": 0.6109
+       },
+       "collapse_max": 0.0005,
+       "collapse_worst_lang": "ar",
+       "verdict": {
+        "1_coverage": {
+         "value": 0.6266,
+         "pass": true
+        },
+        "2_translation_confident": {
+         "value": 0.8358,
+         "pass": true
+        },
+        "3_cross_model": {
+         "value": 0.6041,
+         "pass": true
+        },
+        "4_collapse_max": {
+         "value": 0.0005,
+         "pass": true
+        }
+       },
+       "passes": 4,
+       "cross_model_extra": 0.6589,
+       "cross_model_extra_per_model": {
+        "multilingual-e5-base": 0.7111,
+        "bge-base-en-v1.5": 0.651,
+        "distiluse-base-multilingual-cased-v2": 0.6144,
+        "mxbai-embed-large-v1": 0.659
+       }
+      },
+      "flores": {
+       "coverage": 0.652,
+       "translation_confident": 0.8763,
+       "cross_model": 0.6304,
+       "cross_model_ci95": [
+        0.6073,
+        0.6522
+       ],
+       "cross_model_per_model": {
+        "all-MiniLM-L6-v2": 0.6107,
+        "bge-small-en-v1.5": 0.6443,
+        "gte-small": 0.6136,
+        "paraphrase-multilingual-MiniLM-L12-v2": 0.6314,
+        "LaBSE": 0.6522
+       },
+       "collapse_max": 0.001,
+       "collapse_worst_lang": "zh",
+       "verdict": {
+        "1_coverage": {
+         "value": 0.652,
+         "pass": true
+        },
+        "2_translation_confident": {
+         "value": 0.8763,
+         "pass": true
+        },
+        "3_cross_model": {
+         "value": 0.6304,
+         "pass": true
+        },
+        "4_collapse_max": {
+         "value": 0.001,
+         "pass": true
+        }
+       },
+       "passes": 4,
+       "cross_model_extra": 0.6744,
+       "cross_model_extra_per_model": {
+        "multilingual-e5-base": 0.7174,
+        "bge-base-en-v1.5": 0.6551,
+        "distiluse-base-multilingual-cased-v2": 0.6462,
+        "mxbai-embed-large-v1": 0.6789
+       }
+      }
+     },
+     "cross_model_extra_commands": 0.72
+    }
+   ]
+  },
+  {
+   "config": {
+    "name": "C1",
+    "space": "massive_full",
+    "spec": [
+     "mlp",
+     120000,
+     1024,
+     true
+    ],
+    "K1": 256,
+    "D": 256
+   },
+   "gate": "FAIL",
+   "command_claim": true,
+   "rows": [
+    {
+     "space": "massive_full",
+     "D": 256,
+     "adapter": "mlp-120000-h1024+cmd",
+     "spec": [
+      "mlp",
+      120000,
+      1024,
+      true
+     ],
+     "K1": 256,
+     "seed": 2,
+     "coverage": 0.5932,
+     "translation_confident": 0.8095,
+     "cross_model": 0.5203,
+     "cross_model_ci95": [
+      0.504,
+      0.5351
+     ],
+     "cross_model_per_model": {
+      "all-MiniLM-L6-v2": 0.5103,
+      "bge-small-en-v1.5": 0.5288,
+      "gte-small": 0.5123,
+      "paraphrase-multilingual-MiniLM-L12-v2": 0.5093,
+      "LaBSE": 0.5408
+     },
+     "collapse_max": 0.0,
+     "collapse_worst_lang": "hi",
+     "verdict": {
+      "1_coverage": {
+       "value": 0.5932,
+       "pass": false
+      },
+      "2_translation_confident": {
+       "value": 0.8095,
+       "pass": true
+      },
+      "3_cross_model": {
+       "value": 0.5203,
+       "pass": false
+      },
+      "4_collapse_max": {
+       "value": 0.0,
+       "pass": true
+      }
+     },
+     "passes": 2,
+     "cross_model_extra": 0.5928,
+     "cross_model_extra_per_model": {
+      "multilingual-e5-base": 0.634,
+      "bge-base-en-v1.5": 0.5789,
+      "distiluse-base-multilingual-cased-v2": 0.5648,
+      "mxbai-embed-large-v1": 0.5934
+     },
+     "cross_model_commands": 0.7428,
+     "massive_same_cell": 0.7589,
+     "evals": {
+      "ntrex": {
+       "coverage": 0.5932,
+       "translation_confident": 0.8095,
+       "cross_model": 0.5203,
+       "cross_model_ci95": [
+        0.504,
+        0.5351
+       ],
+       "cross_model_per_model": {
+        "all-MiniLM-L6-v2": 0.5103,
+        "bge-small-en-v1.5": 0.5288,
+        "gte-small": 0.5123,
+        "paraphrase-multilingual-MiniLM-L12-v2": 0.5093,
+        "LaBSE": 0.5408
+       },
+       "collapse_max": 0.0,
+       "collapse_worst_lang": "hi",
+       "verdict": {
+        "1_coverage": {
+         "value": 0.5932,
+         "pass": false
+        },
+        "2_translation_confident": {
+         "value": 0.8095,
+         "pass": true
+        },
+        "3_cross_model": {
+         "value": 0.5203,
+         "pass": false
+        },
+        "4_collapse_max": {
+         "value": 0.0,
+         "pass": true
+        }
+       },
+       "passes": 2,
+       "cross_model_extra": 0.5928,
+       "cross_model_extra_per_model": {
+        "multilingual-e5-base": 0.634,
+        "bge-base-en-v1.5": 0.5789,
+        "distiluse-base-multilingual-cased-v2": 0.5648,
+        "mxbai-embed-large-v1": 0.5934
+       }
+      },
+      "flores": {
+       "coverage": 0.6416,
+       "translation_confident": 0.8576,
+       "cross_model": 0.6069,
+       "cross_model_ci95": [
+        0.584,
+        0.6289
+       ],
+       "cross_model_per_model": {
+        "all-MiniLM-L6-v2": 0.587,
+        "bge-small-en-v1.5": 0.6196,
+        "gte-small": 0.6018,
+        "paraphrase-multilingual-MiniLM-L12-v2": 0.6146,
+        "LaBSE": 0.6117
+       },
+       "collapse_max": 0.0,
+       "collapse_worst_lang": "hi",
+       "verdict": {
+        "1_coverage": {
+         "value": 0.6416,
+         "pass": true
+        },
+        "2_translation_confident": {
+         "value": 0.8576,
+         "pass": true
+        },
+        "3_cross_model": {
+         "value": 0.6069,
+         "pass": true
+        },
+        "4_collapse_max": {
+         "value": 0.0,
+         "pass": true
+        }
+       },
+       "passes": 4,
+       "cross_model_extra": 0.6673,
+       "cross_model_extra_per_model": {
+        "multilingual-e5-base": 0.7174,
+        "bge-base-en-v1.5": 0.6383,
+        "distiluse-base-multilingual-cased-v2": 0.6453,
+        "mxbai-embed-large-v1": 0.668
+       }
+      }
+     },
+     "cross_model_extra_commands": 0.7689
+    },
+    {
+     "space": "massive_full",
+     "D": 256,
+     "adapter": "mlp-120000-h1024+cmd",
+     "spec": [
+      "mlp",
+      120000,
+      1024,
+      true
+     ],
+     "K1": 256,
+     "seed": 3,
+     "coverage": 0.6251,
+     "translation_confident": 0.7987,
+     "cross_model": 0.532,
+     "cross_model_ci95": [
+      0.5162,
+      0.5477
+     ],
+     "cross_model_per_model": {
+      "all-MiniLM-L6-v2": 0.5188,
+      "bge-small-en-v1.5": 0.5293,
+      "gte-small": 0.5193,
+      "paraphrase-multilingual-MiniLM-L12-v2": 0.5153,
+      "LaBSE": 0.5774
+     },
+     "collapse_max": 0.0005,
+     "collapse_worst_lang": "zh",
+     "verdict": {
+      "1_coverage": {
+       "value": 0.6251,
+       "pass": true
+      },
+      "2_translation_confident": {
+       "value": 0.7987,
+       "pass": false
+      },
+      "3_cross_model": {
+       "value": 0.532,
+       "pass": false
+      },
+      "4_collapse_max": {
+       "value": 0.0005,
+       "pass": true
+      }
+     },
+     "passes": 2,
+     "cross_model_extra": 0.5998,
+     "cross_model_extra_per_model": {
+      "multilingual-e5-base": 0.653,
+      "bge-base-en-v1.5": 0.5969,
+      "distiluse-base-multilingual-cased-v2": 0.5638,
+      "mxbai-embed-large-v1": 0.5854
+     },
+     "cross_model_commands": 0.7788,
+     "massive_same_cell": 0.7918,
+     "evals": {
+      "ntrex": {
+       "coverage": 0.6251,
+       "translation_confident": 0.7987,
+       "cross_model": 0.532,
+       "cross_model_ci95": [
+        0.5162,
+        0.5477
+       ],
+       "cross_model_per_model": {
+        "all-MiniLM-L6-v2": 0.5188,
+        "bge-small-en-v1.5": 0.5293,
+        "gte-small": 0.5193,
+        "paraphrase-multilingual-MiniLM-L12-v2": 0.5153,
+        "LaBSE": 0.5774
+       },
+       "collapse_max": 0.0005,
+       "collapse_worst_lang": "zh",
+       "verdict": {
+        "1_coverage": {
+         "value": 0.6251,
+         "pass": true
+        },
+        "2_translation_confident": {
+         "value": 0.7987,
+         "pass": false
+        },
+        "3_cross_model": {
+         "value": 0.532,
+         "pass": false
+        },
+        "4_collapse_max": {
+         "value": 0.0005,
+         "pass": true
+        }
+       },
+       "passes": 2,
+       "cross_model_extra": 0.5998,
+       "cross_model_extra_per_model": {
+        "multilingual-e5-base": 0.653,
+        "bge-base-en-v1.5": 0.5969,
+        "distiluse-base-multilingual-cased-v2": 0.5638,
+        "mxbai-embed-large-v1": 0.5854
+       }
+      },
+      "flores": {
+       "coverage": 0.6512,
+       "translation_confident": 0.8503,
+       "cross_model": 0.6028,
+       "cross_model_ci95": [
+        0.5808,
+        0.6259
+       ],
+       "cross_model_per_model": {
+        "all-MiniLM-L6-v2": 0.5751,
+        "bge-small-en-v1.5": 0.6265,
+        "gte-small": 0.5919,
+        "paraphrase-multilingual-MiniLM-L12-v2": 0.6097,
+        "LaBSE": 0.6107
+       },
+       "collapse_max": 0.003,
+       "collapse_worst_lang": "zh",
+       "verdict": {
+        "1_coverage": {
+         "value": 0.6512,
+         "pass": true
+        },
+        "2_translation_confident": {
+         "value": 0.8503,
+         "pass": true
+        },
+        "3_cross_model": {
+         "value": 0.6028,
+         "pass": true
+        },
+        "4_collapse_max": {
+         "value": 0.003,
+         "pass": true
+        }
+       },
+       "passes": 4,
+       "cross_model_extra": 0.6635,
+       "cross_model_extra_per_model": {
+        "multilingual-e5-base": 0.7006,
+        "bge-base-en-v1.5": 0.6611,
+        "distiluse-base-multilingual-cased-v2": 0.6393,
+        "mxbai-embed-large-v1": 0.6532
+       }
+      }
+     },
+     "cross_model_extra_commands": 0.8014
+    },
+    {
+     "space": "massive_full",
+     "D": 256,
+     "adapter": "mlp-120000-h1024+cmd",
+     "spec": [
+      "mlp",
+      120000,
+      1024,
+      true
+     ],
+     "K1": 256,
+     "seed": 4,
+     "coverage": 0.5809,
+     "translation_confident": 0.8103,
+     "cross_model": 0.5366,
+     "cross_model_ci95": [
+      0.5207,
+      0.5523
+     ],
+     "cross_model_per_model": {
+      "all-MiniLM-L6-v2": 0.5018,
+      "bge-small-en-v1.5": 0.5463,
+      "gte-small": 0.5448,
+      "paraphrase-multilingual-MiniLM-L12-v2": 0.5153,
+      "LaBSE": 0.5749
+     },
+     "collapse_max": 0.0,
+     "collapse_worst_lang": "hi",
+     "verdict": {
+      "1_coverage": {
+       "value": 0.5809,
+       "pass": false
+      },
+      "2_translation_confident": {
+       "value": 0.8103,
+       "pass": true
+      },
+      "3_cross_model": {
+       "value": 0.5366,
+       "pass": false
+      },
+      "4_collapse_max": {
+       "value": 0.0,
+       "pass": true
+      }
+     },
+     "passes": 2,
+     "cross_model_extra": 0.5974,
+     "cross_model_extra_per_model": {
+      "multilingual-e5-base": 0.644,
+      "bge-base-en-v1.5": 0.5884,
+      "distiluse-base-multilingual-cased-v2": 0.5573,
+      "mxbai-embed-large-v1": 0.5999
+     },
+     "cross_model_commands": 0.646,
+     "massive_same_cell": 0.6628,
+     "evals": {
+      "ntrex": {
+       "coverage": 0.5809,
+       "translation_confident": 0.8103,
+       "cross_model": 0.5366,
+       "cross_model_ci95": [
+        0.5207,
+        0.5523
+       ],
+       "cross_model_per_model": {
+        "all-MiniLM-L6-v2": 0.5018,
+        "bge-small-en-v1.5": 0.5463,
+        "gte-small": 0.5448,
+        "paraphrase-multilingual-MiniLM-L12-v2": 0.5153,
+        "LaBSE": 0.5749
+       },
+       "collapse_max": 0.0,
+       "collapse_worst_lang": "hi",
+       "verdict": {
+        "1_coverage": {
+         "value": 0.5809,
+         "pass": false
+        },
+        "2_translation_confident": {
+         "value": 0.8103,
+         "pass": true
+        },
+        "3_cross_model": {
+         "value": 0.5366,
+         "pass": false
+        },
+        "4_collapse_max": {
+         "value": 0.0,
+         "pass": true
+        }
+       },
+       "passes": 2,
+       "cross_model_extra": 0.5974,
+       "cross_model_extra_per_model": {
+        "multilingual-e5-base": 0.644,
+        "bge-base-en-v1.5": 0.5884,
+        "distiluse-base-multilingual-cased-v2": 0.5573,
+        "mxbai-embed-large-v1": 0.5999
+       }
+      },
+      "flores": {
+       "coverage": 0.6237,
+       "translation_confident": 0.8527,
+       "cross_model": 0.6115,
+       "cross_model_ci95": [
+        0.5901,
+        0.6322
+       ],
+       "cross_model_per_model": {
+        "all-MiniLM-L6-v2": 0.584,
+        "bge-small-en-v1.5": 0.6206,
+        "gte-small": 0.5919,
+        "paraphrase-multilingual-MiniLM-L12-v2": 0.6225,
+        "LaBSE": 0.6383
+       },
+       "collapse_max": 0.0,
+       "collapse_worst_lang": "hi",
+       "verdict": {
+        "1_coverage": {
+         "value": 0.6237,
+         "pass": true
+        },
+        "2_translation_confident": {
+         "value": 0.8527,
+         "pass": true
+        },
+        "3_cross_model": {
+         "value": 0.6115,
+         "pass": true
+        },
+        "4_collapse_max": {
+         "value": 0.0,
+         "pass": true
+        }
+       },
+       "passes": 4,
+       "cross_model_extra": 0.6734,
+       "cross_model_extra_per_model": {
+        "multilingual-e5-base": 0.7164,
+        "bge-base-en-v1.5": 0.6601,
+        "distiluse-base-multilingual-cased-v2": 0.6433,
+        "mxbai-embed-large-v1": 0.6739
+       }
+      }
+     },
+     "cross_model_extra_commands": 0.6805
+    }
+   ]
+  }
+ ],
+ "primary_rows": [
+  {
+   "space": "none",
+   "D": 256,
+   "adapter": "mlp-120000-h1024+cmd",
+   "spec": [
+    "mlp",
+    120000,
+    1024,
+    true
+   ],
+   "K1": 256,
+   "seed": 2,
+   "coverage": 0.5886,
+   "translation_confident": 0.8532,
+   "cross_model": 0.5951,
+   "cross_model_ci95": [
+    0.5805,
+    0.6107
+   ],
+   "cross_model_per_model": {
+    "all-MiniLM-L6-v2": 0.5714,
+    "bge-small-en-v1.5": 0.6239,
+    "gte-small": 0.6209,
+    "paraphrase-multilingual-MiniLM-L12-v2": 0.5724,
+    "LaBSE": 0.5869
+   },
+   "collapse_max": 0.001,
+   "collapse_worst_lang": "ar",
+   "verdict": {
+    "1_coverage": {
+     "value": 0.5886,
+     "pass": false
+    },
+    "2_translation_confident": {
+     "value": 0.8532,
+     "pass": true
+    },
+    "3_cross_model": {
+     "value": 0.5951,
+     "pass": false
+    },
+    "4_collapse_max": {
+     "value": 0.001,
+     "pass": true
+    }
+   },
+   "passes": 2,
+   "cross_model_extra": 0.6545,
+   "cross_model_extra_per_model": {
+    "multilingual-e5-base": 0.685,
+    "bge-base-en-v1.5": 0.6625,
+    "distiluse-base-multilingual-cased-v2": 0.6109,
+    "mxbai-embed-large-v1": 0.6595
+   },
+   "cross_model_commands": 0.6813,
+   "massive_same_cell": 0.6542,
+   "evals": {
+    "ntrex": {
+     "coverage": 0.5886,
+     "translation_confident": 0.8532,
+     "cross_model": 0.5951,
+     "cross_model_ci95": [
+      0.5805,
+      0.6107
+     ],
+     "cross_model_per_model": {
+      "all-MiniLM-L6-v2": 0.5714,
+      "bge-small-en-v1.5": 0.6239,
+      "gte-small": 0.6209,
+      "paraphrase-multilingual-MiniLM-L12-v2": 0.5724,
+      "LaBSE": 0.5869
+     },
+     "collapse_max": 0.001,
+     "collapse_worst_lang": "ar",
+     "verdict": {
+      "1_coverage": {
+       "value": 0.5886,
+       "pass": false
+      },
+      "2_translation_confident": {
+       "value": 0.8532,
+       "pass": true
+      },
+      "3_cross_model": {
+       "value": 0.5951,
+       "pass": false
+      },
+      "4_collapse_max": {
+       "value": 0.001,
+       "pass": true
+      }
+     },
+     "passes": 2,
+     "cross_model_extra": 0.6545,
+     "cross_model_extra_per_model": {
+      "multilingual-e5-base": 0.685,
+      "bge-base-en-v1.5": 0.6625,
+      "distiluse-base-multilingual-cased-v2": 0.6109,
+      "mxbai-embed-large-v1": 0.6595
+     }
+    },
+    "flores": {
+     "coverage": 0.6297,
+     "translation_confident": 0.8902,
+     "cross_model": 0.631,
+     "cross_model_ci95": [
+      0.6103,
+      0.6528
+     ],
+     "cross_model_per_model": {
+      "all-MiniLM-L6-v2": 0.5958,
+      "bge-small-en-v1.5": 0.6551,
+      "gte-small": 0.6235,
+      "paraphrase-multilingual-MiniLM-L12-v2": 0.6344,
+      "LaBSE": 0.6462
+     },
+     "collapse_max": 0.001,
+     "collapse_worst_lang": "zh",
+     "verdict": {
+      "1_coverage": {
+       "value": 0.6297,
+       "pass": true
+      },
+      "2_translation_confident": {
+       "value": 0.8902,
+       "pass": true
+      },
+      "3_cross_model": {
+       "value": 0.631,
+       "pass": true
+      },
+      "4_collapse_max": {
+       "value": 0.001,
+       "pass": true
+      }
+     },
+     "passes": 4,
+     "cross_model_extra": 0.6833,
+     "cross_model_extra_per_model": {
+      "multilingual-e5-base": 0.7154,
+      "bge-base-en-v1.5": 0.6729,
+      "distiluse-base-multilingual-cased-v2": 0.6601,
+      "mxbai-embed-large-v1": 0.6848
+     }
+    }
+   },
+   "cross_model_extra_commands": 0.7193
+  },
+  {
+   "space": "none",
+   "D": 256,
+   "adapter": "mlp-120000-h1024+cmd",
+   "spec": [
+    "mlp",
+    120000,
+    1024,
+    true
+   ],
+   "K1": 256,
+   "seed": 3,
+   "coverage": 0.6367,
+   "translation_confident": 0.8351,
+   "cross_model": 0.5887,
+   "cross_model_ci95": [
+    0.5741,
+    0.6045
+   ],
+   "cross_model_per_model": {
+    "all-MiniLM-L6-v2": 0.5674,
+    "bge-small-en-v1.5": 0.5979,
+    "gte-small": 0.6129,
+    "paraphrase-multilingual-MiniLM-L12-v2": 0.5689,
+    "LaBSE": 0.5964
+   },
+   "collapse_max": 0.0,
+   "collapse_worst_lang": "hi",
+   "verdict": {
+    "1_coverage": {
+     "value": 0.6367,
+     "pass": true
+    },
+    "2_translation_confident": {
+     "value": 0.8351,
+     "pass": true
+    },
+    "3_cross_model": {
+     "value": 0.5887,
+     "pass": false
+    },
+    "4_collapse_max": {
+     "value": 0.0,
+     "pass": true
+    }
+   },
+   "passes": 3,
+   "cross_model_extra": 0.6532,
+   "cross_model_extra_per_model": {
+    "multilingual-e5-base": 0.682,
+    "bge-base-en-v1.5": 0.6665,
+    "distiluse-base-multilingual-cased-v2": 0.6034,
+    "mxbai-embed-large-v1": 0.661
+   },
+   "cross_model_commands": 0.6759,
+   "massive_same_cell": 0.6475,
+   "evals": {
+    "ntrex": {
+     "coverage": 0.6367,
+     "translation_confident": 0.8351,
+     "cross_model": 0.5887,
+     "cross_model_ci95": [
+      0.5741,
+      0.6045
+     ],
+     "cross_model_per_model": {
+      "all-MiniLM-L6-v2": 0.5674,
+      "bge-small-en-v1.5": 0.5979,
+      "gte-small": 0.6129,
+      "paraphrase-multilingual-MiniLM-L12-v2": 0.5689,
+      "LaBSE": 0.5964
+     },
+     "collapse_max": 0.0,
+     "collapse_worst_lang": "hi",
+     "verdict": {
+      "1_coverage": {
+       "value": 0.6367,
+       "pass": true
+      },
+      "2_translation_confident": {
+       "value": 0.8351,
+       "pass": true
+      },
+      "3_cross_model": {
+       "value": 0.5887,
+       "pass": false
+      },
+      "4_collapse_max": {
+       "value": 0.0,
+       "pass": true
+      }
+     },
+     "passes": 3,
+     "cross_model_extra": 0.6532,
+     "cross_model_extra_per_model": {
+      "multilingual-e5-base": 0.682,
+      "bge-base-en-v1.5": 0.6665,
+      "distiluse-base-multilingual-cased-v2": 0.6034,
+      "mxbai-embed-large-v1": 0.661
+     }
+    },
+    "flores": {
+     "coverage": 0.6631,
+     "translation_confident": 0.8772,
+     "cross_model": 0.6407,
+     "cross_model_ci95": [
+      0.619,
+      0.6628
+     ],
+     "cross_model_per_model": {
+      "all-MiniLM-L6-v2": 0.6117,
+      "bge-small-en-v1.5": 0.6532,
+      "gte-small": 0.6206,
+      "paraphrase-multilingual-MiniLM-L12-v2": 0.667,
+      "LaBSE": 0.6512
+     },
+     "collapse_max": 0.001,
+     "collapse_worst_lang": "zh",
+     "verdict": {
+      "1_coverage": {
+       "value": 0.6631,
+       "pass": true
+      },
+      "2_translation_confident": {
+       "value": 0.8772,
+       "pass": true
+      },
+      "3_cross_model": {
+       "value": 0.6407,
+       "pass": true
+      },
+      "4_collapse_max": {
+       "value": 0.001,
+       "pass": true
+      }
+     },
+     "passes": 4,
+     "cross_model_extra": 0.6838,
+     "cross_model_extra_per_model": {
+      "multilingual-e5-base": 0.7213,
+      "bge-base-en-v1.5": 0.6729,
+      "distiluse-base-multilingual-cased-v2": 0.6502,
+      "mxbai-embed-large-v1": 0.6907
+     }
+    }
+   },
+   "cross_model_extra_commands": 0.7098
+  },
+  {
+   "space": "none",
+   "D": 256,
+   "adapter": "mlp-120000-h1024+cmd",
+   "spec": [
+    "mlp",
+    120000,
+    1024,
+    true
+   ],
+   "K1": 256,
+   "seed": 4,
+   "coverage": 0.6266,
+   "translation_confident": 0.8358,
+   "cross_model": 0.6041,
+   "cross_model_ci95": [
+    0.5893,
+    0.6198
+   ],
+   "cross_model_per_model": {
+    "all-MiniLM-L6-v2": 0.5859,
+    "bge-small-en-v1.5": 0.6279,
+    "gte-small": 0.6089,
+    "paraphrase-multilingual-MiniLM-L12-v2": 0.5869,
+    "LaBSE": 0.6109
+   },
+   "collapse_max": 0.0005,
+   "collapse_worst_lang": "ar",
+   "verdict": {
+    "1_coverage": {
+     "value": 0.6266,
+     "pass": true
+    },
+    "2_translation_confident": {
+     "value": 0.8358,
+     "pass": true
+    },
+    "3_cross_model": {
+     "value": 0.6041,
+     "pass": true
+    },
+    "4_collapse_max": {
+     "value": 0.0005,
+     "pass": true
+    }
+   },
+   "passes": 4,
+   "cross_model_extra": 0.6589,
+   "cross_model_extra_per_model": {
+    "multilingual-e5-base": 0.7111,
+    "bge-base-en-v1.5": 0.651,
+    "distiluse-base-multilingual-cased-v2": 0.6144,
+    "mxbai-embed-large-v1": 0.659
+   },
+   "cross_model_commands": 0.6853,
+   "massive_same_cell": 0.6568,
+   "evals": {
+    "ntrex": {
+     "coverage": 0.6266,
+     "translation_confident": 0.8358,
+     "cross_model": 0.6041,
+     "cross_model_ci95": [
+      0.5893,
+      0.6198
+     ],
+     "cross_model_per_model": {
+      "all-MiniLM-L6-v2": 0.5859,
+      "bge-small-en-v1.5": 0.6279,
+      "gte-small": 0.6089,
+      "paraphrase-multilingual-MiniLM-L12-v2": 0.5869,
+      "LaBSE": 0.6109
+     },
+     "collapse_max": 0.0005,
+     "collapse_worst_lang": "ar",
+     "verdict": {
+      "1_coverage": {
+       "value": 0.6266,
+       "pass": true
+      },
+      "2_translation_confident": {
+       "value": 0.8358,
+       "pass": true
+      },
+      "3_cross_model": {
+       "value": 0.6041,
+       "pass": true
+      },
+      "4_collapse_max": {
+       "value": 0.0005,
+       "pass": true
+      }
+     },
+     "passes": 4,
+     "cross_model_extra": 0.6589,
+     "cross_model_extra_per_model": {
+      "multilingual-e5-base": 0.7111,
+      "bge-base-en-v1.5": 0.651,
+      "distiluse-base-multilingual-cased-v2": 0.6144,
+      "mxbai-embed-large-v1": 0.659
+     }
+    },
+    "flores": {
+     "coverage": 0.652,
+     "translation_confident": 0.8763,
+     "cross_model": 0.6304,
+     "cross_model_ci95": [
+      0.6073,
+      0.6522
+     ],
+     "cross_model_per_model": {
+      "all-MiniLM-L6-v2": 0.6107,
+      "bge-small-en-v1.5": 0.6443,
+      "gte-small": 0.6136,
+      "paraphrase-multilingual-MiniLM-L12-v2": 0.6314,
+      "LaBSE": 0.6522
+     },
+     "collapse_max": 0.001,
+     "collapse_worst_lang": "zh",
+     "verdict": {
+      "1_coverage": {
+       "value": 0.652,
+       "pass": true
+      },
+      "2_translation_confident": {
+       "value": 0.8763,
+       "pass": true
+      },
+      "3_cross_model": {
+       "value": 0.6304,
+       "pass": true
+      },
+      "4_collapse_max": {
+       "value": 0.001,
+       "pass": true
+      }
+     },
+     "passes": 4,
+     "cross_model_extra": 0.6744,
+     "cross_model_extra_per_model": {
+      "multilingual-e5-base": 0.7174,
+      "bge-base-en-v1.5": 0.6551,
+      "distiluse-base-multilingual-cased-v2": 0.6462,
+      "mxbai-embed-large-v1": 0.6789
+     }
+    }
+   },
+   "cross_model_extra_commands": 0.72
+  },
+  {
+   "space": "massive_full",
+   "D": 256,
+   "adapter": "mlp-120000-h1024+cmd",
+   "spec": [
+    "mlp",
+    120000,
+    1024,
+    true
+   ],
+   "K1": 256,
+   "seed": 2,
+   "coverage": 0.5932,
+   "translation_confident": 0.8095,
+   "cross_model": 0.5203,
+   "cross_model_ci95": [
+    0.504,
+    0.5351
+   ],
+   "cross_model_per_model": {
+    "all-MiniLM-L6-v2": 0.5103,
+    "bge-small-en-v1.5": 0.5288,
+    "gte-small": 0.5123,
+    "paraphrase-multilingual-MiniLM-L12-v2": 0.5093,
+    "LaBSE": 0.5408
+   },
+   "collapse_max": 0.0,
+   "collapse_worst_lang": "hi",
+   "verdict": {
+    "1_coverage": {
+     "value": 0.5932,
+     "pass": false
+    },
+    "2_translation_confident": {
+     "value": 0.8095,
+     "pass": true
+    },
+    "3_cross_model": {
+     "value": 0.5203,
+     "pass": false
+    },
+    "4_collapse_max": {
+     "value": 0.0,
+     "pass": true
+    }
+   },
+   "passes": 2,
+   "cross_model_extra": 0.5928,
+   "cross_model_extra_per_model": {
+    "multilingual-e5-base": 0.634,
+    "bge-base-en-v1.5": 0.5789,
+    "distiluse-base-multilingual-cased-v2": 0.5648,
+    "mxbai-embed-large-v1": 0.5934
+   },
+   "cross_model_commands": 0.7428,
+   "massive_same_cell": 0.7589,
+   "evals": {
+    "ntrex": {
+     "coverage": 0.5932,
+     "translation_confident": 0.8095,
+     "cross_model": 0.5203,
+     "cross_model_ci95": [
+      0.504,
+      0.5351
+     ],
+     "cross_model_per_model": {
+      "all-MiniLM-L6-v2": 0.5103,
+      "bge-small-en-v1.5": 0.5288,
+      "gte-small": 0.5123,
+      "paraphrase-multilingual-MiniLM-L12-v2": 0.5093,
+      "LaBSE": 0.5408
+     },
+     "collapse_max": 0.0,
+     "collapse_worst_lang": "hi",
+     "verdict": {
+      "1_coverage": {
+       "value": 0.5932,
+       "pass": false
+      },
+      "2_translation_confident": {
+       "value": 0.8095,
+       "pass": true
+      },
+      "3_cross_model": {
+       "value": 0.5203,
+       "pass": false
+      },
+      "4_collapse_max": {
+       "value": 0.0,
+       "pass": true
+      }
+     },
+     "passes": 2,
+     "cross_model_extra": 0.5928,
+     "cross_model_extra_per_model": {
+      "multilingual-e5-base": 0.634,
+      "bge-base-en-v1.5": 0.5789,
+      "distiluse-base-multilingual-cased-v2": 0.5648,
+      "mxbai-embed-large-v1": 0.5934
+     }
+    },
+    "flores": {
+     "coverage": 0.6416,
+     "translation_confident": 0.8576,
+     "cross_model": 0.6069,
+     "cross_model_ci95": [
+      0.584,
+      0.6289
+     ],
+     "cross_model_per_model": {
+      "all-MiniLM-L6-v2": 0.587,
+      "bge-small-en-v1.5": 0.6196,
+      "gte-small": 0.6018,
+      "paraphrase-multilingual-MiniLM-L12-v2": 0.6146,
+      "LaBSE": 0.6117
+     },
+     "collapse_max": 0.0,
+     "collapse_worst_lang": "hi",
+     "verdict": {
+      "1_coverage": {
+       "value": 0.6416,
+       "pass": true
+      },
+      "2_translation_confident": {
+       "value": 0.8576,
+       "pass": true
+      },
+      "3_cross_model": {
+       "value": 0.6069,
+       "pass": true
+      },
+      "4_collapse_max": {
+       "value": 0.0,
+       "pass": true
+      }
+     },
+     "passes": 4,
+     "cross_model_extra": 0.6673,
+     "cross_model_extra_per_model": {
+      "multilingual-e5-base": 0.7174,
+      "bge-base-en-v1.5": 0.6383,
+      "distiluse-base-multilingual-cased-v2": 0.6453,
+      "mxbai-embed-large-v1": 0.668
+     }
+    }
+   },
+   "cross_model_extra_commands": 0.7689
+  },
+  {
+   "space": "massive_full",
+   "D": 256,
+   "adapter": "mlp-120000-h1024+cmd",
+   "spec": [
+    "mlp",
+    120000,
+    1024,
+    true
+   ],
+   "K1": 256,
+   "seed": 3,
+   "coverage": 0.6251,
+   "translation_confident": 0.7987,
+   "cross_model": 0.532,
+   "cross_model_ci95": [
+    0.5162,
+    0.5477
+   ],
+   "cross_model_per_model": {
+    "all-MiniLM-L6-v2": 0.5188,
+    "bge-small-en-v1.5": 0.5293,
+    "gte-small": 0.5193,
+    "paraphrase-multilingual-MiniLM-L12-v2": 0.5153,
+    "LaBSE": 0.5774
+   },
+   "collapse_max": 0.0005,
+   "collapse_worst_lang": "zh",
+   "verdict": {
+    "1_coverage": {
+     "value": 0.6251,
+     "pass": true
+    },
+    "2_translation_confident": {
+     "value": 0.7987,
+     "pass": false
+    },
+    "3_cross_model": {
+     "value": 0.532,
+     "pass": false
+    },
+    "4_collapse_max": {
+     "value": 0.0005,
+     "pass": true
+    }
+   },
+   "passes": 2,
+   "cross_model_extra": 0.5998,
+   "cross_model_extra_per_model": {
+    "multilingual-e5-base": 0.653,
+    "bge-base-en-v1.5": 0.5969,
+    "distiluse-base-multilingual-cased-v2": 0.5638,
+    "mxbai-embed-large-v1": 0.5854
+   },
+   "cross_model_commands": 0.7788,
+   "massive_same_cell": 0.7918,
+   "evals": {
+    "ntrex": {
+     "coverage": 0.6251,
+     "translation_confident": 0.7987,
+     "cross_model": 0.532,
+     "cross_model_ci95": [
+      0.5162,
+      0.5477
+     ],
+     "cross_model_per_model": {
+      "all-MiniLM-L6-v2": 0.5188,
+      "bge-small-en-v1.5": 0.5293,
+      "gte-small": 0.5193,
+      "paraphrase-multilingual-MiniLM-L12-v2": 0.5153,
+      "LaBSE": 0.5774
+     },
+     "collapse_max": 0.0005,
+     "collapse_worst_lang": "zh",
+     "verdict": {
+      "1_coverage": {
+       "value": 0.6251,
+       "pass": true
+      },
+      "2_translation_confident": {
+       "value": 0.7987,
+       "pass": false
+      },
+      "3_cross_model": {
+       "value": 0.532,
+       "pass": false
+      },
+      "4_collapse_max": {
+       "value": 0.0005,
+       "pass": true
+      }
+     },
+     "passes": 2,
+     "cross_model_extra": 0.5998,
+     "cross_model_extra_per_model": {
+      "multilingual-e5-base": 0.653,
+      "bge-base-en-v1.5": 0.5969,
+      "distiluse-base-multilingual-cased-v2": 0.5638,
+      "mxbai-embed-large-v1": 0.5854
+     }
+    },
+    "flores": {
+     "coverage": 0.6512,
+     "translation_confident": 0.8503,
+     "cross_model": 0.6028,
+     "cross_model_ci95": [
+      0.5808,
+      0.6259
+     ],
+     "cross_model_per_model": {
+      "all-MiniLM-L6-v2": 0.5751,
+      "bge-small-en-v1.5": 0.6265,
+      "gte-small": 0.5919,
+      "paraphrase-multilingual-MiniLM-L12-v2": 0.6097,
+      "LaBSE": 0.6107
+     },
+     "collapse_max": 0.003,
+     "collapse_worst_lang": "zh",
+     "verdict": {
+      "1_coverage": {
+       "value": 0.6512,
+       "pass": true
+      },
+      "2_translation_confident": {
+       "value": 0.8503,
+       "pass": true
+      },
+      "3_cross_model": {
+       "value": 0.6028,
+       "pass": true
+      },
+      "4_collapse_max": {
+       "value": 0.003,
+       "pass": true
+      }
+     },
+     "passes": 4,
+     "cross_model_extra": 0.6635,
+     "cross_model_extra_per_model": {
+      "multilingual-e5-base": 0.7006,
+      "bge-base-en-v1.5": 0.6611,
+      "distiluse-base-multilingual-cased-v2": 0.6393,
+      "mxbai-embed-large-v1": 0.6532
+     }
+    }
+   },
+   "cross_model_extra_commands": 0.8014
+  },
+  {
+   "space": "massive_full",
+   "D": 256,
+   "adapter": "mlp-120000-h1024+cmd",
+   "spec": [
+    "mlp",
+    120000,
+    1024,
+    true
+   ],
+   "K1": 256,
+   "seed": 4,
+   "coverage": 0.5809,
+   "translation_confident": 0.8103,
+   "cross_model": 0.5366,
+   "cross_model_ci95": [
+    0.5207,
+    0.5523
+   ],
+   "cross_model_per_model": {
+    "all-MiniLM-L6-v2": 0.5018,
+    "bge-small-en-v1.5": 0.5463,
+    "gte-small": 0.5448,
+    "paraphrase-multilingual-MiniLM-L12-v2": 0.5153,
+    "LaBSE": 0.5749
+   },
+   "collapse_max": 0.0,
+   "collapse_worst_lang": "hi",
+   "verdict": {
+    "1_coverage": {
+     "value": 0.5809,
+     "pass": false
+    },
+    "2_translation_confident": {
+     "value": 0.8103,
+     "pass": true
+    },
+    "3_cross_model": {
+     "value": 0.5366,
+     "pass": false
+    },
+    "4_collapse_max": {
+     "value": 0.0,
+     "pass": true
+    }
+   },
+   "passes": 2,
+   "cross_model_extra": 0.5974,
+   "cross_model_extra_per_model": {
+    "multilingual-e5-base": 0.644,
+    "bge-base-en-v1.5": 0.5884,
+    "distiluse-base-multilingual-cased-v2": 0.5573,
+    "mxbai-embed-large-v1": 0.5999
+   },
+   "cross_model_commands": 0.646,
+   "massive_same_cell": 0.6628,
+   "evals": {
+    "ntrex": {
+     "coverage": 0.5809,
+     "translation_confident": 0.8103,
+     "cross_model": 0.5366,
+     "cross_model_ci95": [
+      0.5207,
+      0.5523
+     ],
+     "cross_model_per_model": {
+      "all-MiniLM-L6-v2": 0.5018,
+      "bge-small-en-v1.5": 0.5463,
+      "gte-small": 0.5448,
+      "paraphrase-multilingual-MiniLM-L12-v2": 0.5153,
+      "LaBSE": 0.5749
+     },
+     "collapse_max": 0.0,
+     "collapse_worst_lang": "hi",
+     "verdict": {
+      "1_coverage": {
+       "value": 0.5809,
+       "pass": false
+      },
+      "2_translation_confident": {
+       "value": 0.8103,
+       "pass": true
+      },
+      "3_cross_model": {
+       "value": 0.5366,
+       "pass": false
+      },
+      "4_collapse_max": {
+       "value": 0.0,
+       "pass": true
+      }
+     },
+     "passes": 2,
+     "cross_model_extra": 0.5974,
+     "cross_model_extra_per_model": {
+      "multilingual-e5-base": 0.644,
+      "bge-base-en-v1.5": 0.5884,
+      "distiluse-base-multilingual-cased-v2": 0.5573,
+      "mxbai-embed-large-v1": 0.5999
+     }
+    },
+    "flores": {
+     "coverage": 0.6237,
+     "translation_confident": 0.8527,
+     "cross_model": 0.6115,
+     "cross_model_ci95": [
+      0.5901,
+      0.6322
+     ],
+     "cross_model_per_model": {
+      "all-MiniLM-L6-v2": 0.584,
+      "bge-small-en-v1.5": 0.6206,
+      "gte-small": 0.5919,
+      "paraphrase-multilingual-MiniLM-L12-v2": 0.6225,
+      "LaBSE": 0.6383
+     },
+     "collapse_max": 0.0,
+     "collapse_worst_lang": "hi",
+     "verdict": {
+      "1_coverage": {
+       "value": 0.6237,
+       "pass": true
+      },
+      "2_translation_confident": {
+       "value": 0.8527,
+       "pass": true
+      },
+      "3_cross_model": {
+       "value": 0.6115,
+       "pass": true
+      },
+      "4_collapse_max": {
+       "value": 0.0,
+       "pass": true
+      }
+     },
+     "passes": 4,
+     "cross_model_extra": 0.6734,
+     "cross_model_extra_per_model": {
+      "multilingual-e5-base": 0.7164,
+      "bge-base-en-v1.5": 0.6601,
+      "distiluse-base-multilingual-cased-v2": 0.6433,
+      "mxbai-embed-large-v1": 0.6739
+     }
+    }
+   },
+   "cross_model_extra_commands": 0.6805
+  }
+ ],
+ "primary_gate": "C2: PASS on 1 of 3 replicates only (not confirmed); C1: FAIL",
+ "exploratory_confirmed": [],
+ "seconds": 5925
+}

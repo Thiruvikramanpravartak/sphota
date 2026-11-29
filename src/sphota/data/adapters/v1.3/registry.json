@@ -1,0 +1,302 @@
+{
+  "space": "s1",
+  "set": "v1.3",
+  "adapters": {
+    "sentence-transformers/all-MiniLM-L6-v2": {
+      "short": "minilm-l6",
+      "file": "minilm-l6.npz",
+      "sha256": "6991920255d475264fb0367548106698731e1c2c05bac4ec66fbb24ff68cc83e",
+      "kind": "mlp2",
+      "model_license": "apache-2.0",
+      "multilingual": false,
+      "prefix": "",
+      "onnx": {
+        "repo": "Xenova/all-MiniLM-L6-v2",
+        "pooling": "mean",
+        "max_length": 256
+      },
+      "temperature_scale": 1.4142,
+      "certificate": {
+        "agreement_same_text_en": [
+          0.4219,
+          0.1542,
+          0.0524,
+          0.0178
+        ],
+        "agreement_same_text": [
+          0.1191,
+          0.0347,
+          0.0081,
+          0.0023
+        ],
+        "l1_top3_en": 0.6393,
+        "l1_neighborhood_en": 0.6166,
+        "l1_top3_all": 0.2057,
+        "agreement_cross_lingual": [
+          0.0655,
+          0.0177,
+          0.0061,
+          0.0013
+        ],
+        "fidelity_en": 0.6305,
+        "fidelity_all": 0.3504,
+        "n_per_lang": 1012,
+        "grade": "certified",
+        "retrieval_r10_en": 0.999
+      }
+    },
+    "BAAI/bge-small-en-v1.5": {
+      "short": "bge-small-en",
+      "file": "bge-small-en.npz",
+      "sha256": "00fd3b514885d4f352eefb9e3b2ba8834029d55b1d4e8b015abb08f76a323735",
+      "kind": "mlp2",
+      "model_license": "mit",
+      "multilingual": false,
+      "prefix": "",
+      "onnx": {
+        "repo": "Xenova/bge-small-en-v1.5",
+        "pooling": "cls",
+        "max_length": 512
+      },
+      "temperature_scale": 1.4142,
+      "certificate": {
+        "agreement_same_text_en": [
+          0.4812,
+          0.253,
+          0.1038,
+          0.0395
+        ],
+        "agreement_same_text": [
+          0.1416,
+          0.0506,
+          0.0144,
+          0.0044
+        ],
+        "l1_top3_en": 0.7115,
+        "l1_neighborhood_en": 0.6769,
+        "l1_top3_all": 0.233,
+        "agreement_cross_lingual": [
+          0.0832,
+          0.027,
+          0.008,
+          0.0023
+        ],
+        "fidelity_en": 0.6695,
+        "fidelity_all": 0.3655,
+        "n_per_lang": 1012,
+        "grade": "certified",
+        "retrieval_r10_en": 1.0
+      }
+    },
+    "thenlper/gte-small": {
+      "short": "gte-small",
+      "file": "gte-small.npz",
+      "sha256": "a32882b501a9c0b53920ec2e170bdc49dd3af77eb33b2d493dee669c6626ad5c",
+      "kind": "mlp2",
+      "model_license": "mit",
+      "multilingual": false,
+      "prefix": "",
+      "onnx": {
+        "repo": "Xenova/gte-small",
+        "pooling": "mean",
+        "max_length": 512
+      },
+      "temperature_scale": 1.2599,
+      "certificate": {
+        "agreement_same_text_en": [
+          0.4377,
+          0.1759,
+          0.0613,
+          0.0178
+        ],
+        "agreement_same_text": [
+          0.1285,
+          0.0387,
+          0.0091,
+          0.0025
+        ],
+        "l1_top3_en": 0.6749,
+        "l1_neighborhood_en": 0.6423,
+        "l1_top3_all": 0.2172,
+        "agreement_cross_lingual": [
+          0.0756,
+          0.0238,
+          0.0072,
+          0.0024
+        ],
+        "fidelity_en": 0.6538,
+        "fidelity_all": 0.3478,
+        "n_per_lang": 1012,
+        "grade": "certified",
+        "retrieval_r10_en": 1.0
+      }
+    },
+    "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2": {
+      "short": "pm-minilm-l12",
+      "file": "pm-minilm-l12.npz",
+      "sha256": "31e3c115aa0a1780617631945e40300bdf710e7ff21e15ee05e651418b4014ed",
+      "kind": "mlp2",
+      "model_license": "apache-2.0",
+      "multilingual": true,
+      "prefix": "",
+      "onnx": {
+        "repo": "Xenova/paraphrase-multilingual-MiniLM-L12-v2",
+        "pooling": "mean",
+        "max_length": 128
+      },
+      "temperature_scale": 1.1225,
+      "certificate": {
+        "agreement_same_text_en": [
+          0.4022,
+          0.1354,
+          0.0543,
+          0.0148
+        ],
+        "agreement_same_text": [
+          0.3584,
+          0.1424,
+          0.0488,
+          0.0184
+        ],
+        "l1_top3_en": 0.5899,
+        "l1_neighborhood_en": 0.6601,
+        "l1_top3_all": 0.5445,
+        "agreement_cross_lingual": [
+          0.5278,
+          0.3388,
+          0.2205,
+          0.1464
+        ],
+        "fidelity_en": 0.6519,
+        "fidelity_all": 0.5804,
+        "n_per_lang": 1012,
+        "grade": "certified-multilingual",
+        "retrieval_r10_en": 1.0
+      }
+    },
+    "sentence-transformers/LaBSE": {
+      "short": "labse",
+      "file": "labse.npz",
+      "sha256": "89df267cb8f249536b9499c120e572f9091b96620517c071e577d3c001f3ed2b",
+      "kind": "mlp2",
+      "model_license": "apache-2.0",
+      "multilingual": true,
+      "prefix": "",
+      "temperature_scale": 1.1225,
+      "certificate": {
+        "agreement_same_text_en": [
+          0.4377,
+          0.2204,
+          0.0949,
+          0.0366
+        ],
+        "agreement_same_text": [
+          0.3965,
+          0.1793,
+          0.0708,
+          0.0271
+        ],
+        "l1_top3_en": 0.6551,
+        "l1_neighborhood_en": 0.6482,
+        "l1_top3_all": 0.6188,
+        "agreement_cross_lingual": [
+          0.5718,
+          0.3419,
+          0.2077,
+          0.1149
+        ],
+        "fidelity_en": 0.6947,
+        "fidelity_all": 0.6675,
+        "n_per_lang": 1012,
+        "grade": "certified-multilingual",
+        "retrieval_r10_en": 1.0
+      }
+    },
+    "intfloat/multilingual-e5-base": {
+      "short": "me5-base",
+      "file": "me5-base.npz",
+      "sha256": "57d110612a96bbfa56f7efee5486b8aa20ba4e34a55fcd4fdbbce3c853cd42d1",
+      "kind": "mlp2",
+      "model_license": "mit",
+      "multilingual": true,
+      "prefix": "query: ",
+      "onnx": {
+        "repo": "Xenova/multilingual-e5-base",
+        "pooling": "mean",
+        "max_length": 512
+      },
+      "temperature_scale": 0.7937,
+      "certificate": {
+        "agreement_same_text_en": [
+          0.6047,
+          0.3883,
+          0.2105,
+          0.1117
+        ],
+        "agreement_same_text": [
+          0.5524,
+          0.3366,
+          0.1751,
+          0.0859
+        ],
+        "l1_top3_en": 0.831,
+        "l1_neighborhood_en": 0.7381,
+        "l1_top3_all": 0.7959,
+        "agreement_cross_lingual": [
+          0.4942,
+          0.262,
+          0.1383,
+          0.0702
+        ],
+        "fidelity_en": 0.7859,
+        "fidelity_all": 0.7529,
+        "n_per_lang": 1012,
+        "grade": "certified-multilingual",
+        "retrieval_r10_en": 1.0
+      }
+    },
+    "BAAI/bge-base-en-v1.5": {
+      "short": "bge-base-en",
+      "file": "bge-base-en.npz",
+      "sha256": "386ddd3e4beef456d2154830fdb545ef45d55e31d64787acfd3155a5592c39ea",
+      "kind": "mlp2",
+      "model_license": "mit",
+      "multilingual": false,
+      "prefix": "",
+      "onnx": {
+        "repo": "Xenova/bge-base-en-v1.5",
+        "pooling": "cls",
+        "max_length": 512
+      },
+      "temperature_scale": 1.2599,
+      "certificate": {
+        "agreement_same_text_en": [
+          0.4822,
+          0.247,
+          0.0968,
+          0.0425
+        ],
+        "agreement_same_text": [
+          0.166,
+          0.059,
+          0.016,
+          0.0054
+        ],
+        "l1_top3_en": 0.7223,
+        "l1_neighborhood_en": 0.6828,
+        "l1_top3_all": 0.2702,
+        "agreement_cross_lingual": [
+          0.1165,
+          0.0381,
+          0.0135,
+          0.0041
+        ],
+        "fidelity_en": 0.6878,
+        "fidelity_all": 0.4015,
+        "n_per_lang": 1012,
+        "grade": "certified",
+        "retrieval_r10_en": 1.0
+      }
+    }
+  }
+}

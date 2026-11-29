@@ -902,6 +902,85 @@ points at 8 and 12 bits. PCA signs beat random hyperplanes. Random centroids lan
 and the hashing methods. Meaning-LDA beats PCA-only at every K (consistent with §3.2's 46.1 vs
 34.1 at 4096).
 
+## D-062 In-domain adapters for the migration hub (pre-registered before the run)
+D-060 found the hub keeps 37–61% of re-embedding nDCG@10, with the loss in the adapters (trained on
+sentences), not in the space. Question: does fine-tuning the default adapter on a small sample of
+the user's own corpus close the gap? This is the realistic product: embed 1,000 of your documents
+with the new model, adapt in seconds, keep the old index.
+**Data (primary, never used before):** six NanoBEIR sets packaged by MTEB under CC BY 4.0, chosen
+because their sources are CC BY or CC BY-SA: Touche2020 (args.me), ClimateFEVER, FEVER, HotpotQA,
+NQ, DBPedia (Wikipedia-based). Pinned revisions in `src/sphota/build/indomain.py`. 30.3k documents,
+299 test queries in all (about 50 per set, so per-set numbers are noisy; the decision pools them).
+Excluded: NanoArguAna and NanoSCIDOCS (seen in D-060), NanoSciFact (non-commercial source),
+NanoNFCorpus, NanoFiQA, NanoMSMARCO, NanoQuora (source licences unclear).
+**Disclosure:** the end-to-end smoke test ran on a 144-document subset of NQ with 2 models
+(`--smoke`); the pooled 6-set result has not been seen. The base set was switched from v1.2 to v1.3
+by the D-056 rule (D-061), before the smoke output was read.
+**Exploratory (descriptive only):** ArguAna and SciDocs, already used by D-060.
+**Method (fixed now):** base = the v1.3 adapter of each of the 7 registry models. Fine-tune every
+weight (AdamW, lr 3e-4, weight decay 1e-4, 20 epochs, batch 128, cosine schedule) on pairs
+(B(doc), s1(anchor(doc))) for **1,000 documents sampled from the corpus** plus 1,000 general
+training pairs (replay). Queries and qrels are never used for fitting. Replicates: seeds 0 and 1,
+each re-drawing the document sample, the replay sample and the training seed.
+**Conditions:** re-embed (B both sides), old index, hub ceiling, zero-shot hub v1.2 and v1.3,
+**in-domain hub** (per replicate). Exploratory, seed 0: 250 and 4,000 documents; a ridge map fitted
+on the in-domain pairs alone.
+**Primary rule (bar of D-060, unchanged, plus one added requirement):** supported if on **both**
+replicates (a) pooled in-domain hub nDCG@10 ≥ 0.90 × pooled re-embed nDCG@10 (pooled = mean over
+the six sets of the mean over 7 models), and (b) every set's retention ≥ 0.80.
+**Secondary, pre-registered:** (c) gain over the zero-shot v1.3 hub > 0 on both replicates;
+(d) *adapter fidelity* = in-domain hub / hub ceiling ≥ 0.95 on both replicates. The hub can never
+beat the anchor's own document vectors; on ArguAna the anchor's index (0.416) is below the mean
+re-embedding score (0.502), so (a) may be unreachable for any adapter with this anchor. (d) separates
+"the adapter loses" from "the anchor is weak".
+**Predictions:** zero-shot v1.3 retention 0.70–0.85 (Wikipedia sets are closer to adapter training
+than ArguAna/SciDocs); in-domain adds +2 to +6 points; (a) fails on at least one replicate; (c) holds;
+fidelity 0.88–0.95, so (d) fails narrowly; Touche is the worst set. On ArguAna/SciDocs, in-domain
+adds more (+5 to +15 points) because zero-shot is further off.
+**Ledger:** these six Nano sets are spent by this run; a confirmation of any change it motivates
+needs other data.
+
+## D-061 result: GPU run 4 — the run-3 pass did not replicate; v1.3 becomes the default
+Kaggle T4, `sphota-run4.zip`: `bench/results/v4-confirm-medium-bge-m3.json`,
+`v4-improve-medium-bge-m3.json`, `adapters-v1.3-medium.json`.
+**Part A (D-055, the only gate test), NTREX-128, 256 cells, bge-m3 anchor:**
+
+| config | replicate | coverage | translation | cross-model [95% CI] | collapse | criteria |
+|---|---|---|---|---|---|---|
+| C2 (no scatter) | 2 | 58.9% | 85.3% | 59.5% [58.1–61.1] | 0.1% | 2/4 |
+| C2 | 3 | 63.7% | 83.5% | 58.9% [57.4–60.5] | 0.0% | 3/4 |
+| C2 | 4 | 62.7% | 83.6% | 60.4% [58.9–62.0] | 0.1% | 4/4 |
+| C1 (all-MASSIVE scatter) | 2 / 3 / 4 | 59.3 / 62.5 / 58.1% | 81.0 / 79.9 / 81.0% | 52.0 / 53.2 / 53.7% | ≤ 0.1% | 2/4 each |
+
+**Verdict: neither configuration is confirmed** (C2 passes on 1 of 3 replicates; C1 fails all).
+As pre-registered, run 3's pass is reported as **not replicated**; positioning and the v1 standard
+stay as they are. The command claim (cross-model ≥ 60% on MASSIVE validation) is met for both
+(C2 67.6–68.5%, C1 64.6–77.9%). Reported, not decisive: on FLORES the same C2 adapters reach
+63.0–64.1% cross-model and pass 4/4 on all three replicates; the second panel (4 unseen models) on
+NTREX gives 65.3–65.9% (C2).
+**Predictions vs outcomes:** C2 60–63%, a borderline pass: *falsified* (58.9–60.4%, 1 of 3).
+C1 57–60%, probably fails: fails (held), but at 52–54% (*range falsified*). NTREX cross-model 2–5
+points below FLORES: held for C2 (2.6–5.2), *falsified* for C1 (7.1–8.7). Coverage a few points
+lower on NTREX: held (C2 −4.1 to −2.5). Command claim met for C2: held.
+**Reading:** the 256-cell pass on FLORES was partly adaptive to a set that three runs had used.
+On fresh data cross-model agreement sits at the bar (≈ 60%), not above it. Capacity across
+models for this build is therefore just under 8 bits on NTREX.
+**Part B (D-056): v1.3 adapters.** Trained on the GPU at medium scale; decided by a local CPU
+re-certification (`python -m sphota.build.adapters_v11 --scale small --set v1.3 --certify-only`,
+`adapters-v1.3-small.json`), mean of 7 models, v1.2 → v1.3: FLORES same cell English 39.9 → 46.7%
+(+6.8); FLORES 12 languages 22.7 → 26.6% (+3.9); commands same cell English 52.9 → 53.0% (+0.2);
+command region English 67.6 → 66.6% (−0.97, inside the 1.0-point limit); R@10 unchanged; no grade
+drops. **Rule met: v1.3 replaces v1.2 as the default.** Predictions: FLORES +3 to +8 (held, +6.8);
+English commands +0 to +4 (held, +0.2). The region margin is narrow and is disclosed.
+**Part C (exploratory, incomplete):** the session's deadline guard stopped it after the first
+configuration (none, 400k pairs, h2048, + commands). Leads, not results, on NTREX: cross-model
+61.3% / 61.2% at 256 cells (replicates 2, 3), about 1.5 points above C2, but coverage fails on
+replicate 2 (58.9%); 512 cells 59.2% / 57.2%; 1024 cells 53.2% / 53.9%. On FLORES 512 cells passes
+4/4 on both replicates. Predictions: 400k adds 1–3 points (held as a lead, +1.5); 512 passes for
+at least one config on both replicates (*falsified* on NTREX); 1024 does not (held).
+**Ledger:** NTREX-128 has now judged run 4 parts A and C. No unused translation set remains in
+reserve; the next confirmation needs a new one (D-057 candidates still to vet).
+
 ## D-060 result: the migration hub on real retrieval — claim not supported
 `bench/results/retrieval-small.json` (`python -m sphota.build.retrieval --scale small`, CPU, 4.5 h).
 Mean nDCG@10 over the 7 v1.2 models:
