@@ -488,6 +488,87 @@ def t_retrieval() -> str:
     return "\n".join(rows)
 
 
+def t_indomain() -> str:
+    """In-domain adapters (D-062): nDCG@10 per set, mean of 7 query models."""
+    d = load("indomain-small.json")
+    sm = d["summary"]
+    sets = sm["primary_datasets"]
+    ds = d["datasets"]
+    models = list(ds[sets[0]]["models"])
+
+    def mean(n: str, f) -> float:
+        return sum(f(ds[n]["models"][m]) for m in models) / len(models)
+
+    def row(name: str, f, pooled: str) -> str:
+        return f"| {name} | " + " | ".join(f"{f(n):.3f}" for n in sets) + f" | {pooled} |"
+
+    rows = [
+        "| Condition (nDCG@10, mean of 7 query models) | " + " | ".join(sets) + " | Pooled |",
+        "|---|" + "---|" * (len(sets) + 1),
+        row(
+            "re-embed with the new model",
+            lambda n: mean(n, lambda r: r["reembed"]["ndcg@10"]),
+            f"{sm['reembed_ndcg']:.3f}",
+        ),
+        row(
+            "old index, old query model (anchor, raw)",
+            lambda n: ds[n]["old_index"]["ndcg@10"],
+            f"{sm['old_index_ndcg']:.3f}",
+        ),
+        row(
+            "hub ceiling: anchor on both sides, through s1",
+            lambda n: ds[n]["hub_ceiling"]["ndcg@10"],
+            f"{sm['hub_ceiling_ndcg']:.3f}",
+        ),
+        row(
+            "hub, zero-shot v1.3 adapter",
+            lambda n: mean(n, lambda r: r["hub_v13"]["ndcg@10"]),
+            f"{sm['hub_v13_ndcg']:.3f}",
+        ),
+    ]
+    for s in sorted(sm["replicates"]):
+        r = sm["replicates"][s]
+        rows.append(
+            row(
+                f"**hub, in-domain adapter (1,000 documents), replicate {s}**",
+                lambda n, s=s: mean(n, lambda x: x["hub_indomain"][s]["ndcg@10"]),
+                f"**{r['hub_indomain_ndcg']:.3f}**",
+            )
+        )
+    for k in ("250", "4000"):
+        rows.append(
+            row(
+                f"*lead:* in-domain adapter, {int(k):,} documents (seed 0)",
+                lambda n, k=k: mean(n, lambda x: x["hub_indomain_n"][k]["ndcg@10"]),
+                f"{sum(mean(n, lambda x, k=k: x['hub_indomain_n'][k]['ndcg@10']) for n in sets) / len(sets):.3f}",
+            )
+        )
+    rows.append(
+        row(
+            "*lead:* ridge map fitted on the 1,000 in-domain pairs only",
+            lambda n: mean(n, lambda x: x["ridge_indomain"]["ndcg@10"]),
+            f"{sum(mean(n, lambda x: x['ridge_indomain']['ndcg@10']) for n in sets) / len(sets):.3f}",
+        )
+    )
+    for s in sorted(sm["replicates"]):
+        r = sm["replicates"][s]
+        rows.append(
+            f"| retention, replicate {s} (in-domain hub / re-embed) | "
+            + " | ".join(f"{r['retention_per_dataset'][n]:.2f}" for n in sets)
+            + f" | {r['retention']:.2f} |"
+        )
+    rows.append(
+        "| rule (a) pooled ≥ 0.90 / (b) every set ≥ 0.80, both replicates | "
+        + " | ".join("" for _ in sets)
+        + " | "
+        + ("pass" if all(r["pooled_ge_0.90"] for r in sm["replicates"].values()) else "fail")
+        + " / "
+        + ("pass" if all(r["every_dataset_ge_0.80"] for r in sm["replicates"].values()) else "fail")
+        + " |"
+    )
+    return "\n".join(rows)
+
+
 def t_v12() -> str:
     """v1.1 -> v1.2 (D-052): held-out MASSIVE commands and the FLORES certificate."""
     d = load("adapters-v1.2-small.json")
@@ -522,6 +603,7 @@ TABLES = {
     "retrieval": t_retrieval,
     "confirm4": t_confirm4,
     "v13": t_v13,
+    "indomain": t_indomain,
     "sweep": t_sweep,
     "sweepk": t_sweep_k,
     "indic": t_indic,

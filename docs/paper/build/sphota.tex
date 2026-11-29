@@ -131,7 +131,11 @@ reference) yet beats the frozen themes on 38 of 42 fresh sets and groups
 translations together about twice as often. We measure 19 Indian
 languages (13 work well; Santali and Manipuri fail, Santali
 \emph{confidently} wrong), report two practical lessons on labels, and
-release the code, artifacts, gate, negative results and every script.
+release the code, artifacts, gate, negative results and every script. As
+a model-migration hub on real retrieval (eight public sets), the
+canonical space itself loses little, but adapters keep 37--61\% of
+re-embedding nDCG@10, and 60--61\% after fine-tuning on 1,000 of the
+corpus's own documents (pre-registered bar: 90\%).
 
 \hypertarget{introduction}{%
 \subsection{1. Introduction}\label{introduction}}
@@ -1227,8 +1231,7 @@ exploratory leads point the same way: the pairwise map loses much of its
 gap when scored in s1 (0.184 vs 0.105 on ArguAna), so part of its
 weakness is the anisotropic raw space; and on the five models with both,
 the nonlinear v1.2 adapter beats the linear v1 adapter (0.275 vs 0.223
-on ArguAna). The next test is adapters fitted on in-domain text,
-pre-registered on unseen data.
+on ArguAna). Adapters fitted on in-domain text are tested in \S{}6.3.
 
 \hypertarget{more-training-data-adapter-set-v1.3}{%
 \subsubsection{6.2 More training data: adapter set
@@ -1285,6 +1288,95 @@ Mean over 7 models: FLORES same cell English +6.8 points, 12 languages
 pre-registered 1.0-point limit); no grade drops. It met its rule and
 became the default (D-061). More data still helps sentences; commands
 have plateaued.
+
+\hypertarget{adapters-fitted-on-the-users-documents}{%
+\subsubsection{6.3 Adapters fitted on the user's
+documents}\label{adapters-fitted-on-the-users-documents}}
+
+The realistic product step after \S{}6.1 is to embed a small sample of
+one's own corpus with the new model and fine-tune its adapter on it.
+D-062 pre-registered this on six NanoBEIR sets no run had used
+(Touche2020, ClimateFEVER, FEVER, HotpotQA, NQ, DBPedia; 30.3k
+documents, 299 queries). Every weight of the v1.3 adapter is fine-tuned
+on 1,000 sampled documents (pairs: new-model vector, anchor vector in
+s1) plus 1,000 general pairs as replay. Queries and relevance labels are
+never used for fitting. Two replicates re-draw the sample and the
+training seed. The rule is the bar of \S{}6.1: pooled retention $\geq$ 0.90 and
+every set $\geq$ 0.80, on both replicates.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1250}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1250}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1250}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1250}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1250}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1250}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1250}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1250}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Condition (nDCG@10, mean of 7 query models)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+touche2020
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+climatefever
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+fever
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+hotpotqa
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+nq
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+dbpedia
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Pooled
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+re-embed with the new model & 0.425 & 0.277 & 0.777 & 0.679 & 0.544 &
+0.536 & 0.540 \\
+old index, old query model (anchor, raw) & 0.333 & 0.314 & 0.849 & 0.750
+& 0.566 & 0.512 & 0.554 \\
+hub ceiling: anchor on both sides, through s1 & 0.350 & 0.267 & 0.770 &
+0.709 & 0.530 & 0.577 & 0.534 \\
+hub, zero-shot v1.3 adapter & 0.215 & 0.159 & 0.371 & 0.352 & 0.278 &
+0.323 & 0.283 \\
+\textbf{hub, in-domain adapter (1,000 documents), replicate 0} & 0.284 &
+0.191 & 0.446 & 0.390 & 0.311 & 0.358 & \textbf{0.330} \\
+\textbf{hub, in-domain adapter (1,000 documents), replicate 1} & 0.283 &
+0.195 & 0.431 & 0.385 & 0.299 & 0.358 & \textbf{0.325} \\
+\emph{lead:} in-domain adapter, 250 documents (seed 0) & 0.271 & 0.191 &
+0.408 & 0.364 & 0.294 & 0.332 & 0.310 \\
+\emph{lead:} in-domain adapter, 4,000 documents (seed 0) & 0.296 & 0.213
+& 0.485 & 0.410 & 0.347 & 0.391 & 0.357 \\
+\emph{lead:} ridge map fitted on the 1,000 in-domain pairs only & 0.270
+& 0.231 & 0.452 & 0.350 & 0.344 & 0.404 & 0.342 \\
+retention, replicate 0 (in-domain hub / re-embed) & 0.67 & 0.69 & 0.57 &
+0.57 & 0.57 & 0.67 & 0.61 \\
+retention, replicate 1 (in-domain hub / re-embed) & 0.67 & 0.70 & 0.55 &
+0.57 & 0.55 & 0.67 & 0.60 \\
+rule (a) pooled $\geq$ 0.90 / (b) every set $\geq$ 0.80, both replicates & & & & &
+& & fail / fail \\
+\end{longtable}
+
+\textbf{The claim is not supported.} Retention is 0.61 and 0.60 (every
+set 0.55--0.70). Fine-tuning helps on both replicates (+4.2 to +4.7 nDCG
+points over zero-shot v1.3), but it closes a fifth of the gap. Unlike
+ArguAna, the anchor is not the limit here: its own index (0.554) is as
+good as re-embedding (0.540), and the canonical space costs two points
+(0.534). The adapter keeps 61--62\% of that ceiling (pre-registered bar
+0.95, predicted 0.88--0.95). Four of the seven predictions were
+falsified (a fifth depends on an unstated unit), including the zero-shot
+level (predicted 0.70--0.85, measured 0.52) and the worst set. Two
+exploratory leads point at the training target rather than the data:
+4,000 documents reach only 0.357 (retention 0.66), and a plain ridge map
+fitted on the same 1,000 pairs (0.342) beats the fine-tuned nonlinear
+adapter. Regressing coordinates in s1 does not preserve the neighbour
+ranking that retrieval needs. A ranking objective is the obvious next
+design; it needs a new pre-registration and retrieval data this project
+has not used.
 
 \hypertarget{beyond-flores-six-domains}{%
 \subsection{7. Beyond FLORES: six
@@ -1666,8 +1758,9 @@ with model X through its adapter and queried with the anchor reach
 recall@10 of 96.5--99.1\% (ridge) and \textasciitilde100\% (v1.1) on
 FLORES, versus 100\% for re-embedding; codes alone give 10--28\%. On
 real retrieval (\S{}6.1) the same hub keeps only 37--61\% of re-embedding
-nDCG@10, so today it is a fallback while re-embedding runs, not a
-replacement for it. The loss is in the adapters, not the space.
+nDCG@10, and 60--61\% after fine-tuning on 1,000 in-domain documents
+(\S{}6.3), so it is a fallback while re-embedding runs, not a replacement
+for it. The loss is in the adapters, not the space.
 
 \textbf{Lesson 1: labels from a general corpus mislead out of domain.}
 Cell names generated from Wikipedia members describe everyday text badly
@@ -1701,18 +1794,19 @@ provenance attestations and no stored tokens.
 Most experiments are CPU-scale ($\leq$ 80k fitting sentences, 12 languages);
 three GPU runs reached \textasciitilde450k sentences. Baselines at equal
 bits (\S{}5.5) use one evaluation set already used for design. Model
-migration on retrieval (\S{}6.1) is measured on two English sets at small
-scale, with adapters trained on sentences only. Capacity (\S{}5.5) is
-interpolated between measured sizes and is a summary, not a test. The
-only gate pass (\S{}5.3) is at exactly 256 cells with one heavy anchor
-(bge-m3, 568M parameters), and it did not replicate on unused data
-(\S{}5.3.1). No unused parallel evaluation set remains in reserve for the
-next confirmation. Run 3's result file was reconstructed from the run
-log after a notebook error; every reported number was printed there.
-Region and cell labels are machine-generated and not natively reviewed.
-The six domains are English-heavy outside MASSIVE and IndicReviews;
-IndicReviews is machine- or human-translated parallel text whose
-translation process we did not audit. Per-dataset k-means is a
+migration on retrieval (\S{}6.1, \S{}6.3) is measured on eight English sets of
+at most \textasciitilde50 queries each, at small scale; in-domain
+adapters were tried with one training target (coordinate regression).
+Capacity (\S{}5.5) is interpolated between measured sizes and is a summary,
+not a test. The only gate pass (\S{}5.3) is at exactly 256 cells with one
+heavy anchor (bge-m3, 568M parameters), and it did not replicate on
+unused data (\S{}5.3.1). No unused parallel evaluation set remains in
+reserve for the next confirmation. Run 3's result file was reconstructed
+from the run log after a notebook error; every reported number was
+printed there. Region and cell labels are machine-generated and not
+natively reviewed. The six domains are English-heavy outside MASSIVE and
+IndicReviews; IndicReviews is machine- or human-translated parallel text
+whose translation process we did not audit. Per-dataset k-means is a
 reference, not a ceiling; stronger clustering (e.g.~HDBSCAN) was not
 tried. FLORES dev was used to fit the space, so no FLORES-derived
 dataset (e.g.~SIB-200) appears in \S{}7. The refinement study spent six
@@ -1799,6 +1893,9 @@ Result file
 \texttt{python\ -m\ sphota.build.retrieval\ -\/-scale\ small}
 (\texttt{-\/-leads} for the leads) & \texttt{retrieval-small.json},
 \texttt{retrieval-leads-small.json} \\
+\S{}6.3 in-domain adapters &
+\texttt{python\ -m\ sphota.build.indomain\ -\/-scale\ small} &
+\texttt{indomain-small.json} \\
 \S{}6 adapters &
 \texttt{python\ -m\ sphota.build.adapter\_study\ -\/-scale\ small} &
 \texttt{adapter-study-small.json} \\
@@ -1879,6 +1976,9 @@ MASSIVE train / validation splits & \S{}5.4 fitting (train), \S{}8
 confirmation (validation), language identifier (train) & CC-BY-4.0 \\
 MasakhaNEWS (Adelani et al., 2023): MTEB test + original train & \S{}8 &
 AFL-3.0 \\
+ArguAna, SciDocs (BEIR), via MTEB & \S{}6.1 retrieval & CC-BY-SA-4.0 \\
+NanoBEIR Touche2020, ClimateFEVER, FEVER, HotpotQA, NQ, DBPedia, via
+MTEB & \S{}6.3 retrieval & CC-BY-4.0 (sources CC BY / CC BY-SA) \\
 \end{longtable}
 
 \hypertarget{references}{%

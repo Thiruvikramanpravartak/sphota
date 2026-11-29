@@ -16,7 +16,9 @@ index.search("query", model="BAAI/bge-small-en-v1.5")  # day 90, model B
 Stored items are codes and canonical vectors in the frozen s1 space. A new model only needs an
 adapter (minutes on a CPU) to query the old index. Measured limit: on real retrieval (ArguAna,
 SciDocs) this keeps 37–61% of the quality of re-embedding the corpus with the new model (paper
-§6.1, D-060). Use it to keep serving while you re-embed, not instead of re-embedding.
+§6.1, D-060). Fitting the adapter on 1,000 of your own documents raises that to about 60% on six
+other sets (§6.3, D-062). If the old model can still run, querying the old index with it is better.
+Use the hub to keep serving while you re-embed, not instead of re-embedding.
 
 ## 2. Topic analytics by prefix
 

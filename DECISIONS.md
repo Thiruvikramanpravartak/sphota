@@ -902,6 +902,38 @@ points at 8 and 12 bits. PCA signs beat random hyperplanes. Random centroids lan
 and the hashing methods. Meaning-LDA beats PCA-only at every K (consistent with §3.2's 46.1 vs
 34.1 at 4096).
 
+## D-062 result: in-domain adapters help a little; the migration-hub claim is still not supported
+Run: `python -m sphota.build.indomain --scale small` on CPU (3.9 h), `bench/results/indomain-small.json`,
+paper §6.3 (`t_indomain`). Six unused NanoBEIR sets, 7 query models, 2 replicates.
+**Primary rule: not supported.** (a) pooled retention 0.611 and 0.602 (bar 0.90): fails on both
+replicates. (b) per-set retention 0.55–0.70 (bar 0.80): fails on every set and both replicates.
+**Secondary:** (c) gain over zero-shot v1.3 holds on both (nDCG@10 0.283 → 0.330 / 0.325,
++4.7 / +4.2 points; retention 0.524 → 0.611 / 0.602). (d) fidelity 0.618 / 0.609 (bar 0.95): fails.
+**Where the loss is.** Not in the anchor this time: the anchor's own index (0.554) beats the mean
+re-embedding score (0.540), and the space costs little (hub ceiling 0.534). The adapter costs the
+rest: zero-shot it keeps 53% of the ceiling, in-domain 61–62%. So the ArguAna concern in the
+pre-registration (anchor too weak for the bar) does not apply to these sets; the adapter is the
+weak link.
+**Predictions against outcomes.**
+* Zero-shot v1.3 retention 0.70–0.85: **falsified** (0.524).
+* In-domain adds +2 to +6 points: held in nDCG@10 points (+4.2 to +4.7); **falsified** in
+  retention points (+7.8 to +8.7). The pre-registration did not name the unit.
+* (a) fails on at least one replicate: held (fails on both). (c) holds: held.
+* Fidelity 0.88–0.95, (d) fails narrowly: (d) fails, but **not narrowly** (0.61–0.62; falsified).
+* Touche is the worst set: **falsified** (0.67, among the best; FEVER, HotpotQA, NQ are worst at
+  0.55–0.57).
+* ArguAna / SciDocs gain +5 to +15 points: **falsified** (−2.0 and +0.1 nDCG points; exploratory sets).
+**Leads (exploratory, seed 0, not results):** 250 / 1,000 / 4,000 in-domain documents give pooled
+0.310 / 0.330 / 0.357: more documents help slowly (retention 0.66 at 4,000). A ridge map fitted on
+the 1,000 in-domain pairs alone (0.342) beats the fine-tuned nonlinear adapter (0.330). Both point
+at the training target (regressing s1 coordinates), not the amount of data. Per model, the adapter
+from the anchor's own family (multilingual-e5-base) keeps 0.81; English-only models keep 0.50–0.54.
+**Meaning for the product.** On these sets, querying the old index with the old model keeps 1.03 of
+re-embedding quality. The hub adds value only where the old model cannot run at query time, and
+there it keeps about 60%. It stays "keep serving while you re-embed".
+**Ledger:** the six Nano sets are now spent. Unused, license-clean retrieval data in reserve: none
+identified (the remaining NanoBEIR sets were excluded for licence reasons in D-062).
+
 ## D-062 In-domain adapters for the migration hub (pre-registered before the run)
 D-060 found the hub keeps 37–61% of re-embedding nDCG@10, with the loss in the adapters (trained on
 sentences), not in the space. Question: does fine-tuning the default adapter on a small sample of

@@ -145,6 +145,12 @@ with the anchor; each of 7 models as the new query model. Mean nDCG@10:
 The pre-registered claim (retention ≥ 0.90) is not supported. The canonical space itself loses
 nothing (anchor on both sides through s1: 0.455 / 0.135); the adapters do.
 
+**In-domain adapters (D-062).** `python -m sphota.build.indomain --scale small` →
+`bench/results/indomain-small.json`. Six unused NanoBEIR sets, the v1.3 adapter fine-tuned on 1,000
+of each corpus's documents, 2 replicates. Pooled nDCG@10: re-embed 0.540, old index 0.554, hub
+ceiling 0.534, zero-shot hub 0.283, in-domain hub 0.330 / 0.325 (retention 0.61 / 0.60, bar 0.90).
+Not supported. Paper §6.3.
+
 ## 8. Unsupervised adapter (vec2vec-style, no paired data)
 
 `sentence-transformers/all-MiniLM-L6-v2` → s1 with disjoint text sets (20,000 per side), 2500 steps on CPU.

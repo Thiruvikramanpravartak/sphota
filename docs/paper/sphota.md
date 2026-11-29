@@ -43,7 +43,10 @@ fresh data, ends short of its bar (final round: 18 of 26 datasets within 0.05 of
 reference) yet beats the frozen themes on 38 of 42 fresh sets and groups translations together
 about twice as often. We measure 19 Indian languages
 (13 work well; Santali and Manipuri fail, Santali *confidently* wrong), report two practical lessons
-on labels, and release the code, artifacts, gate, negative results and every script.
+on labels, and release the code, artifacts, gate, negative results and every script. As a
+model-migration hub on real retrieval (eight public sets), the canonical space itself loses little,
+but adapters keep 37–61% of re-embedding nDCG@10, and 60–61% after fine-tuning on 1,000 of the
+corpus's own documents (pre-registered bar: 90%).
 
 ## 1. Introduction
 
@@ -596,7 +599,7 @@ on sentences and short commands, it maps long arguments and paper titles from an
 Two exploratory leads point the same way: the pairwise map loses much of its gap when scored in s1
 (0.184 vs 0.105 on ArguAna), so part of its weakness is the anisotropic raw space; and on the five
 models with both, the nonlinear v1.2 adapter beats the linear v1 adapter (0.275 vs 0.223 on
-ArguAna). The next test is adapters fitted on in-domain text, pre-registered on unseen data.
+ArguAna). Adapters fitted on in-domain text are tested in §6.3.
 
 ### 6.2 More training data: adapter set v1.3
 
@@ -619,6 +622,45 @@ the same held-out data as v1.2:
 Mean over 7 models: FLORES same cell English +6.8 points, 12 languages +3.9; commands +0.2 (same
 cell) and −1.0 (same region, inside the pre-registered 1.0-point limit); no grade drops. It met its
 rule and became the default (D-061). More data still helps sentences; commands have plateaued.
+
+### 6.3 Adapters fitted on the user's documents
+
+The realistic product step after §6.1 is to embed a small sample of one's own corpus with the new
+model and fine-tune its adapter on it. D-062 pre-registered this on six NanoBEIR sets no run had
+used (Touche2020, ClimateFEVER, FEVER, HotpotQA, NQ, DBPedia; 30.3k documents, 299 queries).
+Every weight of the v1.3 adapter is fine-tuned on 1,000 sampled documents (pairs: new-model vector,
+anchor vector in s1) plus 1,000 general pairs as replay. Queries and relevance labels are never
+used for fitting. Two replicates re-draw the sample and the training seed. The rule is the bar of
+§6.1: pooled retention ≥ 0.90 and every set ≥ 0.80, on both replicates.
+
+<!-- table:indomain -->
+| Condition (nDCG@10, mean of 7 query models) | touche2020 | climatefever | fever | hotpotqa | nq | dbpedia | Pooled |
+|---|---|---|---|---|---|---|---|
+| re-embed with the new model | 0.425 | 0.277 | 0.777 | 0.679 | 0.544 | 0.536 | 0.540 |
+| old index, old query model (anchor, raw) | 0.333 | 0.314 | 0.849 | 0.750 | 0.566 | 0.512 | 0.554 |
+| hub ceiling: anchor on both sides, through s1 | 0.350 | 0.267 | 0.770 | 0.709 | 0.530 | 0.577 | 0.534 |
+| hub, zero-shot v1.3 adapter | 0.215 | 0.159 | 0.371 | 0.352 | 0.278 | 0.323 | 0.283 |
+| **hub, in-domain adapter (1,000 documents), replicate 0** | 0.284 | 0.191 | 0.446 | 0.390 | 0.311 | 0.358 | **0.330** |
+| **hub, in-domain adapter (1,000 documents), replicate 1** | 0.283 | 0.195 | 0.431 | 0.385 | 0.299 | 0.358 | **0.325** |
+| *lead:* in-domain adapter, 250 documents (seed 0) | 0.271 | 0.191 | 0.408 | 0.364 | 0.294 | 0.332 | 0.310 |
+| *lead:* in-domain adapter, 4,000 documents (seed 0) | 0.296 | 0.213 | 0.485 | 0.410 | 0.347 | 0.391 | 0.357 |
+| *lead:* ridge map fitted on the 1,000 in-domain pairs only | 0.270 | 0.231 | 0.452 | 0.350 | 0.344 | 0.404 | 0.342 |
+| retention, replicate 0 (in-domain hub / re-embed) | 0.67 | 0.69 | 0.57 | 0.57 | 0.57 | 0.67 | 0.61 |
+| retention, replicate 1 (in-domain hub / re-embed) | 0.67 | 0.70 | 0.55 | 0.57 | 0.55 | 0.67 | 0.60 |
+| rule (a) pooled ≥ 0.90 / (b) every set ≥ 0.80, both replicates |  |  |  |  |  |  | fail / fail |
+<!-- /table -->
+
+**The claim is not supported.** Retention is 0.61 and 0.60 (every set 0.55–0.70). Fine-tuning
+helps on both replicates (+4.2 to +4.7 nDCG points over zero-shot v1.3), but it closes a fifth of
+the gap. Unlike ArguAna, the anchor is not the limit here: its own index (0.554) is as good as
+re-embedding (0.540), and the canonical space costs two points (0.534). The adapter keeps 61–62% of
+that ceiling (pre-registered bar 0.95, predicted 0.88–0.95). Four of the seven predictions were
+falsified (a fifth depends on an unstated unit), including the zero-shot level (predicted 0.70–0.85, measured 0.52) and the worst set.
+Two exploratory leads point at the training target rather than the data: 4,000 documents reach only
+0.357 (retention 0.66), and a plain ridge map fitted on the same 1,000 pairs (0.342) beats the
+fine-tuned nonlinear adapter. Regressing coordinates in s1 does not preserve the neighbour ranking
+that retrieval needs. A ranking objective is the obvious next design; it needs a new pre-registration
+and retrieval data this project has not used.
 
 ## 7. Beyond FLORES: six domains
 
@@ -822,8 +864,9 @@ optional detail carrying explicit confidence.
 **Migration through stored canonical vectors.** Documents indexed with model X through its adapter
 and queried with the anchor reach recall@10 of 96.5–99.1% (ridge) and ~100% (v1.1) on FLORES,
 versus 100% for re-embedding; codes alone give 10–28%. On real retrieval (§6.1) the same hub keeps
-only 37–61% of re-embedding nDCG@10, so today it is a fallback while re-embedding runs, not a
-replacement for it. The loss is in the adapters, not the space.
+only 37–61% of re-embedding nDCG@10, and 60–61% after fine-tuning on 1,000 in-domain documents
+(§6.3), so it is a fallback while re-embedding runs, not a replacement for it. The loss is in the
+adapters, not the space.
 
 **Lesson 1: labels from a general corpus mislead out of domain.** Cell names generated from
 Wikipedia members describe everyday text badly ("my order hasn't arrived" → *Kali Yuga Tenets and
@@ -848,8 +891,8 @@ publish with provenance attestations and no stored tokens.
 
 Most experiments are CPU-scale (≤ 80k fitting sentences, 12 languages); three GPU runs reached
 ~450k sentences. Baselines at equal bits (§5.5) use one evaluation set already used for design. Model
-migration on retrieval (§6.1) is measured on two English sets at small scale, with adapters trained
-on sentences only. Capacity (§5.5) is
+migration on retrieval (§6.1, §6.3) is measured on eight English sets of at most ~50 queries each,
+at small scale; in-domain adapters were tried with one training target (coordinate regression). Capacity (§5.5) is
 interpolated between measured sizes and is a summary, not a test. The only gate pass (§5.3) is at
 exactly 256 cells with one heavy anchor (bge-m3,
 568M parameters), and it did not replicate on unused data (§5.3.1). No unused parallel evaluation set
@@ -897,6 +940,7 @@ are built by `scripts/build_paper.py`. Commands (all accept `--scale {tiny,small
 | §5.5 baselines | `python -m sphota.build.baselines --scale small` | `baselines-small.json` |
 | §6.2 v1.3 | `python -m sphota.build.adapters_v11 --scale medium --set v1.3` (GPU), then `--scale small --set v1.3 --certify-only` | `adapters-v1.3-medium.json`, `adapters-v1.3-small.json` |
 | §6.1 retrieval | `python -m sphota.build.retrieval --scale small` (`--leads` for the leads) | `retrieval-small.json`, `retrieval-leads-small.json` |
+| §6.3 in-domain adapters | `python -m sphota.build.indomain --scale small` | `indomain-small.json` |
 | §6 adapters | `python -m sphota.build.adapter_study --scale small` | `adapter-study-small.json` |
 | §6 v1.1 | `python -m sphota.build.adapters_v11 --scale small` | `adapters-v1.1-small.json` |
 | §6 v1.2 | `python -m sphota.build.adapters_v11 --scale small --set v1.2` | `adapters-v1.2-small.json` |
@@ -934,6 +978,8 @@ Six evaluation rounds on fresh data were spent; the full sequence is reported, n
 | CodeSearchNet (Husain et al., 2019), via MTEB | §7 code | MIT |
 | MASSIVE train / validation splits | §5.4 fitting (train), §8 confirmation (validation), language identifier (train) | CC-BY-4.0 |
 | MasakhaNEWS (Adelani et al., 2023): MTEB test + original train | §8 | AFL-3.0 |
+| ArguAna, SciDocs (BEIR), via MTEB | §6.1 retrieval | CC-BY-SA-4.0 |
+| NanoBEIR Touche2020, ClimateFEVER, FEVER, HotpotQA, NQ, DBPedia, via MTEB | §6.3 retrieval | CC-BY-4.0 (sources CC BY / CC BY-SA) |
 
 ## References
 

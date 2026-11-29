@@ -239,8 +239,9 @@ Next, in order ([strategic review](docs/research/strategic-review.md)):
 1. Done: the 256-cell pass did not replicate on unused data (D-061); v1.3 adapters are the new
    default. Next research step: more adapter capacity and data (a lead of +1.5 points), judged on a
    new unused evaluation set.
-2. Model migration on real retrieval: measured (D-060), the hub keeps 37–61% of re-embedding
-   quality; the loss is in the adapters. Next: adapters fitted on in-domain documents.
+2. Model migration on real retrieval: measured (D-060, D-062). The hub keeps 37–61% of
+   re-embedding quality, and 60–61% after fitting the adapter on 1,000 of your own documents (bar
+   90%). The loss is in the adapters. Next: a ranking objective, judged on unused retrieval data.
 3. Baselines at equal bits (random hyperplanes, PCA signs, plain k-means), so every number has a
    reference point.
 4. Adapters for the embedding models people run in production, fitted and certified in one command.

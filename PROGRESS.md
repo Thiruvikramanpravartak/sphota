@@ -7,8 +7,11 @@
   one configuration (lead: +1.5 points with 400k pairs and a wider adapter).
 - **Adapter set v1.3 is the default (D-056, D-061):** FLORES same cell English +6.8 points over
   v1.2, 12 languages +3.9, commands unchanged, no grade drops.
-- **In-domain adapter test (D-062) running on CPU:** fine-tune the default adapter on 1,000 of the
-  user's documents; six unused NanoBEIR sets.
+- **In-domain adapters (D-062): claim not supported.** Fine-tuning the v1.3 adapter on 1,000 of the
+  corpus's own documents lifts retention from 0.52 to 0.60–0.61 (bar 0.90; every set 0.55–0.70) on
+  six unused NanoBEIR sets, 2 replicates. The anchor's own index matches re-embedding here, so the
+  adapter is the weak link. Leads: 4,000 documents reach 0.66; a plain ridge map beats the
+  fine-tuned adapter, which points at the training target. Four of seven predictions falsified.
 - **Retrieval benchmark for the migration hub (D-060): claim not supported.** Index with the
   anchor, query with 7 other models through v1.2 adapters: 61% (ArguAna) and 37% (SciDocs) of
   re-embedding nDCG@10 (bar 90%). Beats a pairwise ridge map on both. The canonical space loses

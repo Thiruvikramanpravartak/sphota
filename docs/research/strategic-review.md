@@ -81,6 +81,14 @@ stands it is "keep serving during re-embedding", not "never re-embed". Whether i
 close the gap is the next pre-registered test; if they do not, the coarse topic key (B) becomes
 the lead asset.
 
+*Update (D-062, 2026-11-29):* they do not. Fitting the adapter on 1,000 of the corpus's own
+documents lifts retention from 0.52 to 0.60–0.61 on six unused sets (bar 0.90). Here the anchor's
+own index is as good as re-embedding, so the loss is all in the adapter, and a plain ridge map beats
+the fine-tuned one: the training target (coordinate regression) is the likely cause, not the data.
+Two pre-registered tests have now failed. By the rule above, the coarse topic key (B) is the lead
+asset; the hub stays a measured fallback. One more hub attempt is worth it only with a ranking
+objective and retrieval data not yet used, and none that is license-clean is in reserve.
+
 **B. Topic telemetry for LLM applications.** Teams need to know what users ask their assistant,
 across languages, without reading the conversations. A frozen code is a label that is comparable
 across weeks, teams and companies, which per-run clustering is not. It attaches to a trace as one
