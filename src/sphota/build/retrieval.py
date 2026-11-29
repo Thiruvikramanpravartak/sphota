@@ -156,11 +156,63 @@ def run(scale: str, datasets: list[str]) -> dict:
     return res
 
 
+def leads(scale: str, datasets: list[str]) -> dict:
+    """Exploratory diagnostics after the D-060 primary (leads, not results; same cached vectors).
+
+    * ``pairwise_canonical``: the same ridge map B→anchor raw, then both sides projected to s1;
+      separates "linear vs nonlinear map" from "raw vs canonical space".
+    * ``hub_v1_linear``: B queries through the frozen linear v1 adapter.
+    * ``pairwise_centered``: the ridge map scored with both sides mean-centred (anisotropy check).
+    """
+    from sphota.adapters import get_adapter, registry
+    from sphota.build.adapters import training_texts
+    from sphota.build.adapters_v11 import ALL_MODELS
+    from sphota.certify import fit_adapter
+    from sphota.release import load_release
+    from sphota.space import project
+
+    rel = load_release()
+    models = list(registry(adapters="v1.2")["adapters"])
+    v1 = set(registry(adapters="v1")["adapters"])
+    res: dict = {"design": "D-060 leads (exploratory)", "scale": scale, "datasets": {}}
+    for name in datasets:
+        doc_ids, docs, qids, queries, qrels = load_dataset(name)
+        Da = embed.cached(ANCHOR, f"{name}-corpus", docs, scale)
+        Da_can = project(rel, Da)
+        mu = l2n(Da).mean(0)
+        out: dict = {}
+        for m in models:
+            Qb = embed.cached(m, f"{name}-queries", queries, scale)
+            texts = training_texts(scale, ALL_MODELS[m]["n_train"])
+            Xm = embed.cached(m, f"adapter-train-{len(texts)}", texts, scale)
+            Xa = embed.cached(ANCHOR, f"adapter-train-{len(texts)}", texts, scale)
+            pair = fit_adapter(m, Xm, l2n(Xa))
+            Qp = pair(Qb)
+            r = {
+                "pairwise_canonical": evaluate(project(rel, Qp), Da_can, qids, doc_ids, qrels),
+                "pairwise_centered": evaluate(Qp - mu, l2n(Da) - mu, qids, doc_ids, qrels),
+            }
+            if m in v1:
+                r["hub_v1_linear"] = evaluate(
+                    get_adapter(m, "v1")(Qb), Da_can, qids, doc_ids, qrels
+                )
+            out[m] = r
+            log(f"  leads {name} {m.split('/')[-1]}: {r}")
+        res["datasets"][name] = out
+    return res
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--scale", choices=["tiny", "small", "medium", "full"], default="small")
     ap.add_argument("--datasets", nargs="*", default=list(DATASETS))
+    ap.add_argument("--leads", action="store_true", help="exploratory diagnostics (after the run)")
     a = ap.parse_args()
+    if a.leads:
+        p = ROOT / "bench" / "results" / f"retrieval-leads-{a.scale}.json"
+        p.write_text(json.dumps(leads(a.scale, a.datasets), indent=1), encoding="utf-8")
+        log(f"wrote {p}")
+        raise SystemExit(0)
     res = run(a.scale, a.datasets)
     p = ROOT / "bench" / "results" / f"retrieval-{a.scale}.json"
     p.write_text(json.dumps(res, indent=1), encoding="utf-8")
