@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="generator" content="pandoc" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
-  <meta name="author" content="The Sphota Authors" />
+  <meta name="author" content="Thiruvikraman G S" />
   <title>Sphota</title>
   <style>
 code{white-space: pre-wrap;}
@@ -41,7 +41,7 @@ blockquote { margin: 4pt 14pt; color: #333; } li { margin: 1pt 0; }
 <h1 class="title">Can Meaning Have Universal Coordinates? A
 Pre-Registered Gate, an Adapter Bottleneck, a Narrow Pass at 256 Cells,
 and What a Frozen Multilingual Code Can Still Do</h1>
-<p class="author">The Sphota Authors</p>
+<p class="author">Thiruvikraman G S</p>
 <p class="date">November 2026 (preprint draft, not yet submitted; cs.CL,
 cross-list cs.IR)</p>
 </header>
@@ -62,14 +62,14 @@ study then shows that much of this bottleneck is the <em>linear</em>
 adapter: a small residual MLP trained on the same pairs roughly doubles
 same-cell agreement with the anchor (five small models: 16.0% → 34.1% at
 4096 cells, 32.6% → 56.1% at 256 cells; multilingual-e5-base: 30.9% →
-70.5% at 256 cells), keeps cross-model retrieval at ~100% recall@10, and
-is still improving at 40k training pairs, while ridge is flat. A third,
-pre-registered GPU run (bge-m3 anchor, nonlinear adapters on 120k pairs,
-130 evaluations planned as one sweep with two independent replicates)
-<strong>passes the gate at 256 cells on both replicates</strong>
-(cross-model 61.8% and 61.5%, both 95% intervals touching 60%). The pass
-is narrow: it fails at 512 and 1024 cells and with a
-multilingual-e5-large anchor, and it still needs confirmation on
+70.5% at 256 cells), keeps cross-model sentence matching at ~100%
+recall@10, and is still improving at 40k training pairs, while ridge is
+flat. A third, pre-registered GPU run (bge-m3 anchor, nonlinear adapters
+on 120k pairs, 130 evaluations planned as one sweep with two independent
+replicates) <strong>passes the gate at 256 cells on both
+replicates</strong> (cross-model 61.8% and 61.5%, both 95% intervals
+touching 60%). The pass is narrow: it fails at 512 and 1024 cells and
+with a multilingual-e5-large anchor, and it still needs confirmation on
 held-out data no run has used. We summarize every build by one number,
 its <em>shared-address capacity</em>: the bits of a top-level code that
 survive a change of language or of model. It is under 5 bits for the
@@ -122,7 +122,8 @@ it.</li>
 <li><strong>Positive.</strong> A coarse shared partition, the frozen
 first code block as a grouping key, and the continuous canonical space
 as a migration hub are useful, including on real data far from the
-fitting corpus.</li>
+fitting corpus. On real retrieval the hub keeps only 37–61% of
+re-embedding quality (§6.1).</li>
 <li><strong>Sobering.</strong> Real, short, informal text is much harder
 than the parallel benchmark used to build the system; we quantify how
 much.</li>
@@ -182,7 +183,7 @@ of their cross-lingual alignment survives discretization.</p>
 compress vectors for search within one model; they make no claim that
 codes agree across models or languages. Random-hyperplane and PCA-sign
 codes are the natural baselines for our capacity measure at equal bits;
-we plan to report them (§12).</p>
+we report them in §5.5.</p>
 <p><strong>Compatible representations.</strong> Backward-compatible
 training (Shen et al., 2020) makes a new model’s embeddings comparable
 with an old one by training the new model; model stitching (Bansal et
@@ -1296,6 +1297,77 @@ adapters) to 8.8–9.0 bits (nonlinear adapters on 120k pairs), about
 450–500 cells. We propose capacity as a reporting standard for
 semantic-ID and shared-space work: it is comparable across systems,
 monotone in quality, and makes the cost of granularity explicit.</p>
+<p><strong>Baselines at equal bits.</strong> What does a trivial code
+score? On the same canonical vectors, held-out data and v1.2 adapters,
+we compared partitions with the same number of cells (D-059,
+pre-registered; FLORES devtest, so descriptive). Cells show translation
+/ cross-model agreement, every pair counted:</p>
+<!-- table:baselines -->
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Method</th>
+<th>32 cells (5 bits)</th>
+<th>256 cells (8 bits)</th>
+<th>4096 cells (12 bits)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>k-means on the meaning space (Sphota)</td>
+<td>71.8% / 74.2%</td>
+<td>61.9% / 62.3%</td>
+<td>45.3% / 41.1%</td>
+</tr>
+<tr class="even">
+<td>random centroids, same space</td>
+<td>56.9% / 54.0%</td>
+<td>50.7% / 48.3%</td>
+<td>34.8% / 29.0%</td>
+</tr>
+<tr class="odd">
+<td>k-means on PCA only (no meaning-LDA)</td>
+<td>47.0% / n/a</td>
+<td>51.3% / n/a</td>
+<td>33.4% / n/a</td>
+</tr>
+<tr class="even">
+<td>PCA signs</td>
+<td>47.0% / 43.1%</td>
+<td>27.9% / 24.5%</td>
+<td>13.2% / 9.7%</td>
+</tr>
+<tr class="odd">
+<td>random hyperplanes (LSH)</td>
+<td>23.3% / 21.5%</td>
+<td>10.9% / 8.8%</td>
+<td>3.8% / 2.5%</td>
+</tr>
+<tr class="even">
+<td><em>chance, same cell sizes as k-means</em></td>
+<td>10.6%</td>
+<td>2.1%</td>
+<td>0.8%</td>
+</tr>
+</tbody>
+</table>
+<!-- /table -->
+<p>All four predictions held. Hashing codes lose most agreement (random
+hyperplanes keep 3.8% of translations together at 12 bits, against 45.3%
+for k-means). But random centroids in the same space already reach 51%
+at 256 cells against 62% for k-means: <strong>most of the agreement
+comes from the meaning space, and k-means adds about ten
+points.</strong> Meaning-LDA adds 10–25 points over PCA at every size. A
+lead, not a gate result: with the v1.2 adapters, the frozen small anchor
+reaches 59.6% cross-model agreement at 256 cells on the gate panel
+(32.8% with linear adapters), although coverage and language collapse
+still fail there (§5.1).</p>
 <p><strong>Where the bars come from.</strong> The thresholds (60%, 80%,
 60%, 5%) were set before any GPU run as round numbers that a product
 could rely on, not derived from theory. Readers with other needs can
@@ -1881,6 +1953,95 @@ and became the default.</p>
 </tbody>
 </table>
 <!-- /table -->
+<h3 id="the-migration-hub-on-real-retrieval">6.1 The migration hub on
+real retrieval</h3>
+<p>Sentence matching on FLORES is an easy test of migration. The use
+that matters is retrieval: an index built with one model, queried with
+another, without re-embedding the corpus. We pre-registered this test
+(D-060) on two public sets never used in the project, ArguAna (8,674
+documents, 1,406 queries) and SciDocs (25,657 documents, 1,000 queries),
+with the anchor holding the index and each of the 7 v1.2 models as the
+new query model. The claim “switch query models without re-indexing”
+needed, on each set, hub nDCG@10 ≥ 0.90 × re-embedding and hub ≥ a
+pairwise ridge map − 1 point.</p>
+<!-- table:retrieval -->
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Condition (nDCG@10, mean of 7 query models)</th>
+<th>ArguAna</th>
+<th>SciDocs</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>re-embed documents and queries with the new model</td>
+<td>0.502</td>
+<td>0.171</td>
+</tr>
+<tr class="even">
+<td>old index, old query model (anchor, raw)</td>
+<td>0.416</td>
+<td>0.145</td>
+</tr>
+<tr class="odd">
+<td>hub ceiling: anchor on both sides, through s1</td>
+<td>0.455</td>
+<td>0.135</td>
+</tr>
+<tr class="even">
+<td><strong>hub</strong>: anchor documents in s1, new-model queries via
+v1.2 adapter</td>
+<td><strong>0.300</strong></td>
+<td><strong>0.054</strong></td>
+</tr>
+<tr class="odd">
+<td>pairwise ridge map into the anchor’s raw space</td>
+<td>0.105</td>
+<td>0.005</td>
+</tr>
+<tr class="even">
+<td><em>lead:</em> same ridge map, scored in s1</td>
+<td>0.184</td>
+<td>0.031</td>
+</tr>
+<tr class="odd">
+<td>hub retention (hub / re-embed, mean of per-model ratios)</td>
+<td>0.61</td>
+<td>0.37</td>
+</tr>
+<tr class="even">
+<td>rule (a) retention ≥ 0.90 / (b) hub ≥ pairwise − 1 pt</td>
+<td>fail / pass</td>
+<td>fail / pass</td>
+</tr>
+</tbody>
+</table>
+<!-- /table -->
+<p><strong>The claim is not supported on either set.</strong> The hub
+keeps 61% of re-embedding quality on ArguAna (per model 50–89%; best
+multilingual-e5-base, which shares the anchor’s family) and 37% on
+SciDocs (23–74%). It beats a pairwise ridge map by a wide margin on
+both, so N adapters are better than N² linear maps here, but neither is
+close to re-embedding. Our predictions (retention 0.80–0.95; hub within
+±2 points of the pairwise map) were both wrong.</p>
+<p><strong>Where the loss is.</strong> Not in the canonical space: the
+anchor scored against itself through s1 matches or beats its own raw
+index (0.455 vs 0.416 on ArguAna; 0.135 vs 0.145 on SciDocs; predicted
+0.90–0.98 of the raw index, held on SciDocs, exceeded on ArguAna). The
+loss is the adapter: trained on sentences and short commands, it maps
+long arguments and paper titles from another model poorly. Two
+exploratory leads point the same way: the pairwise map loses much of its
+gap when scored in s1 (0.184 vs 0.105 on ArguAna), so part of its
+weakness is the anisotropic raw space; and on the five models with both,
+the nonlinear v1.2 adapter beats the linear v1 adapter (0.275 vs 0.223
+on ArguAna). The next test is adapters fitted on in-domain text,
+pre-registered on unseen data.</p>
 <h2 id="beyond-flores-six-domains">7. Beyond FLORES: six domains</h2>
 <p>FLORES sentences are formal, parallel and close to the Wikipedia
 fitting corpus. We therefore evaluated on public, license-clean datasets
@@ -2679,9 +2840,10 @@ as optional detail carrying explicit confidence.</p>
 <p><strong>Migration through stored canonical vectors.</strong>
 Documents indexed with model X through its adapter and queried with the
 anchor reach recall@10 of 96.5–99.1% (ridge) and ~100% (v1.1) on FLORES,
-versus 100% for re-embedding; codes alone give 10–28%. Storing the 256-d
-canonical vector lets an organisation change models without
-re-embedding, with N adapters instead of N² pairwise maps.</p>
+versus 100% for re-embedding; codes alone give 10–28%. On real retrieval
+(§6.1) the same hub keeps only 37–61% of re-embedding nDCG@10, so today
+it is a fallback while re-embedding runs, not a replacement for it. The
+loss is in the adapters, not the space.</p>
 <p><strong>Lesson 1: labels from a general corpus mislead out of
 domain.</strong> Cell names generated from Wikipedia members describe
 everyday text badly (“my order hasn’t arrived” → <em>Kali Yuga Tenets
@@ -2707,19 +2869,18 @@ used Python package shipped a <code>.pth</code> startup hook); publish
 with provenance attestations and no stored tokens.</p>
 <h2 id="limitations">12. Limitations</h2>
 <p>Most experiments are CPU-scale (≤ 80k fitting sentences, 12
-languages); three GPU runs reached ~450k sentences. We report no
-baselines at equal bits (random hyperplanes, PCA signs, plain k-means on
-raw vectors), so absolute agreement levels lack a trivial reference;
-this is the next experiment. Model migration is measured on sentence
-matching, not on retrieval benchmarks. Capacity (§5.5) is interpolated
-between measured sizes and is a summary, not a test. The only gate pass
-(§5.3) is at exactly 256 cells with one heavy anchor (bge-m3, 568M
-parameters). Its 95% intervals touch the bar, and the held-out FLORES
-devtest set has judged all three GPU runs, so the pass needs
-confirmation on unused data. Run 3’s result file was reconstructed from
-the run log after a notebook error; every reported number was printed
-there. Region and cell labels are machine-generated and not natively
-reviewed. The six domains are English-heavy outside MASSIVE and
+languages); three GPU runs reached ~450k sentences. Baselines at equal
+bits (§5.5) use one evaluation set already used for design. Model
+migration on retrieval (§6.1) is measured on two English sets at small
+scale, with adapters trained on sentences only. Capacity (§5.5) is
+interpolated between measured sizes and is a summary, not a test. The
+only gate pass (§5.3) is at exactly 256 cells with one heavy anchor
+(bge-m3, 568M parameters). Its 95% intervals touch the bar, and the
+held-out FLORES devtest set has judged all three GPU runs, so the pass
+needs confirmation on unused data. Run 3’s result file was reconstructed
+from the run log after a notebook error; every reported number was
+printed there. Region and cell labels are machine-generated and not
+natively reviewed. The six domains are English-heavy outside MASSIVE and
 IndicReviews; IndicReviews is machine- or human-translated parallel text
 whose translation process we did not audit. Per-dataset k-means is a
 reference, not a ceiling; stronger clustering (e.g. HDBSCAN) was not
@@ -2791,6 +2952,18 @@ distribution, and fix the bar before running.</p>
 <td>§5.5 capacity</td>
 <td><code>python scripts/capacity.py</code></td>
 <td><code>capacity.json</code></td>
+</tr>
+<tr class="odd">
+<td>§5.5 baselines</td>
+<td><code>python -m sphota.build.baselines --scale small</code></td>
+<td><code>baselines-small.json</code></td>
+</tr>
+<tr class="even">
+<td>§6.1 retrieval</td>
+<td><code>python -m sphota.build.retrieval --scale small</code>
+(<code>--leads</code> for the leads)</td>
+<td><code>retrieval-small.json</code>,
+<code>retrieval-leads-small.json</code></td>
 </tr>
 <tr class="odd">
 <td>§6 adapters</td>

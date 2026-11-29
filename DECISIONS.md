@@ -902,6 +902,33 @@ points at 8 and 12 bits. PCA signs beat random hyperplanes. Random centroids lan
 and the hashing methods. Meaning-LDA beats PCA-only at every K (consistent with §3.2's 46.1 vs
 34.1 at 4096).
 
+## D-060 result: the migration hub on real retrieval — claim not supported
+`bench/results/retrieval-small.json` (`python -m sphota.build.retrieval --scale small`, CPU, 4.5 h).
+Mean nDCG@10 over the 7 v1.2 models:
+
+| | ArguAna | SciDocs |
+|---|---|---|
+| re-embed with the new model | 0.502 | 0.171 |
+| old index (anchor, raw) | 0.416 | 0.145 |
+| hub ceiling (anchor both sides, s1) | 0.455 | 0.135 |
+| **hub** (v1.2 adapter queries, anchor documents in s1) | **0.300** | **0.054** |
+| pairwise ridge into anchor raw space | 0.105 | 0.005 |
+| retention (mean of per-model ratios) | 0.61 (0.50–0.89) | 0.37 (0.23–0.74) |
+
+**Rule:** (a) fails on both sets; (b) passes on both. **Not supported.** As pre-registered, the README
+drops "never re-index" as a headline and states the measured retention.
+**Predictions vs outcomes:** retention 0.80–0.95: *falsified* (0.61, 0.37). Below 0.90 on at least
+one set: held. Hub ceiling 0.90–0.98 of old index: held on SciDocs (0.93), *falsified* on ArguAna
+(1.09, above). Hub within ±2 points of pairwise: *falsified* (hub 19.5 and 4.8 points above).
+**Interpretation:** the canonical space does not lose retrieval quality; the adapters do, on text
+unlike their training sentences (long arguments, scientific titles).
+**Leads (exploratory, `retrieval-leads-small.json`, same vectors, not results):** the ridge map scored
+in s1 reaches 0.184 / 0.031 (so the raw-space pairwise is partly weak from anisotropy; the hub still
+leads); on the 5 models with a v1 adapter, linear v1 gives 0.223 / 0.036 against v1.2's 0.275 / 0.046.
+Next: adapters fitted on in-domain documents, pre-registered on retrieval sets not yet used.
+**Test-set ledger:** ArguAna and SciDocs test qrels have now judged one run (this one) and guided
+the leads; a confirmation of any adapter change must use other sets (e.g. NFCorpus, FiQA, SciFact).
+
 ## D-060 Retrieval benchmark for the migration hub (pre-registered before running)
 The wedge (D-057): change the query model without re-indexing. Evidence so far is FLORES
 sentence matching only.

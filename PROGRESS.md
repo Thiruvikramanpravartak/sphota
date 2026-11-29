@@ -1,5 +1,13 @@
 # Progress — final summary (v1.0.0rc1, space s1)
 
+## Latest (2026-11-29)
+- **Retrieval benchmark for the migration hub (D-060): claim not supported.** Index with the
+  anchor, query with 7 other models through v1.2 adapters: 61% (ArguAna) and 37% (SciDocs) of
+  re-embedding nDCG@10 (bar 90%). Beats a pairwise ridge map on both. The canonical space loses
+  nothing; the adapters do. README no longer headlines "never re-index".
+- **Baselines at equal bits (D-059):** all predictions held; most agreement comes from the meaning
+  space, k-means adds about ten points.
+
 ## Latest (2026-11-26)
 - **Strategic review (D-057):** `docs/research/strategic-review.md`. Premortem of adoption, the
   migration hub as the wedge, gaps for the paper and for security, and the order of work (PLAN M16).
@@ -96,8 +104,8 @@
 | paraphrase shares prefix | 71.6% | 53.8% | 38.3% | 27.8% |
 | both codes confident ≥ 0.7 | 88.7% (16% of pairs) | 85.6% (2%) | | |
 - Alignment ablation: PCA-only L1 34.1% → meaning-LDA 46.1%.
-- Never re-index (index with model X, query with anchor) via canonical vectors: recall@10
-  96.5–99.1% vs 100% re-embedding; codes alone 10–28%.
+- Model migration on sentence matching via canonical vectors: recall@10 96.5–99.1% vs 100%
+  re-embedding; codes alone 10–28%. On real retrieval (D-060): 37–61% of re-embedding nDCG@10.
 - Utilization 92% of 4096 L1 cells; speed 160 sent/s (fp32 ONNX, 4 vCPU).
 - Negative results: cross-model whitening (D-012), vec2vec at CPU budget (0% top-1).
 

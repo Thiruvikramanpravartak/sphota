@@ -94,7 +94,7 @@ sphota certify --model sentence-transformers/all-MiniLM-L6-v2
 
 | Use case | One line | Notes |
 |---|---|---|
-| **Never re-index again** | `CodeIndex().add_texts(docs, model="A")` … `.search(q, model="B")` | items store code + canonical vector; switching models changes only queries. Measured on sentence matching; a retrieval benchmark is planned ([benchmark](docs/benchmark.md#6-never-re-index-cross-model-retrieval)) |
+| Model migration *(partial)* | `CodeIndex().add_texts(docs, model="A")` … `.search(q, model="B")` | items store code + canonical vector, so a new query model works before re-indexing. On real retrieval (ArguAna, SciDocs) it keeps **37–61%** of re-embedding quality: a fallback while you re-embed, not a replacement ([paper §6.1](docs/paper/sphota.md)) |
 | Topic analytics | `sphota analyze data.csv` or drop the file in the [Atlas](atlas/) | groups fitted to your file + stable theme codes, across languages; named by your own messages; HTML report + per-message CSV |
 | Use your existing embeddings | `encode(text, model="intfloat/multilingual-e5-base")` | 7 certified adapters (MiniLM, bge-small/base, gte, LaBSE, multilingual MiniLM, e5-base); nonlinear v1.2 set by default (sentences and short commands) ([adapters](docs/adapters.md)) |
 | Cross-lingual search & dedupe | `cross_lingual_search(q, docs)`, `dedupe(texts)` | Tamil query → Hindi, Spanish, English docs |
@@ -124,7 +124,7 @@ sphota certify --model sentence-transformers/all-MiniLM-L6-v2
 | Layer | Use it for | Measured |
 |---|---|---|
 | **Region** (`c.region`, 32 regions) | cross-language / cross-model analytics, routing, caching | translation lands in the same region **79%** of the time when confident (69% of sentences), **71%** overall; models agree **64.5%** |
-| **Stored canonical vector** (`c.vector`, 256-d) | switching embedding models without re-indexing | **96.5–99.1% recall@10** across 5 models vs 100% re-embedding |
+| **Stored canonical vector** (`c.vector`, 256-d) | querying an old index with a new embedding model | sentence matching: **96.5–99.1% recall@10** vs 100% re-embedding; real retrieval: **61% / 37%** of re-embedding nDCG@10 (ArguAna / SciDocs, 7 models) |
 | **Fine code** (`JYZA-7M-X0-A8`) | precision *within* one model / language family | translation agreement 46% (L1) → 5% (L4); see below |
 
 The fine code of this release is not a universal "GPS for meaning". Research builds are closer:
@@ -160,7 +160,7 @@ languages; STS-B paraphrases). Full tables: [docs/benchmark.md](docs/benchmark.m
 | …when *both* codes are confident (≥ 0.7; 16% of pairs) | 89% | | | |
 | *Reference at the same 4096 cells: random hyperplanes (LSH) / chance* | *4% / 0.8%* | | | |
 
-| Never re-index (index with model X, query with the anchor) | recall@10 |
+| Model migration on sentence matching (index with model X, query with the anchor; FLORES, an easy test) | recall@10 |
 |---|---|
 | re-embed everything with one model (baseline) | 100% |
 | **Sphota canonical vectors**, all-MiniLM-L6 / bge-small / gte-small / multilingual-MiniLM / LaBSE | **96.5% / 99.1% / 99.0% / 98.5% / 98.3%** |
@@ -237,7 +237,8 @@ regions and its confidence intervals touch the bar. It must be confirmed on unus
 Next, in order ([strategic review](docs/research/strategic-review.md)):
 
 1. Confirm the 256-cell pass on unused data (GPU run 4, D-055); better default adapters (D-056).
-2. Prove model migration on real retrieval benchmarks, not only sentence matching.
+2. Model migration on real retrieval: measured (D-060), the hub keeps 37–61% of re-embedding
+   quality; the loss is in the adapters. Next: adapters fitted on in-domain documents.
 3. Baselines at equal bits (random hyperplanes, PCA signs, plain k-means), so every number has a
    reference point.
 4. Adapters for the embedding models people run in production, fitted and certified in one command.

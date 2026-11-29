@@ -12,7 +12,7 @@ use this on Monday?" in one sentence. Three things are true at once:
 
 | Asset | Evidence today | Honest status |
 |---|---|---|
-| **Migration hub**: store one canonical vector, change embedding models without re-embedding | 96.5–99.1% recall@10 (linear), ~100% (nonlinear), FLORES sentence matching | Strongest result, weakest test. Sentence matching is easy; no real retrieval benchmark yet. |
+| **Migration hub**: store one canonical vector, change embedding models without re-embedding | 96.5–99.1% recall@10 on FLORES sentence matching; **37–61% of re-embedding nDCG@10 on real retrieval** (D-060) | Tested on retrieval and failed the 90% bar. The space is fine; the adapters lose detail on unfamiliar text. |
 | **Frozen coarse topic key**: 32 regions and themes, same across languages, deterministic, offline | 79% confident translation agreement, 64.5% cross-model; six-domain study | Works, modest numbers, undersold against its real competitor (an LLM labelling topics). |
 | **Measurement**: a pre-registered gate, and now a capacity number | Three GPU runs, one narrow pass; `capacity.json` | The most original contribution, and it was not framed as one. |
 
@@ -72,8 +72,14 @@ one embedding model. Changing it means re-embedding everything, and model releas
 frequent. Sphota's canonical space with N adapters replaces N² pairwise maps and re-embedding.
 The pain is real, recurring and priced in GPU hours. What is missing is proof on real retrieval:
 nDCG@10 on public retrieval sets (not FLORES sentence matching), for index-with-A, query-with-B,
-against re-embedding and against a direct A→B map. This is the single most important missing
-experiment in the repository.
+against re-embedding and against a direct A→B map.
+
+*Update (D-060, 2026-11-29):* measured. The hub keeps 61% (ArguAna) and 37% (SciDocs) of
+re-embedding quality, below the 90% bar, while beating a pairwise linear map. The canonical space
+loses nothing; the adapters, trained on sentences, do. The wedge is weaker than assumed: as it
+stands it is "keep serving during re-embedding", not "never re-embed". Whether in-domain adapters
+close the gap is the next pre-registered test; if they do not, the coarse topic key (B) becomes
+the lead asset.
 
 **B. Topic telemetry for LLM applications.** Teams need to know what users ask their assistant,
 across languages, without reading the conversations. A frozen code is a label that is comparable

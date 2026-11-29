@@ -17,7 +17,7 @@ collapse and reaches 88% confident translation agreement at 256 cells, but cross
 peaks at 50% (bar: 60%). A controlled adapter study then shows that much of this bottleneck is the
 *linear* adapter: a small residual MLP trained on the same pairs
 roughly doubles same-cell agreement with the anchor (five small models: 16.0% → 34.1% at 4096
-cells, 32.6% → 56.1% at 256 cells; multilingual-e5-base: 30.9% → 70.5% at 256 cells), keeps cross-model retrieval at ~100% recall@10, and is still improving at 40k training
+cells, 32.6% → 56.1% at 256 cells; multilingual-e5-base: 30.9% → 70.5% at 256 cells), keeps cross-model sentence matching at ~100% recall@10, and is still improving at 40k training
 pairs, while ridge is flat. A third, pre-registered GPU run (bge-m3 anchor, nonlinear adapters on
 120k pairs, 130 evaluations planned as one sweep with two independent replicates) **passes the gate
 at 256 cells on both replicates** (cross-model 61.8% and 61.5%, both 95% intervals touching 60%).
@@ -62,7 +62,7 @@ transparent machinery, and, where it is not, what remains useful. Our answer has
   large part of it is the adapter, not the models: nonlinear adapters roughly double it.
 * **Positive.** A coarse shared partition, the frozen first code block as a grouping key, and the
   continuous canonical space as a migration hub are useful, including on real data far from the
-  fitting corpus.
+  fitting corpus. On real retrieval the hub keeps only 37–61% of re-embedding quality (§6.1).
 * **Sobering.** Real, short, informal text is much harder than the parallel benchmark used to build
   the system; we quantify how much.
 
@@ -529,6 +529,43 @@ three conditions and became the default.
 | bge-base-en-v1.5 | 28.0% → 53.8% | n/a (English model) | 47.2% → 69.0% | 41.1% → 42.5% | certified |
 <!-- /table -->
 
+### 6.1 The migration hub on real retrieval
+
+Sentence matching on FLORES is an easy test of migration. The use that matters is retrieval: an
+index built with one model, queried with another, without re-embedding the corpus. We pre-registered
+this test (D-060) on two public sets never used in the project, ArguAna (8,674 documents, 1,406
+queries) and SciDocs (25,657 documents, 1,000 queries), with the anchor holding the index and each
+of the 7 v1.2 models as the new query model. The claim "switch query models without re-indexing"
+needed, on each set, hub nDCG@10 ≥ 0.90 × re-embedding and hub ≥ a pairwise ridge map − 1 point.
+
+<!-- table:retrieval -->
+| Condition (nDCG@10, mean of 7 query models) | ArguAna | SciDocs |
+|---|---|---|
+| re-embed documents and queries with the new model | 0.502 | 0.171 |
+| old index, old query model (anchor, raw) | 0.416 | 0.145 |
+| hub ceiling: anchor on both sides, through s1 | 0.455 | 0.135 |
+| **hub**: anchor documents in s1, new-model queries via v1.2 adapter | **0.300** | **0.054** |
+| pairwise ridge map into the anchor's raw space | 0.105 | 0.005 |
+| *lead:* same ridge map, scored in s1 | 0.184 | 0.031 |
+| hub retention (hub / re-embed, mean of per-model ratios) | 0.61 | 0.37 |
+| rule (a) retention ≥ 0.90 / (b) hub ≥ pairwise − 1 pt | fail / pass | fail / pass |
+<!-- /table -->
+
+**The claim is not supported on either set.** The hub keeps 61% of re-embedding quality on ArguAna
+(per model 50–89%; best multilingual-e5-base, which shares the anchor's family) and 37% on SciDocs
+(23–74%). It beats a pairwise ridge map by a wide margin on both, so N adapters are better than N²
+linear maps here, but neither is close to re-embedding. Our predictions (retention 0.80–0.95; hub
+within ±2 points of the pairwise map) were both wrong.
+
+**Where the loss is.** Not in the canonical space: the anchor scored against itself through s1
+matches or beats its own raw index (0.455 vs 0.416 on ArguAna; 0.135 vs 0.145 on SciDocs; predicted
+0.90–0.98 of the raw index, held on SciDocs, exceeded on ArguAna). The loss is the adapter: trained
+on sentences and short commands, it maps long arguments and paper titles from another model poorly.
+Two exploratory leads point the same way: the pairwise map loses much of its gap when scored in s1
+(0.184 vs 0.105 on ArguAna), so part of its weakness is the anisotropic raw space; and on the five
+models with both, the nonlinear v1.2 adapter beats the linear v1 adapter (0.275 vs 0.223 on
+ArguAna). The next test is adapters fitted on in-domain text, pre-registered on unseen data.
+
 ## 7. Beyond FLORES: six domains
 
 FLORES sentences are formal, parallel and close to the Wikipedia fitting corpus. We therefore
@@ -730,8 +767,9 @@ optional detail carrying explicit confidence.
 
 **Migration through stored canonical vectors.** Documents indexed with model X through its adapter
 and queried with the anchor reach recall@10 of 96.5–99.1% (ridge) and ~100% (v1.1) on FLORES,
-versus 100% for re-embedding; codes alone give 10–28%. Storing the 256-d canonical vector lets an
-organisation change models without re-embedding, with N adapters instead of N² pairwise maps.
+versus 100% for re-embedding; codes alone give 10–28%. On real retrieval (§6.1) the same hub keeps
+only 37–61% of re-embedding nDCG@10, so today it is a fallback while re-embedding runs, not a
+replacement for it. The loss is in the adapters, not the space.
 
 **Lesson 1: labels from a general corpus mislead out of domain.** Cell names generated from
 Wikipedia members describe everyday text badly ("my order hasn't arrived" → *Kali Yuga Tenets and
@@ -756,7 +794,8 @@ publish with provenance attestations and no stored tokens.
 
 Most experiments are CPU-scale (≤ 80k fitting sentences, 12 languages); three GPU runs reached
 ~450k sentences. Baselines at equal bits (§5.5) use one evaluation set already used for design. Model
-migration is measured on sentence matching, not on retrieval benchmarks. Capacity (§5.5) is
+migration on retrieval (§6.1) is measured on two English sets at small scale, with adapters trained
+on sentences only. Capacity (§5.5) is
 interpolated between measured sizes and is a summary, not a test. The only gate pass (§5.3) is at
 exactly 256 cells with one heavy anchor (bge-m3,
 568M parameters). Its 95% intervals touch the bar, and the held-out FLORES devtest set has judged
@@ -801,6 +840,7 @@ are built by `scripts/build_paper.py`. Commands (all accept `--scale {tiny,small
 | §5.3 GPU run 3 | `notebooks/kaggle_gpu_gate.ipynb` (`python -m sphota.build.gate v3sweep --scale medium`) | `v3-sweep-medium-*.json` |
 | §5.5 capacity | `python scripts/capacity.py` | `capacity.json` |
 | §5.5 baselines | `python -m sphota.build.baselines --scale small` | `baselines-small.json` |
+| §6.1 retrieval | `python -m sphota.build.retrieval --scale small` (`--leads` for the leads) | `retrieval-small.json`, `retrieval-leads-small.json` |
 | §6 adapters | `python -m sphota.build.adapter_study --scale small` | `adapter-study-small.json` |
 | §6 v1.1 | `python -m sphota.build.adapters_v11 --scale small` | `adapters-v1.1-small.json` |
 | §6 v1.2 | `python -m sphota.build.adapters_v11 --scale small --set v1.2` | `adapters-v1.2-small.json` |

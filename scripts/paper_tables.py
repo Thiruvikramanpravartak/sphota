@@ -391,6 +391,66 @@ def t_baselines() -> str:
     return "\n".join(rows)
 
 
+def t_retrieval() -> str:
+    """Migration hub on real retrieval (D-060): nDCG@10, mean of the 7 v1.2 models."""
+    d = load("retrieval-small.json")
+    lead = load("retrieval-leads-small.json")
+    rows = [
+        "| Condition (nDCG@10, mean of 7 query models) | ArguAna | SciDocs |",
+        "|---|---|---|",
+    ]
+
+    def cell(name: str, f) -> str:
+        return (
+            f"| {name} | "
+            + " | ".join(f(n, d["datasets"][n]) for n in ("arguana", "scidocs"))
+            + " |"
+        )
+
+    def mean_lead(n: str, key: str) -> str:
+        v = [x[key]["ndcg@10"] for x in lead["datasets"][n].values() if key in x]
+        return f"{sum(v) / len(v):.3f}"
+
+    rows += [
+        cell(
+            "re-embed documents and queries with the new model",
+            lambda n, o: f"{o['summary']['reembed_ndcg']:.3f}",
+        ),
+        cell(
+            "old index, old query model (anchor, raw)",
+            lambda n, o: f"{o['old_index']['ndcg@10']:.3f}",
+        ),
+        cell(
+            "hub ceiling: anchor on both sides, through s1",
+            lambda n, o: f"{o['hub_ceiling']['ndcg@10']:.3f}",
+        ),
+        cell(
+            "**hub**: anchor documents in s1, new-model queries via v1.2 adapter",
+            lambda n, o: f"**{o['summary']['hub_ndcg']:.3f}**",
+        ),
+        cell(
+            "pairwise ridge map into the anchor's raw space",
+            lambda n, o: f"{o['summary']['pairwise_ndcg']:.3f}",
+        ),
+        cell(
+            "*lead:* same ridge map, scored in s1", lambda n, o: mean_lead(n, "pairwise_canonical")
+        ),
+        cell(
+            "hub retention (hub / re-embed, mean of per-model ratios)",
+            lambda n, o: f"{o['summary']['hub_retention_mean']:.2f}",
+        ),
+        cell(
+            "rule (a) retention ≥ 0.90 / (b) hub ≥ pairwise − 1 pt",
+            lambda n, o: (
+                ("pass" if o["rule"]["a_retention_ge_0.90"] else "fail")
+                + " / "
+                + ("pass" if o["rule"]["b_hub_ge_pairwise_minus_1pt"] else "fail")
+            ),
+        ),
+    ]
+    return "\n".join(rows)
+
+
 def t_v12() -> str:
     """v1.1 -> v1.2 (D-052): held-out MASSIVE commands and the FLORES certificate."""
     d = load("adapters-v1.2-small.json")
@@ -422,6 +482,7 @@ TABLES = {
     "v12": t_v12,
     "capacity": t_capacity,
     "baselines": t_baselines,
+    "retrieval": t_retrieval,
     "sweep": t_sweep,
     "sweepk": t_sweep_k,
     "indic": t_indic,

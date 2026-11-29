@@ -1,0 +1,278 @@
+{
+ "design": "D-060",
+ "scale": "small",
+ "anchor": "intfloat/multilingual-e5-small",
+ "models": [
+  "sentence-transformers/all-MiniLM-L6-v2",
+  "BAAI/bge-small-en-v1.5",
+  "thenlper/gte-small",
+  "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+  "sentence-transformers/LaBSE",
+  "intfloat/multilingual-e5-base",
+  "BAAI/bge-base-en-v1.5"
+ ],
+ "datasets": {
+  "arguana": {
+   "n_docs": 8674,
+   "n_queries": 1406,
+   "old_index": {
+    "ndcg@10": 0.4156,
+    "recall@100": 0.9147
+   },
+   "hub_ceiling": {
+    "ndcg@10": 0.4549,
+    "recall@100": 0.9417
+   },
+   "models": {
+    "sentence-transformers/all-MiniLM-L6-v2": {
+     "reembed": {
+      "ndcg@10": 0.5018,
+      "recall@100": 0.9772
+     },
+     "hub": {
+      "ndcg@10": 0.2847,
+      "recall@100": 0.8834
+     },
+     "pairwise": {
+      "ndcg@10": 0.1065,
+      "recall@100": 0.5754
+     },
+     "hub_retention": 0.5674
+    },
+    "BAAI/bge-small-en-v1.5": {
+     "reembed": {
+      "ndcg@10": 0.5963,
+      "recall@100": 0.9844
+     },
+     "hub": {
+      "ndcg@10": 0.2959,
+      "recall@100": 0.8578
+     },
+     "pairwise": {
+      "ndcg@10": 0.1047,
+      "recall@100": 0.5135
+     },
+     "hub_retention": 0.4962
+    },
+    "thenlper/gte-small": {
+     "reembed": {
+      "ndcg@10": 0.5557,
+      "recall@100": 0.9915
+     },
+     "hub": {
+      "ndcg@10": 0.3292,
+      "recall@100": 0.9075
+     },
+     "pairwise": {
+      "ndcg@10": 0.0554,
+      "recall@100": 0.4061
+     },
+     "hub_retention": 0.5924
+    },
+    "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2": {
+     "reembed": {
+      "ndcg@10": 0.4493,
+      "recall@100": 0.9573
+     },
+     "hub": {
+      "ndcg@10": 0.2747,
+      "recall@100": 0.8606
+     },
+     "pairwise": {
+      "ndcg@10": 0.1245,
+      "recall@100": 0.6145
+     },
+     "hub_retention": 0.6114
+    },
+    "sentence-transformers/LaBSE": {
+     "reembed": {
+      "ndcg@10": 0.3419,
+      "recall@100": 0.8272
+     },
+     "hub": {
+      "ndcg@10": 0.1888,
+      "recall@100": 0.7354
+     },
+     "pairwise": {
+      "ndcg@10": 0.1139,
+      "recall@100": 0.5292
+     },
+     "hub_retention": 0.5522
+    },
+    "intfloat/multilingual-e5-base": {
+     "reembed": {
+      "ndcg@10": 0.4337,
+      "recall@100": 0.926
+     },
+     "hub": {
+      "ndcg@10": 0.3842,
+      "recall@100": 0.9296
+     },
+     "pairwise": {
+      "ndcg@10": 0.1046,
+      "recall@100": 0.4986
+     },
+     "hub_retention": 0.8859
+    },
+    "BAAI/bge-base-en-v1.5": {
+     "reembed": {
+      "ndcg@10": 0.6376,
+      "recall@100": 0.9915
+     },
+     "hub": {
+      "ndcg@10": 0.3431,
+      "recall@100": 0.9061
+     },
+     "pairwise": {
+      "ndcg@10": 0.1262,
+      "recall@100": 0.5825
+     },
+     "hub_retention": 0.5381
+    }
+   },
+   "summary": {
+    "reembed_ndcg": 0.5023,
+    "hub_ndcg": 0.3001,
+    "pairwise_ndcg": 0.1051,
+    "hub_retention_mean": 0.6062
+   },
+   "rule": {
+    "a_retention_ge_0.90": false,
+    "b_hub_ge_pairwise_minus_1pt": true
+   },
+   "supported": false,
+   "seconds": 4341
+  },
+  "scidocs": {
+   "n_docs": 25657,
+   "n_queries": 1000,
+   "old_index": {
+    "ndcg@10": 0.1446,
+    "recall@100": 0.3616
+   },
+   "hub_ceiling": {
+    "ndcg@10": 0.135,
+    "recall@100": 0.3355
+   },
+   "models": {
+    "sentence-transformers/all-MiniLM-L6-v2": {
+     "reembed": {
+      "ndcg@10": 0.2164,
+      "recall@100": 0.5101
+     },
+     "hub": {
+      "ndcg@10": 0.0538,
+      "recall@100": 0.2149
+     },
+     "pairwise": {
+      "ndcg@10": 0.0059,
+      "recall@100": 0.0802
+     },
+     "hub_retention": 0.2486
+    },
+    "BAAI/bge-small-en-v1.5": {
+     "reembed": {
+      "ndcg@10": 0.1973,
+      "recall@100": 0.4627
+     },
+     "hub": {
+      "ndcg@10": 0.0459,
+      "recall@100": 0.2022
+     },
+     "pairwise": {
+      "ndcg@10": 0.0033,
+      "recall@100": 0.0658
+     },
+     "hub_retention": 0.2326
+    },
+    "thenlper/gte-small": {
+     "reembed": {
+      "ndcg@10": 0.2138,
+      "recall@100": 0.4879
+     },
+     "hub": {
+      "ndcg@10": 0.0497,
+      "recall@100": 0.2062
+     },
+     "pairwise": {
+      "ndcg@10": 0.0018,
+      "recall@100": 0.0508
+     },
+     "hub_retention": 0.2325
+    },
+    "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2": {
+     "reembed": {
+      "ndcg@10": 0.1378,
+      "recall@100": 0.3353
+     },
+     "hub": {
+      "ndcg@10": 0.0386,
+      "recall@100": 0.1808
+     },
+     "pairwise": {
+      "ndcg@10": 0.0093,
+      "recall@100": 0.0942
+     },
+     "hub_retention": 0.2801
+    },
+    "sentence-transformers/LaBSE": {
+     "reembed": {
+      "ndcg@10": 0.0563,
+      "recall@100": 0.2201
+     },
+     "hub": {
+      "ndcg@10": 0.0417,
+      "recall@100": 0.1651
+     },
+     "pairwise": {
+      "ndcg@10": 0.0076,
+      "recall@100": 0.0835
+     },
+     "hub_retention": 0.7407
+    },
+    "intfloat/multilingual-e5-base": {
+     "reembed": {
+      "ndcg@10": 0.1588,
+      "recall@100": 0.4142
+     },
+     "hub": {
+      "ndcg@10": 0.0886,
+      "recall@100": 0.2677
+     },
+     "pairwise": {
+      "ndcg@10": 0.0071,
+      "recall@100": 0.086
+     },
+     "hub_retention": 0.5579
+    },
+    "BAAI/bge-base-en-v1.5": {
+     "reembed": {
+      "ndcg@10": 0.2147,
+      "recall@100": 0.5104
+     },
+     "hub": {
+      "ndcg@10": 0.0571,
+      "recall@100": 0.221
+     },
+     "pairwise": {
+      "ndcg@10": 0.0034,
+      "recall@100": 0.0731
+     },
+     "hub_retention": 0.266
+    }
+   },
+   "summary": {
+    "reembed_ndcg": 0.1707,
+    "hub_ndcg": 0.0536,
+    "pairwise_ndcg": 0.0055,
+    "hub_retention_mean": 0.3655
+   },
+   "rule": {
+    "a_retention_ge_0.90": false,
+    "b_hub_ge_pairwise_minus_1pt": true
+   },
+   "supported": false,
+   "seconds": 11911
+  }
+ }
+}

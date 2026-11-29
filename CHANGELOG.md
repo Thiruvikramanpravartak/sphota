@@ -5,7 +5,11 @@ All notable changes to this project are documented here. The format follows
 The *space version* (`s1`) is independent of the library version and is frozen.
 
 ## [Unreleased]
+### Changed
+- Model migration is no longer described as "never re-index": a pre-registered retrieval benchmark
+  (D-060, ArguAna and SciDocs) measured 37–61% of re-embedding nDCG@10.
 ### Added
+- `python -m sphota.build.retrieval` (D-060) and `python -m sphota.build.baselines` (D-059).
 - 32 cross-language regions (`c.region`, `c.region_label_in(lang)`), names in 18 languages,
   checked by script, offensiveness and back-translation filters.
 - `sphota analyze --by theme` (default): groups named by the file's own most confident texts.

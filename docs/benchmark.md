@@ -129,6 +129,22 @@ when fitting the space (their disagreement is treated as noise); held-out models
 
 Anchor int8 ONNX variant vs fp32 reference (same text): 84.8% | 74.6% | 66.8% | 59.8% (L1..L4).
 
+## 7. Model migration on real retrieval (D-060)
+
+`python -m sphota.build.retrieval --scale small` → `bench/results/retrieval-small.json`. Index built
+with the anchor; each of 7 models as the new query model. Mean nDCG@10:
+
+| condition | ArguAna | SciDocs |
+|---|---|---|
+| re-embed with the new model | 0.502 | 0.171 |
+| old index, anchor queries (raw) | 0.416 | 0.145 |
+| hub (v1.2 adapter queries, anchor documents in s1) | 0.300 | 0.054 |
+| pairwise ridge map (raw anchor space) | 0.105 | 0.005 |
+| hub retention | 0.61 | 0.37 |
+
+The pre-registered claim (retention ≥ 0.90) is not supported. The canonical space itself loses
+nothing (anchor on both sides through s1: 0.455 / 0.135); the adapters do.
+
 ## 8. Unsupervised adapter (vec2vec-style, no paired data)
 
 `sentence-transformers/all-MiniLM-L6-v2` → s1 with disjoint text sets (20,000 per side), 2500 steps on CPU.

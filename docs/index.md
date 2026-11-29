@@ -15,7 +15,7 @@ when you switch embedding models. Finer levels are precision within a model.
 
 * **[Quick start](quickstart.md)**: install, one line of Python, 60 seconds.
 * **[Concepts](concepts.md)**: levels, confidence (GPS accuracy), alternates, labels.
-* **[Use cases](usecases.md)**: never re-index, topic analytics, cross-lingual search, caching, routing.
+* **[Use cases](usecases.md)**: model migration (partial), topic analytics, cross-lingual search, caching, routing.
 * **[Benchmarks](benchmark.md)**: every number, measured on held-out data, with limitations.
 * **[Specification](spec/README.md)**: the standard, written like an RFC.
 * **[Privacy](privacy.md)**: codes reveal topics; share only the depth you need.

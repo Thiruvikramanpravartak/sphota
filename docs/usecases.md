@@ -3,7 +3,7 @@
 Runnable versions of everything below are in [`examples/`](https://github.com/thiruvikramanpravartak/sphota/tree/main/examples)
 (they run in CI).
 
-## 1. Never re-index again (model migration)
+## 1. Query an old index with a new model (model migration, partial)
 
 ```python
 from sphota.usecases import CodeIndex
@@ -13,9 +13,10 @@ index.add_texts(docs, model="sentence-transformers/all-MiniLM-L6-v2")  # day 1, 
 index.search("query", model="BAAI/bge-small-en-v1.5")  # day 90, model B
 ```
 
-Stored items are codes in the frozen s1 space. A new model only needs an adapter (minutes on
-a CPU), not a re-embedding of your corpus. Agreement between models is measured per level
-(see [Benchmarks](benchmark.md)); use prefix search (L1/L2) plus alternates for recall.
+Stored items are codes and canonical vectors in the frozen s1 space. A new model only needs an
+adapter (minutes on a CPU) to query the old index. Measured limit: on real retrieval (ArguAna,
+SciDocs) this keeps 37–61% of the quality of re-embedding the corpus with the new model (paper
+§6.1, D-060). Use it to keep serving while you re-embed, not instead of re-embedding.
 
 ## 2. Topic analytics by prefix
 
